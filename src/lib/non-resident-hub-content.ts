@@ -116,7 +116,7 @@ export const HUB_EN: HubCopy = {
         },
         {
           "t": "p",
-          "text": "Some founders need more than Starter. Founder (£650) adds a director service address in London, plus help preparing and submitting a WorldFirst business account application. WorldFirst makes its own decision, and approval isn't guaranteed. Business (£850) adds a full trading address. Premium (£1,600) adds UK phone answering in your company's name. The [packages page](/en/packages) compares them side by side, the [cost page](/en/uk-company-formation-cost) breaks down the fees, and the full filing path is on [UK company formation](/en/uk-company-formation)."
+          "text": "Some founders need more than Starter. Founder (£650) adds a director service address in London, plus help preparing and submitting a WorldFirst business account application. WorldFirst makes its own decision, and approval isn't guaranteed. Business (£850) adds a full trading address. Premium (£1,600) adds UK phone answering in your company's name. The [packages page](/en/packages) compares them side by side, the [cost page](/en/uk-company-formation-cost) breaks down the fees, and the full filing path is on [UK Ltd registration](/en/uk-company-formation)."
         },
         {
           "t": "p",
@@ -410,7 +410,7 @@ export const HUB_AR: HubCopy = {
   "intro": [
     {
       "t": "p",
-      "text": "نعم، يمكنك تأسيس شركة بريطانية محدودة (Ltd) وأنت تعيش خارج بريطانيا ودون أن تسافر إليها، أياً كانت جنسيتك، فإرشادات GOV.UK تنص على أن المدير لا يُشترط أن يقيم في المملكة المتحدة ما دام للشركة عنوان مسجّل داخلها. يتحقق كل مدير ومالك من هويته عن بُعد، ومن ذلك عبر مزوّد خدمات مؤسسية مسجّل (ACSP) مثل إيتيفورم، ثم تُسجَّل الشركة إلكترونياً لدى Companies House برسم £100. وعلى باقة البداية يدفع المؤسس الواحد بجواز فيه شريحة £450 للباقة و£30 للتحقق من الهوية و£100 رسم Companies House، والشركة عادةً تُسجّل خلال 24 ساعة حسب GOV.UK، وهي مدة معتادة وليست ضماناً."
+      "text": "نعم، يمكنك تسجيل شركة Ltd محدودة (Ltd) وأنت تعيش خارج بريطانيا ودون أن تسافر إليها، أياً كانت جنسيتك، فإرشادات GOV.UK تنص على أن المدير لا يُشترط أن يقيم في المملكة المتحدة ما دام للشركة عنوان مسجّل داخلها. يتحقق كل مدير ومالك من هويته عن بُعد، ومن ذلك عبر مزوّد خدمات مؤسسية مسجّل (ACSP) مثل إيتيفورم، ثم تُسجَّل الشركة إلكترونياً لدى Companies House برسم £100. وعلى باقة البداية يدفع المؤسس الواحد بجواز فيه شريحة £450 للباقة و£30 للتحقق من الهوية و£100 رسم Companies House، والشركة عادةً تُسجّل خلال 24 ساعة حسب GOV.UK، وهي مدة معتادة وليست ضماناً."
     },
     {
       "t": "p",
@@ -453,7 +453,7 @@ export const HUB_AR: HubCopy = {
   ],
   "sections": [
     {
-      "h2": "هل يمكن لغير المقيم تأسيس شركة بريطانية؟",
+      "h2": "هل يمكن لغير المقيم تسجيل شركة Ltd؟",
       "blocks": [
         {
           "t": "p",

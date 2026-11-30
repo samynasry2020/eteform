@@ -24,7 +24,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     image: "/generated/guides/photo/benefits-uk-company-formation-arabs-2026-ai.webp",
     imageAlt: "فوائد شركة Ltd للعرب — لندن وEteform 2026",
     nextStepsHtml:
-      "إذا كانت الفوائد تناسب هدفك، ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a> ثم راجع <a href=\"/uk-ltd-for-arabs\">شركة في بريطانيا للعرب</a> و<a href=\"/uk-company-formation-cost\">التكلفة</a>.",
+      "إذا كانت الفوائد تناسب هدفك، ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a> ثم راجع <a href=\"/uk-ltd-for-arabs\">شركة في بريطانيا للعرب</a> و<a href=\"/uk-company-formation-cost\">التكلفة</a>.",
     faqs: [
       {
         question: "هل تسجيل Ltd يمنح إقامة؟",
@@ -244,7 +244,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     image: "/generated/guides/photo/open-uk-ltd-company-guide-2026-ai.webp",
     imageAlt: "المستندات المطلوبة لفتح شركة LTD في بريطانيا — Eteform 2026",
     nextStepsHtml:
-      "بعد تجهيز الأوراق ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a> أو قارن <a href=\"/packages\">الباقات</a>.",
+      "بعد تجهيز الأوراق ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a> أو قارن <a href=\"/packages\">الباقات</a>.",
     faqs: [
       {
         question: "هل LTD و Limited وشركة بريطانية نفس الشيء؟",
@@ -297,7 +297,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     image: "/generated/guides/photo/form-usa-company-non-residents-vs-uk-2026-ai.webp",
     imageAlt: "تأسيس شركة أمريكا لغير المقيمين مقابل شركة في بريطانيا — Eteform",
     nextStepsHtml:
-      "قارن الأسواق الثلاثة في <a href=\"/services/uk\">UK مقابل الإمارات وأمريكا</a>، وإن اخترت بريطانيا ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a>.",
+      "قارن الأسواق الثلاثة في <a href=\"/services/uk\">UK مقابل الإمارات وأمريكا</a>، وإن اخترت بريطانيا ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a>.",
     faqs: [
       {
         question: "هل Eteform يؤسس شركات أمريكية؟",
@@ -335,7 +335,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     image: "/generated/guides/photo/what-is-uk-british-company-2026-ai.webp",
     imageAlt: "ما هي الشركة البريطانية Private Limited — Eteform",
     nextStepsHtml:
-      "بعد فهم التعريف، ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a> ثم راجع <a href=\"/company-types\">أنواع الشركات</a>.",
+      "بعد فهم التعريف، ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a> ثم راجع <a href=\"/company-types\">أنواع الشركات</a>.",
     faqs: [
       {
         question: "هل الشركة البريطانية تساوي إقامة بريطانية؟",
@@ -384,7 +384,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     imageAlt:
       "تسجيل Ltd للعرب 2026 — Companies House وACSP وEteform",
     nextStepsHtml:
-      "جاهز للتنفيذ؟ ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a>، قارن <a href=\"/packages\">الباقات</a>، أو افتح <a href=\"/uk-ltd-for-arabs\">دليل العرب</a> ثم <a href=\"/order\">اطلب التأسيس</a>.",
+      "جاهز للتنفيذ؟ ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a>، قارن <a href=\"/packages\">الباقات</a>، أو افتح <a href=\"/uk-ltd-for-arabs\">دليل العرب</a> ثم <a href=\"/order\">اطلب التأسيس</a>.",
     faqs: [
       {
         question: "هل تسجيل Ltd يعطيني فيزا أو إقامة؟",
@@ -422,7 +422,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
           "السجل الرسمي لشركات UK في England & Wales. يصدر رقم الشركة CRN، ينشر بيانات المديرين والعنوان المسجّل، ويتابع الامتثال السنوي مثل CS01.",
       },
       {
-        question: "هل يمكن تأسيس شركة بريطانية من مصر أو السعودية أو الإمارات؟",
+        question: "هل يمكن تسجيل شركة Ltd من مصر أو السعودية أو الإمارات؟",
         answer:
           "نعم — الجنسية لا تمنع. لكل بلد صفحة Eteform: /egypt و/saudi و/uae مع مستندات محلية وروابط البنك و Stripe.",
       },
