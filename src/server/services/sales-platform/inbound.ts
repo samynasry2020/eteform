@@ -15,6 +15,7 @@ import {
   type ReplyClassification,
 } from "./reply-classifier";
 import {
+  authenticationResultsPass,
   evaluateInboundTrust,
   extractMessageIds,
   isValidEmailAddress,
@@ -23,6 +24,7 @@ import {
 } from "./inbound-trust";
 
 export {
+  authenticationResultsPass,
   evaluateInboundTrust,
   extractMessageIds,
   isValidEmailAddress,
@@ -38,8 +40,8 @@ export async function ingestSalesPlatformReply(input: {
   providerMessageId?: string | null;
   inReplyTo?: string | null;
   references?: string | null;
-  /** Forwarder asserts SPF/DKIM aligned Authentication-Results. */
-  authPass?: boolean;
+  /** Raw Authentication-Results header from the MTA — parsed, not a free boolean. */
+  authenticationResults?: string | null;
 }) {
   const classification = classifyInboundReply({
     subject: input.subject,
@@ -88,6 +90,8 @@ export async function ingestSalesPlatformReply(input: {
     });
   }
 
+  const authVerified = authenticationResultsPass(input.authenticationResults);
+
   if (!lead) {
     return {
       ok: true as const,
@@ -96,7 +100,7 @@ export async function ingestSalesPlatformReply(input: {
       trust: evaluateInboundTrust({
         fromEmail: input.fromEmail,
         draftBound: false,
-        authPass: Boolean(input.authPass),
+        authVerified,
         hasPriorOutbound: false,
       }),
     };
@@ -106,7 +110,7 @@ export async function ingestSalesPlatformReply(input: {
   const trust = evaluateInboundTrust({
     fromEmail: input.fromEmail,
     draftBound,
-    authPass: Boolean(input.authPass),
+    authVerified,
     hasPriorOutbound,
   });
 

@@ -19,16 +19,16 @@ const payloadSchema = z.object({
   providerMessageId: z.string().max(255).optional().nullable(),
   inReplyTo: z.string().max(2000).optional().nullable(),
   references: z.string().max(4000).optional().nullable(),
-  /** Set true only when forwarder verified SPF/DKIM Authentication-Results. */
-  authPass: z.boolean().optional(),
+  /** Raw Authentication-Results header — parsed server-side for spf/dkim/dmarc=pass. */
+  authenticationResults: z.string().max(4000).optional().nullable(),
 });
 
 /**
  * Inbound reply webhook for sales-platform.
  *
  * Requires SALES_PLATFORM_INBOUND_WEBHOOK_SECRET.
- * Forwarders should pass In-Reply-To/References and authPass when available.
- * Global suppression is denied unless draft-bound or authPass=true.
+ * Lead mutation requires In-Reply-To/References → sent draft OR
+ * Authentication-Results with spf/dkim/dmarc=pass. A bare boolean is not accepted.
  */
 export async function POST(request: NextRequest) {
   const secret = process.env.SALES_PLATFORM_INBOUND_WEBHOOK_SECRET;
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     providerMessageId: body.providerMessageId,
     inReplyTo: body.inReplyTo,
     references: body.references,
-    authPass: body.authPass === true,
+    authenticationResults: body.authenticationResults,
   });
 
   if (result.ok === false) {
