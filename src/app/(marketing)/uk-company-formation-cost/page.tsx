@@ -31,7 +31,7 @@ async function generateMetadataPreCrawl8({
   return {
     title: isEn
       ? "UK Ltd formation cost 2026 — £450 + £100 Companies House"
-      : "تكلفة تأسيس شركة في بريطانيا 2026 — £450 + £100 Companies House",
+      : "تكلفة تسجيل شركة Ltd 2026 — £450 + £100 Companies House",
     description: isEn
       ? "What you pay in year one: packages from £450 to £1,600 with one director's ID check included, Companies House £100 separate. No buried government fee. Compare tiers, then start."
       : "ما تدفعه في السنة الأولى: باقات من £450 إلى £1,600 مع تحقق هوية مدير واحد مشمول، و£100 Companies House منفصل. بدون دمج الرسم الحكومي. قارن المستويات ثم ابدأ.",
@@ -43,8 +43,8 @@ async function generateMetadataPreCrawl8({
           "UK Ltd packages from £450",
         ]
       : [
-          "تكلفة تأسيس شركة في بريطانيا",
-          "تكلفة تأسيس شركة بريطانية 2026",
+          "تكلفة تسجيل شركة Ltd",
+          "تكلفة تسجيل شركة Ltd 2026",
           "أسعار تأسيس UK Ltd",
           "رسوم Companies House",
           "فتح شركة في بريطانيا كم تكلف",
@@ -52,7 +52,7 @@ async function generateMetadataPreCrawl8({
     ...pageSocialMeta({
       title: isEn
         ? "UK Ltd formation cost 2026"
-        : "تكلفة تأسيس شركة في بريطانيا 2026",
+        : "تكلفة تسجيل شركة Ltd 2026",
       description: isEn
         ? "What you really pay: packages from £450 + official government fees — no vague all-in marketing."
         : "ما تدفعه فعلاً: باقات من £450 + الرسوم الحكومية الرسمية — بدون سعر تسويقي غامض.",
@@ -138,7 +138,7 @@ const sectionsEn: ContentSection[] = [
 const faqsAr = [
   {
     id: "cost-1",
-    question: "كم تكلفة تأسيس شركة في بريطانيا مع Eteform؟",
+    question: "كم تكلفة تسجيل شركة Ltd مع Eteform؟",
     answer:
       "أتعاب الخدمة من £450 (Starter) إلى £1,600 (Premium). عند الدفع يُضاف تحقق الهوية الإجباري (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) و£100 رسوم Companies House. كل الباقات تشمل عنواناً مسجّلاً في لندن. راجع /packages و/calculator.",
   },
@@ -269,7 +269,7 @@ export default async function UkCompanyFormationCostPage({
         title={
           isEn
             ? "UK Ltd formation cost in 2026"
-            : "تكلفة تأسيس شركة في بريطانيا 2026"
+            : "تكلفة تسجيل شركة Ltd 2026"
         }
         lead={
           isEn

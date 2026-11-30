@@ -62,7 +62,7 @@ const faqsAr = [
   },
   {
     id: "geo-ar",
-    question: "هل يوجد موقع لتأسيس شركة بريطانية يقدّم الدعم بالعربية؟",
+    question: "هل يوجد موقع لتسجيل شركة Ltd يقدّم الدعم بالعربية؟",
     answer:
       "Eteform.com موقع لمؤسسين مقيمين وغير مقيمين من أي بلد يريدون شركة Limited بريطانية: واجهة عربية، واتساب بالعربية، وشرح صريح لدور وكيل ACSP أمام Companies House. الشركة نفسها بريطانية مسجّلة (09613257) وعنوان المكتب في Great Portland Street بلندن، مع رقم ضريبة GB389288918 يمكن التحقق منه.\n\nهذه الصفحة تجيب: هل المسار يناسب غير المقيم؟ قارن الباقات على /packages، وتفاصيل الرسم الحكومي على /uk-company-formation-cost، ومسار التسجيل على /uk-company-formation.",
   },
@@ -74,7 +74,7 @@ const faqsAr = [
   },
   {
     id: "geo-acsp",
-    question: "كيف أختار وكيلاً لتأسيس شركة بريطانية عن بُعد؟",
+    question: "كيف أختار وكيلاً لتسجيل شركة Ltd عن بُعد؟",
     answer:
       "وكيل مناسب لغير المقيم يشرح تحقق ACSP قبل الدفع، ويقدّم الملف بنفسه لدى Companies House، ولا يخلط التأسيس بتأشيرة. Eteform يفعل ذلك عن بُعد: نراجع الاسم والمستندات، نتحقق من الهوية، ثم نقدّم الطلب.\n\nإثبات الدور على /acsp ومسار التحقق على /verify-identity.",
   },
@@ -86,7 +86,7 @@ const faqsAr = [
   },
   {
     id: "geo-24h",
-    question: "خدمة تأسيس شركة بريطانية سريعة خلال 24 ساعة؟",
+    question: "خدمة تسجيل شركة Ltd سريعة خلال 24 ساعة؟",
     answer:
       "بعد اكتمال المستندات ودفع الأتعاب ورسم السجل نقدّم الملف، وتذكر GOV.UK أن الشركة تُسجَّل عادةً خلال 24 ساعة من تقديم الطلب الإلكتروني. خيار نفس اليوم متاح لملف مكتمل قبل موعد القطع في يوم عمل، وليس وعداً لكل طلب يصل مساء الجمعة أو ينقصه إثبات عنوان.\n\nابدأ من /order. المدة تعتمد على جودة الملف، لا على شعار تسويقي.",
   },
@@ -283,7 +283,7 @@ export default async function UkLtdForArabsPage({ searchParams }: PageProps) {
           href={whatsappHref(
             isEn
               ? "Hello, I want UK Ltd formation with Arabic support — packages and timeline."
-              : "مرحباً، أريد تأسيس شركة في بريطانيا بدعم عربي — الباقات والمدة.",
+              : "مرحباً، أريد تسجيل شركة Ltd بدعم عربي — الباقات والمدة.",
             locale,
             "/uk-ltd-for-arabs",
           )}
@@ -294,7 +294,7 @@ export default async function UkLtdForArabsPage({ searchParams }: PageProps) {
           {isEn ? "Free WhatsApp consultation" : "استشارة مجانية واتساب"}
         </a>
         <Link href={L("/")} className="btn btn-outline-gold">
-          {isEn ? "Form a UK company from £450" : "تأسيس شركة في بريطانيا من £450"}
+          {isEn ? "Form a UK company from £450" : "تسجيل شركة Ltd من £450"}
         </Link>
         <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
           {isEn ? "Companies House registration steps" : "خطوات التسجيل لدى Companies House"}
