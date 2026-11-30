@@ -413,10 +413,7 @@ export default async function GuideIndexPage({
               Packages
             </Link>
             {" · "}
-            <Link
-              href={isEn ? "/en" : L("/uk-company-formation")}
-              className="text-[var(--eteform-gold)]"
-            >
+            <Link href="/en" className="text-[var(--eteform-gold)]">
               UK Ltd registration
             </Link>
             .
