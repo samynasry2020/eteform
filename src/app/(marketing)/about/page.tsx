@@ -31,8 +31,8 @@ async function generateMetadataPreUiLang({
   const locale = await getRequestLocale(searchParams);
   const isEn = locale === "en";
   const title = isEn
-    ? "About us | UK Ltd registration agent"
-    : "من نحن | وكيل تأسيس شركات بريطانية";
+    ? "About us | Registered ACSP agent since 2015"
+    : "من نحن | وكيل ACSP مسجّل منذ 2015";
   const description = isEn
     ? "Eteform.com Ltd is a registered ACSP (09613257, since 2015). We form UK limited companies remotely from London, with Arabic support. Start your UK Ltd order."
     : "Eteform.com Ltd وكيل ACSP مسجّل منذ 2015 برقم 09613257. نؤسس شركات بريطانية عن بُعد من لندن، بدعم عربي. ابدأ طلب التأسيس أو راسل الفريق.";
@@ -55,7 +55,7 @@ async function generateMetadataPreUiLang({
           "ACSP",
           "Companies House",
           "تسجيل شركة Ltd",
-          "وكيل تأسيس شركات بريطانية",
+          "وكيل ACSP",
           "مكتب Eteform في لندن",
         ],
     ...pageSocialMeta({
@@ -113,8 +113,8 @@ export default async function AboutPage({ searchParams }: PageProps) {
             <ProseText locale={locale}>{about.lead}</ProseText>
           </p>
           <div className="eteform-about-hero-actions">
-            <Link href={L("/order")} className="btn btn-gold">
-              {isEn ? "Start your UK Ltd order" : "ابدأ طلب التأسيس"}
+            <Link href={L("/")} className="btn btn-gold">
+              {isEn ? "Homepage — start from £450" : "الرئيسية — ابدأ من £450"}
             </Link>
             <Link href={L("/contact")} className="btn btn-outline-gold">
               {isEn ? "Contact the team" : "راسل الفريق"}
