@@ -28,8 +28,8 @@ async function generateMetadataPreUiLang({
   const copy = getContactPage(locale);
   const isEn = locale === "en";
   const title = isEn
-    ? "Contact us | UK Ltd registration support"
-    : "تواصل معنا | دعم تأسيس الشركات البريطانية";
+    ? "Contact us | Eteform support team"
+    : "تواصل معنا | فريق دعم إيتيفورم";
   return {
     title,
     description: copy.lead,
@@ -45,8 +45,8 @@ async function generateMetadataPreUiLang({
       : [
           "تواصل مع إيتيفورم",
           "دعم تسجيل شركة Ltd",
-          "واتساب تأسيس شركات",
-          "تأسيس شركات",
+          "واتساب إيتيفورم",
+          "خدمة العملاء",
           "start@eteform.com",
           "شركة بريطانية مسجّلة",
         ],
@@ -161,18 +161,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
               <span className="eteform-contact-channel-hint">
                 {copy.whatsappHint}
               </span>
-            </a>
-
-            <a
-              className="eteform-contact-channel"
-              href={`tel:+${siteConfig.customerServicePhone}`}
-            >
-              <span className="eteform-contact-channel-label">
-                {isEn ? "Customer service" : "خدمة العملاء"}
-              </span>
-              <strong dir="ltr">
-                {siteConfig.customerServicePhoneDisplay}
-              </strong>
             </a>
 
             <Link className="eteform-contact-channel" href={L("/login")}>
@@ -301,19 +289,24 @@ export default async function ContactPage({ searchParams }: PageProps) {
                 </a>
               </li>
               <li>
-                <span>{isEn ? "Customer service" : "خدمة العملاء"}</span>
-                <a
-                  href={`tel:+${siteConfig.customerServicePhone}`}
-                  dir="ltr"
-                >
-                  {siteConfig.customerServicePhoneDisplay}
-                </a>
-              </li>
-              <li>
                 <span>
                   {isEn ? "UAE office" : "فرع الإمارات"}
                 </span>
                 <strong dir="ltr">{siteConfig.uaeAddress}</strong>
+              </li>
+              <li>
+                <span>{isEn ? "UAE phone" : "هاتف الإمارات"}</span>
+                <a href="tel:+971525441689" dir="ltr">
+                  +971 52 544 1689
+                </a>
+              </li>
+              <li>
+                <span>
+                  {isEn
+                    ? "Sharjah Free Zone agent registration"
+                    : "رقم تسجيل وكيل المنطقة الحرة — الشارقة"}
+                </span>
+                <strong dir="ltr">{siteConfig.sharjahFreeZoneAgentNo}</strong>
               </li>
               <li>
                 {/* EN: the link text already reads "WhatsApp"; no duplicate label. */}
