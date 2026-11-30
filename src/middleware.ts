@@ -499,8 +499,9 @@ function withLocaleRequestHeaders(
 }
 
 function localRewriteUrl(request: NextRequest, pathname: string) {
+  // Never copy request.nextUrl.port — a forged Host/:port can SSRF other
+  // loopback services. Only the process listen port is trusted.
   const port =
-    request.nextUrl.port ||
     process.env.PORT ||
     (process.env.NODE_ENV === "production" ? "3010" : "3000");
   // Pin to loopback path only — never allow `//host` to become an absolute URL.
