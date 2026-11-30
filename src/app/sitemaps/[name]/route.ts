@@ -12,15 +12,13 @@ export const revalidate = 3600;
 
 type Params = { params: Promise<{ name: string }> };
 
-/** Child sitemaps: /sitemaps/pages.xml | catalog.xml | activities.xml | guides.xml
- *  Legacy `/sitemaps/services.xml` is not a real segment (UK services live in pages.xml).
- *  Return an empty urlset so old GSC submissions stop 404-ing. */
+/** Child sitemaps: /sitemaps/pages.xml | catalog.xml | activities.xml | guides.xml */
 export async function GET(_req: Request, { params }: Params) {
   const { name: raw } = await params;
   const name = raw.replace(/\.xml$/i, "");
+  // Retired empty child (was briefly stubbed); Gone so GSC stops treating it as a feed.
   if (name === "services") {
-    const xml = serializeUrlSet([]);
-    return new NextResponse(xml, { headers: SITEMAP_XML_HEADERS });
+    return new NextResponse(null, { status: 410 });
   }
   if (!isSitemapSegment(name)) {
     return new NextResponse("Not Found", { status: 404 });

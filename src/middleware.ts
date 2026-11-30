@@ -411,6 +411,20 @@ function seoPackageOneHopRedirect(request: NextRequest, pathname: string): NextR
   return applyLocaleCookie(request, seoRedirect(request, dest, { status: 301 }), toEn ? "en" : "ar");
 }
 
+/** Keep redirect/rewrite targets on-origin: reject protocol-relative `//host`. */
+function safeSitePath(pathname: string): string {
+  let path = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  // Collapse accidental protocol-relative forms (`//evil` / `/\\evil`).
+  while (path.startsWith("//") || path.startsWith("/\\")) {
+    path = `/${path.replace(/^[/\\]+/, "")}`;
+  }
+  // Never allow scheme-relative or absolute URLs through Location builders.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.includes("://")) {
+    return "/";
+  }
+  return path || "/";
+}
+
 function seoRedirect(
   request: NextRequest,
   pathname: string,
@@ -420,7 +434,7 @@ function seoRedirect(
   let status = init?.status ?? 301;
   if (status === 308) status = 301;
   if (status === 307) status = 302;
-  const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const path = safeSitePath(pathname);
   const search = init?.search ?? "";
   const target = new URL(`${path}${search}`, publicSiteOrigin(request));
   // HTTP Location must be ASCII; never leak CR/LF into the header.
@@ -489,8 +503,13 @@ function localRewriteUrl(request: NextRequest, pathname: string) {
     request.nextUrl.port ||
     process.env.PORT ||
     (process.env.NODE_ENV === "production" ? "3010" : "3000");
-  const destPath = pathname + (request.nextUrl.search || "");
-  return new URL(destPath, `http://127.0.0.1:${port}`);
+  // Pin to loopback path only — never allow `//host` to become an absolute URL.
+  const destPath = safeSitePath(pathname) + (request.nextUrl.search || "");
+  const url = new URL(destPath, `http://127.0.0.1:${port}`);
+  url.protocol = "http:";
+  url.hostname = "127.0.0.1";
+  url.port = String(port);
+  return url;
 }
 
 const STAFF = new Set(["SUPER_ADMIN", "ADMIN", "SUPPORT"]);
@@ -957,6 +976,26 @@ export async function middleware(request: NextRequest) {
       /^\/wp-sitemap-.+\.xml$/i.test(bareFeed)
     ) {
       return seoRedirect(request, "/sitemap.xml", { status: 301 });
+    }
+    // Legacy Yoast/WP guide sitemaps (GSC referring URLs) → live guides child.
+    if (
+      /^\/guide\/(post|page|category|author|news|articles?)-?sitemap(\d+)?\.xml$/i.test(
+        bareFeed,
+      ) ||
+      bareFeed === "/guide/sitemap_index.xml" ||
+      bareFeed === "/guide/sitemap.xml"
+    ) {
+      return seoRedirect(request, "/sitemaps/guides.xml", { status: 301 });
+    }
+    // Retired empty services child — stop serving a 200 empty urlset to crawlers.
+    if (bareFeed === "/sitemaps/services.xml") {
+      return new NextResponse(null, {
+        status: 410,
+        headers: {
+          "Cache-Control": "public, max-age=3600",
+          "CDN-Cache-Control": "public, max-age=3600",
+        },
+      });
     }
   }
 
