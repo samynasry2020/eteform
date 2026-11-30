@@ -200,8 +200,8 @@ export default async function GuideIndexPage({
         }
         lead={
           isEn
-            ? "Long-tail articles for people who already have a UK Ltd or are researching tax, banking and compliance — not the page to start formation. To form a company remotely from £450, go to the [homepage](/en). Filing steps: [Companies House registration](/en/uk-company-formation). Fees: [formation cost](/en/uk-company-formation-cost). Tiers: [packages](/en/packages)."
-            : "مقالات طويلة الذيل لمن لديه شركة بريطانية أو يبحث في الضرائب والحسابات والامتثال — وليست صفحة بدء التأسيس. لتأسيس شركة عن بُعد من £450 اذهب إلى [الرئيسية](/). خطوات التسجيل: [Companies House](/uk-company-formation). التكلفة: [تكلفة التأسيس](/uk-company-formation-cost). المستويات: [الباقات](/packages)."
+            ? "Long-tail articles for people who already have a UK Ltd or are researching tax, banking and compliance — not the page to start formation. New company? Go to the [homepage](/en) (from £450). Filing steps: [Companies House registration](/en/uk-company-formation). Fees: [formation cost](/en/uk-company-formation-cost). Tiers: [packages](/en/packages)."
+            : "مقالات طويلة الذيل لمن لديه شركة بريطانية أو يبحث في الضرائب والحسابات والامتثال — وليست صفحة بدء التأسيس. شركة جديدة؟ ابدأ من [الرئيسية](/) (من £450). خطوات التسجيل: [Companies House](/uk-company-formation). التكلفة: [تكلفة التأسيس](/uk-company-formation-cost). المستويات: [الباقات](/packages)."
         }
         locale={locale}
         markdownLinks
@@ -215,8 +215,8 @@ export default async function GuideIndexPage({
       <p className="mt-4 flex flex-wrap gap-3">
         <Link href={L("/")} className="btn btn-gold">
           {isEn
-            ? "Form a UK company from £450"
-            : "تسجيل شركة Ltd من £450"}
+            ? "Homepage — start from £450"
+            : "الرئيسية — ابدأ من £450"}
         </Link>
         <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
           {isEn
@@ -286,19 +286,19 @@ export default async function GuideIndexPage({
       <p className="mt-6 leading-8 text-[var(--eteform-muted)]">
         {isEn ? (
           <>
-            Not formed yet? Start with{" "}
+            Not formed yet? Start on the{" "}
             <Link href="/en" className="link-gold underline">
-              UK Ltd registration
+              homepage
             </Link>
             .
           </>
         ) : (
           <>
-            لم تؤسس شركتك بعد؟ ابدأ من{" "}
+            لم تؤسس شركتك بعد؟ مسار التأسيس على{" "}
             <Link href="/" className="link-gold underline">
-              تسجيل شركة Ltd
-            </Link>{" "}
-            عن بُعد، ثم ارجع لهذه المقالات بعد التأسيس.
+              الرئيسية
+            </Link>
+            ، ثم ارجع لهذه المقالات بعد التسجيل.
           </>
         )}
       </p>
