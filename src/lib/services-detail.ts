@@ -1448,7 +1448,7 @@ const details: Record<string, DetailExtra> = {
       "مسار إرشادي لاختيار جهة فتح حساب Business مناسبة لغير المقيمين بعد التأسيس — المستندات، ترتيب الخيارات، وأسباب الرفض المتكررة.",
     seoTitle: "فتح حساب بنكي لشركتك البريطانية بدون سفر | Wise وRevolut 2026",
     seoDescription:
-      "بعد تأسيس شركة في بريطانيا: كيف تجهّز ملف فتح حساب Business مع Wise أو Revolut أو بنك تقليدي. إرشاد مجاني — نجهّز ملفاً واضحاً ومتوافقاً؛ القرار للجهة المختصة.",
+      "بعد تسجيل شركة Ltd: كيف تجهّز ملف فتح حساب Business مع Wise أو Revolut أو بنك تقليدي. إرشاد مجاني — نجهّز ملفاً واضحاً ومتوافقاً؛ القرار للجهة المختصة.",
     keywords: [
       "حساب بنكي شركة بريطانية",
       "Wise Business لغير المقيمين",
@@ -2306,7 +2306,7 @@ export const serviceDetails: ServiceDetail[] = servicesContentAr.map((s) => {
       lead: s.body,
       seoTitle: `${s.title} | Eteform`,
       seoDescription: s.body,
-      keywords: [s.title, "تأسيس شركة في بريطانيا"],
+      keywords: [s.title, "تسجيل شركة Ltd"],
       sections: [{ title: "نظرة عامة", body: s.body }],
       faqs: [],
     };

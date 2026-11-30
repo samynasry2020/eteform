@@ -153,7 +153,7 @@ export function formationKeywords(locale: SiteLocale = "ar", extra: string[] = [
           "Companies House",
           "تأسيس شركات UK عن بُعد",
           "عنوان مسجل لندن",
-          "باقات تأسيس شركة بريطانية من £450",
+          "باقات تسجيل شركة Ltd من £450",
         ];
   return [...core, ...extra.filter(Boolean)];
 }
@@ -199,7 +199,7 @@ export function countryCommercialKeywordsAr(
     banks[slug] || [
       `تأسيس شركة بريطانية من ${countryName}`,
       `تأسيس شركة UK من ${countryName}`,
-      `تأسيس شركة في بريطانيا من ${countryName}`,
+      `تسجيل شركة Ltd من ${countryName}`,
       "تأسيس شركة عن بُعد",
       "شركة بريطانية لـ Stripe",
       countryName,
@@ -214,7 +214,7 @@ export function countryCommercialKeywordsEn(
 ): string[] {
   const banks: Record<string, string[]> = {
     egypt: [
-      "UK company formation from Egypt",
+      "UK Ltd registration from Egypt",
       "UK Ltd from Cairo",
       "British company for Egyptians",
       "form UK Ltd from Egypt",
@@ -223,7 +223,7 @@ export function countryCommercialKeywordsEn(
       "remote UK Ltd Egypt",
     ],
     saudi: [
-      "UK company formation from Saudi Arabia",
+      "UK Ltd registration from Saudi Arabia",
       "UK Ltd from Riyadh",
       "UK company from Jeddah",
       "form UK Ltd Saudi Arabia",
@@ -232,7 +232,7 @@ export function countryCommercialKeywordsEn(
       "remote UK Ltd Saudi",
     ],
     uae: [
-      "UK company formation from Dubai",
+      "UK Ltd registration from Dubai",
       "UK Ltd from UAE",
       "UK company from Abu Dhabi",
       "Free Zone and UK Ltd",
@@ -243,7 +243,7 @@ export function countryCommercialKeywordsEn(
   };
   return (
     banks[slug] || [
-      `UK company formation from ${countryName}`,
+      `UK Ltd registration from ${countryName}`,
       `form a UK company from ${countryName}`,
       `UK Ltd from ${countryName}`,
       "UK Ltd for non-residents",
