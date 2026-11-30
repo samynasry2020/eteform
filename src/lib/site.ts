@@ -46,8 +46,8 @@ export const siteConfig = {
   /** Sharjah innovation-park office (display + schema). */
   uaeAddress:
     "Block C-C01-198, Sharjah Research, Technology and Innovation Park, Sharjah, United Arab Emirates.",
-  /** Stripe agent registration / partner referral for the UAE office. */
-  stripeAgentReferral: "233",
+  /** Sharjah Free Zone agent registration / referral for the UAE office. */
+  sharjahFreeZoneAgentNo: "233",
   sameAs: [
     "https://www.facebook.com/Eteform",
     "https://www.linkedin.com/company/eteform/",
@@ -67,7 +67,7 @@ export type SiteOffice = {
   phoneDisplay?: string;
   phoneLabelAr?: string;
   phoneLabelEn?: string;
-  /** Optional trust credential (e.g. Stripe agent referral). */
+  /** Optional trust credential (e.g. Sharjah Free Zone agent no.). */
   credentialLabelAr?: string;
   credentialLabelEn?: string;
   credentialValueAr?: string;
@@ -99,10 +99,10 @@ export const siteOffices: readonly SiteOffice[] = [
     phoneDisplay: "+971 52 544 1689",
     phoneLabelAr: "الهاتف",
     phoneLabelEn: "Phone",
-    credentialLabelAr: "رقم إحالة وكيل Stripe",
-    credentialLabelEn: "Stripe agent referral",
-    credentialValueAr: siteConfig.stripeAgentReferral,
-    credentialValueEn: siteConfig.stripeAgentReferral,
+    credentialLabelAr: "رقم تسجيل وكيل المنطقة الحرة — الشارقة",
+    credentialLabelEn: "Sharjah Free Zone agent registration",
+    credentialValueAr: siteConfig.sharjahFreeZoneAgentNo,
+    credentialValueEn: siteConfig.sharjahFreeZoneAgentNo,
   },
 ];
 

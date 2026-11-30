@@ -303,10 +303,10 @@ export default async function ContactPage({ searchParams }: PageProps) {
               <li>
                 <span>
                   {isEn
-                    ? "Stripe agent referral"
-                    : "رقم إحالة وكيل Stripe"}
+                    ? "Sharjah Free Zone agent registration"
+                    : "رقم تسجيل وكيل المنطقة الحرة — الشارقة"}
                 </span>
-                <strong dir="ltr">{siteConfig.stripeAgentReferral}</strong>
+                <strong dir="ltr">{siteConfig.sharjahFreeZoneAgentNo}</strong>
               </li>
               <li>
                 {/* EN: the link text already reads "WhatsApp"; no duplicate label. */}
