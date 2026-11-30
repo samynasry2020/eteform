@@ -18,6 +18,27 @@ test("classifies unsubscribe and stops follow-ups", () => {
   assert.equal(r.leadStatus, "UNSUBSCRIBED");
 });
 
+test("standalone STOP unsubscribes", () => {
+  const r = classifyInboundReply({ bodyText: "STOP" });
+  assert.equal(r.category, "UNSUBSCRIBE");
+});
+
+test("quoted compliance footer with interested reply is not unsubscribe", () => {
+  const r = classifyInboundReply({
+    subject: "Re: UK company formation — Acme",
+    bodyText: [
+      "Interested — please send pricing.",
+      "",
+      "On Mon, someone wrote:",
+      "> Hi Ada,",
+      "> If this is not relevant, reply STOP and we will not contact you again.",
+      "> https://eteform.com",
+    ].join("\n"),
+  });
+  assert.equal(r.category, "INTERESTED");
+  assert.notEqual(r.category, "UNSUBSCRIBE");
+});
+
 test("classifies interested Arabic reply", () => {
   const r = classifyInboundReply({
     bodyText: "مهتم، أرسل عرض السعر من فضلك",
