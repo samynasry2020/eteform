@@ -2,6 +2,25 @@
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Known multi-part public suffixes — not registrable alone. */
+const MULTI_PART_PUBLIC_SUFFIXES = new Set([
+  "co.uk",
+  "org.uk",
+  "ac.uk",
+  "gov.uk",
+  "com.au",
+  "net.au",
+  "co.nz",
+  "co.jp",
+  "com.br",
+  "co.za",
+  "com.eg",
+  "com.sa",
+  "co.ae",
+  "com.ae",
+  "org.ae",
+]);
+
 export function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
 }
@@ -21,23 +40,41 @@ function emailDomain(email: string): string | null {
   return parts.length === 2 && parts[1] ? parts[1] : null;
 }
 
-/** Organizational domain alignment (exact or subdomain). */
+/** True when domain looks like a registrable org domain, not a public suffix. */
+export function isRegistrableDomain(domain: string): boolean {
+  const d = domain.toLowerCase().replace(/^\.+|\.+$/g, "");
+  const labels = d.split(".").filter(Boolean);
+  if (labels.length < 2) return false; // "com", "uk"
+  const lastTwo = labels.slice(-2).join(".");
+  if (MULTI_PART_PUBLIC_SUFFIXES.has(lastTwo) && labels.length < 3) {
+    return false; // "co.uk"
+  }
+  return true;
+}
+
+/**
+ * Organizational domain alignment.
+ * Exact match, or subdomain of a registrable parent — never `com` ≈ `example.com`.
+ */
 export function domainsAligned(a: string, b: string): boolean {
   const left = a.toLowerCase().replace(/^\.+|\.+$/g, "");
   const right = b.toLowerCase().replace(/^\.+|\.+$/g, "");
   if (!left || !right) return false;
-  return left === right || left.endsWith(`.${right}`) || right.endsWith(`.${left}`);
+  if (left === right) return isRegistrableDomain(left);
+  if (left.endsWith(`.${right}`) && isRegistrableDomain(right)) return true;
+  if (right.endsWith(`.${left}`) && isRegistrableDomain(left)) return true;
+  return false;
 }
 
 /**
  * From-aligned Authentication-Results check.
  *
- * Unaligned `spf=pass` (envelope) is NOT enough — spoofed From often still
- * has SPF pass on the forwarder path. Require:
- * - `dmarc=pass`, or
- * - `dkim=pass` with `header.d` aligned to From domain
+ * Requires:
+ * - `dmarc=pass` AND aligned `header.from`, or
+ * - `dkim=pass` with `header.d` aligned to From (registrable domain)
  *
- * Explicit `dmarc=fail` always rejects, even if SPF/DKIM substrings pass.
+ * Rejects: unaligned SPF, bare `dmarc=pass` without header.from, `dmarc=fail`,
+ * and public-suffix parents (`header.d=com`).
  */
 export function authenticationResultsPass(
   authenticationResults: string | null | undefined,
@@ -45,22 +82,23 @@ export function authenticationResultsPass(
 ): boolean {
   if (!authenticationResults?.trim() || !fromEmail) return false;
   const fromDomain = emailDomain(fromEmail);
-  if (!fromDomain) return false;
+  if (!fromDomain || !isRegistrableDomain(fromDomain)) return false;
 
   const t = authenticationResults.toLowerCase();
 
   if (/\bdmarc\s*=\s*fail\b/.test(t)) return false;
 
   if (/\bdmarc\s*=\s*pass\b/.test(t)) {
-    // Prefer header.from alignment when present; otherwise DMARC pass implies alignment.
-    const headerFrom = t.match(/header\.from\s*=\s*([a-z0-9._+-]+@[a-z0-9.-]+|[a-z0-9.-]+)/)?.[1];
-    if (headerFrom) {
-      const hfDomain = headerFrom.includes("@")
-        ? emailDomain(headerFrom)
-        : headerFrom;
-      if (hfDomain && !domainsAligned(hfDomain, fromDomain)) return false;
-    }
-    return true;
+    const headerFromRaw = t.match(
+      /header\.from\s*=\s*([a-z0-9._+-]+@[a-z0-9.-]+|[a-z0-9.-]+)/,
+    )?.[1];
+    // Bare dmarc=pass without header.from is insufficient (caller-injected risk).
+    if (!headerFromRaw) return false;
+    const hfDomain = headerFromRaw.includes("@")
+      ? emailDomain(headerFromRaw)
+      : headerFromRaw;
+    if (hfDomain && domainsAligned(hfDomain, fromDomain)) return true;
+    return false;
   }
 
   for (const match of t.matchAll(/\bdkim\s*=\s*pass\b[^;]*/g)) {
@@ -69,7 +107,6 @@ export function authenticationResultsPass(
     if (d && domainsAligned(d, fromDomain)) return true;
   }
 
-  // SPF alone never authenticates From identity for CRM mutation.
   return false;
 }
 
@@ -103,7 +140,6 @@ export function evaluateInboundTrust(input: {
     };
   }
 
-  // Lead CRM mutation requires draft Message-ID binding OR From-aligned auth.
   const trusted = input.draftBound || input.authVerified;
   if (!trusted) {
     return {
@@ -125,7 +161,8 @@ export function evaluateInboundTrust(input: {
     authVerified: input.authVerified,
     hasPriorOutbound: input.hasPriorOutbound,
     allowLeadMutation: true,
-    allowGlobalSuppression: true,
+    // Shared ProspectSuppression only on reply-thread binding — never auth alone.
+    allowGlobalSuppression: input.draftBound,
     reason: input.draftBound ? "draft_bound" : "auth_results_aligned",
   };
 }
