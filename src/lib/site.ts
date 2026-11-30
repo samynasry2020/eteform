@@ -87,6 +87,11 @@ export const siteOffices: readonly SiteOffice[] = [
     countryAr: "الإمارات العربية المتحدة — الشارقة",
     countryEn: "United Arab Emirates — Sharjah",
     address: siteConfig.uaeAddress,
+    /** UAE WhatsApp (E.164 digits, no +) */
+    phoneDigits: "971525441689",
+    phoneDisplay: "+971 52 544 1689",
+    phoneLabelAr: "واتساب الإمارات",
+    phoneLabelEn: "UAE WhatsApp",
   },
 ];
 
