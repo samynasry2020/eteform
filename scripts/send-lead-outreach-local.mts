@@ -1,11 +1,11 @@
 #!/usr/bin/env npx tsx
 /**
- * Lead outreach via local Postfix only (mail.eteform.com / 127.0.0.1:25).
- * Do NOT use Zoho API / Composio Zoho for this path.
+ * Direct customer acquisition via local Postfix (127.0.0.1:25).
+ * Do NOT use Zoho. Always CC start@eteform.com.
+ * Human approval required before live send (--dry-run first).
  *
- * Always CC start@eteform.com.
- * Human approval required before live send (use --dry-run first).
- * Follow .cursor/rules/eteform-b2b-cold-email.mdc
+ * Campaign: DIRECT customers only (not referral/reseller/agency partnership).
+ * See .cursor/rules/eteform-direct-customer-acquisition.mdc
  *
  * Usage:
  *   npx tsx scripts/send-lead-outreach-local.mts --dry-run
@@ -21,121 +21,107 @@ type LeadMail = {
 
 const FROM = process.env.EMAIL_FROM?.trim() || "Eteform <start@eteform.com>";
 const REPLY_TO = "start@eteform.com";
-/** Always CC ops inbox on every lead send. */
 const CC = "start@eteform.com";
 
 const SIG = `Samy Abdelmalak
-ETEFORM.COM LTD
+ETEFORM
 start@eteform.com
-https://eteform.com`;
+https://eteform.com
 
-/**
- * Personalized drafts only — replace/extend after research + owner approval.
- * No prices, CRNs, or keyword CTAs in first-touch cold email.
- */
+ETEFORM.COM LTD
+167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF
+If this is not relevant, reply “unsubscribe” and we will not contact you again.`;
+
+/** Direct-customer drafts only — owner approval before live send. */
 const MAILS: LeadMail[] = [
   {
     to: "sahil@exotiqa.ae",
-    subject: "Exotiqa and a UK company — quick thought",
+    subject: "Exotiqa — UK company for international growth?",
     text: `Dear Sahil,
 
-I came across Exotiqa’s designer eyewear — designed in Dubai with a clear international positioning — and wanted to reach out briefly.
+I noticed Exotiqa’s designer eyewear — designed in Dubai with a clear international feel — and wanted to reach out briefly.
 
-ETEFORM supports ecommerce founders who are expanding beyond their home market and need a UK company as part of that step: cleaner supplier contracts, overseas trading setup, and a more structured international footprint.
+ETEFORM helps ecommerce founders set up a UK company when they are expanding suppliers, contracts, or markets abroad. It is a practical corporate step, not a long product pitch.
 
-If that is on your radar for Exotiqa, I would be glad to compare notes on what usually makes sense at your stage — no hard sell, just a practical conversation.
-
-Would you be open to a short call this week or next?
-
-${SIG}`,
-  },
-  {
-    to: "miqbal@dotcommerce.co",
-    subject: "Referral idea for Dot Commerce clients expanding internationally",
-    text: `Dear Mudassar,
-
-Dot Commerce’s work building high-performance stores on Shopify, Adobe Commerce, and BigCommerce for scaling brands stood out — particularly the focus on conversion and long-term platform growth.
-
-When those clients later need a UK company for cross-border trading, ETEFORM can take that handoff cleanly: formation and ongoing corporate administration, so your team stays focused on commerce engineering.
-
-If referrals of that kind would add value for your clients, I would welcome a short conversation about how a simple partner introduction could work.
-
-Would a 15-minute call be useful?
-
-${SIG}`,
-  },
-  {
-    to: "moiz@expandabley.com",
-    subject: "Partner handoff for Expandabley ecommerce clients",
-    text: `Dear Moiz,
-
-I work with ecommerce agencies in the UAE whose clients eventually need a UK company as they sell or contract internationally.
-
-ETEFORM handles that corporate side — formation and practical administration — so agencies like Expandabley can stay focused on growth work and still offer a reliable next step when the question comes up.
-
-If that kind of referral handoff would be useful for your clients, I would be glad to explore it briefly.
-
-Are you open to a short intro call?
-
-${SIG}`,
-  },
-  {
-    to: "shafraz@adzyn.com",
-    subject: "ADZYN clients who need a UK company — partnership angle",
-    text: `Dear Shafraz,
-
-ADZYN’s ecommerce and growth work in Dubai caught my attention — especially supporting brands that are building a serious online presence.
-
-Occasionally those brands need a UK company as they expand suppliers, contracts, or markets. ETEFORM can support that step as a quiet referral partner, without pulling your team into corporate admin.
-
-If that would strengthen what you can offer selected clients, I would be happy to discuss a light-touch introduction process.
-
-Would it make sense to connect for 15 minutes?
+If that is something you have considered for Exotiqa, would a short call this week or next be useful?
 
 ${SIG}`,
   },
   {
     to: "mukta@misspalettable.com",
-    subject: "MissPalettable — UK company for international growth?",
+    subject: "MissPalettable — UK company question",
     text: `Dear Mukta,
 
-MissPalettable’s conscious beauty curation in the UAE is a clear niche, and brands at that stage often start weighing international suppliers and shipping more carefully.
+MissPalettable’s conscious beauty curation in the UAE stood out — especially the focus on carefully chosen skincare and cosmetics.
 
-ETEFORM helps founders set up a UK company when that expansion path becomes real — practical corporate structure without turning the conversation into a product pitch.
+As brands like yours grow, some founders look at a UK company to support international suppliers or shipping more cleanly. ETEFORM handles that formation step remotely for non-UK residents.
 
-If a UK entity is something you have considered for MissPalettable, I would be glad to share how founders in similar positions usually approach it.
-
-Would a brief call be helpful?
+Have you considered a UK entity for MissPalettable, or is that not on the radar yet?
 
 ${SIG}`,
   },
   {
     to: "reem@thewallpaperkids.com",
-    subject: "The Wallpaper Kids — international structure conversation",
+    subject: "The Wallpaper Kids — international structure",
     text: `Dear Reem,
 
-The Wallpaper Kids’ sensory-informed designs for children’s spaces — created in Dubai and delivered internationally — stood out as a brand already operating across borders.
+The Wallpaper Kids’ sensory-informed designs for children’s spaces — created in Dubai and delivered internationally — caught my attention.
 
-As that footprint grows, some founders look at a UK company to support overseas customers, suppliers, or contracts more cleanly. ETEFORM helps with that corporate step in a straightforward way.
+ETEFORM helps founders in a similar position set up a UK company when overseas customers or suppliers make that structure useful.
 
-If that is relevant for where you are taking the brand, I would welcome a short conversation.
-
-Would you be open to connecting?
+Is a UK company something you have thought about for the brand, or would you rather leave it for later?
 
 ${SIG}`,
   },
   {
     to: "omar.aboelsoud@shopbelong.com",
-    subject: "belong والتوسّع الدولي — فكرة مختصرة",
+    subject: "belong — شركة بريطانية للتوسّع؟",
     text: `الأستاذ عمر،
 
-اطلعت على مشروع belong في الأثاث والديكور المنزلي، ولاحظت أنكم تعملون على نطاق واسع يشمل فئات متعددة وبرامج للتجار.
+اطلعت على مشروع belong للأثاث والديكور، وواضح أنكم تعملون على نطاق واسع داخل السوق.
 
-عند التوسّع أو التعامل مع موردين ومدفوعات خارج السوق المحلي، يحتاج كثير من المؤسسين إلى هيكل شركة بريطانية بسيط وواضح. ETEFORM تقدّم هذا الجانب بشكل عملي دون تعقيد غير ضروري.
+عند التعامل مع موردين أو عملاء خارج السوق المحلي، يفضّل بعض المؤسسين هيكل شركة بريطانية بسيط وواضح. ETEFORM تساعد في التأسيس عن بُعد لغير المقيمين في بريطانيا.
 
-إذا كان الموضوع على راداركم لـ belong، يسعدني أن نناقشه باختصار ونرى إن كان مناسباً لمرحلتكم الحالية.
+هل موضوع الشركة البريطانية على رادارك لـ belong حالياً؟
 
-هل يناسبك مكالمة قصيرة خلال الأيام القادمة؟
+${SIG}`,
+  },
+  {
+    to: "mansi@thesleepchapter.com",
+    subject: "The Sleep Chapter — UK company for growth?",
+    text: `Dear Mansi,
+
+The Sleep Chapter’s weighted blankets — focused on better sleep and deep-pressure comfort, with UAE shipping — stood out as a clear consumer brand.
+
+ETEFORM helps ecommerce founders set up a UK company when international suppliers or markets become part of the next stage.
+
+Would a brief conversation about that be useful for The Sleep Chapter, or is it not a priority right now?
+
+${SIG}`,
+  },
+  {
+    to: "vaibhav.singh@luxuryforyou.com",
+    subject: "Luxury For You — UK corporate structure",
+    text: `Dear Vaibhav,
+
+Luxury For You’s members-only access to designer fashion — born in Dubai with global shipping — looks like a brand built for international customers from day one.
+
+ETEFORM supports founders who want a UK company as part of that international footprint: a clean corporate base for overseas trading and contracts.
+
+Is that something you have explored for Luxury For You?
+
+${SIG}`,
+  },
+  {
+    to: "nihal@bhealth.shop",
+    subject: "B. Health Shop — UK company for international ops?",
+    text: `Dear Nihal,
+
+B. Health Shop’s focus on practitioner-grade supplements in the UAE stood out — particularly the clinician-trusted, clean-label positioning.
+
+As health ecommerce brands expand sourcing or markets, some founders use a UK company for a clearer international structure. ETEFORM helps with that formation step for non-UK residents.
+
+Would a short call be helpful, or is a UK entity not relevant for you at the moment?
 
 ${SIG}`,
   },
@@ -156,6 +142,7 @@ async function main() {
     JSON.stringify(
       {
         mode: dry ? "dry-run" : "live",
+        campaign: "direct-customer-acquisition",
         from: FROM,
         cc: CC,
         via: "local-postfix",
