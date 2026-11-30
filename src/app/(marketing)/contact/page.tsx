@@ -28,8 +28,8 @@ async function generateMetadataPreUiLang({
   const copy = getContactPage(locale);
   const isEn = locale === "en";
   const title = isEn
-    ? "Contact us | UK Ltd registration support"
-    : "تواصل معنا | دعم تأسيس الشركات البريطانية";
+    ? "Contact us | Eteform support team"
+    : "تواصل معنا | فريق دعم إيتيفورم";
   return {
     title,
     description: copy.lead,
@@ -45,8 +45,8 @@ async function generateMetadataPreUiLang({
       : [
           "تواصل مع إيتيفورم",
           "دعم تسجيل شركة Ltd",
-          "واتساب تأسيس شركات",
-          "تأسيس شركات",
+          "واتساب إيتيفورم",
+          "خدمة العملاء",
           "start@eteform.com",
           "شركة بريطانية مسجّلة",
         ],
@@ -161,18 +161,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
               <span className="eteform-contact-channel-hint">
                 {copy.whatsappHint}
               </span>
-            </a>
-
-            <a
-              className="eteform-contact-channel"
-              href={`tel:+${siteConfig.customerServicePhone}`}
-            >
-              <span className="eteform-contact-channel-label">
-                {isEn ? "Customer service" : "خدمة العملاء"}
-              </span>
-              <strong dir="ltr">
-                {siteConfig.customerServicePhoneDisplay}
-              </strong>
             </a>
 
             <Link className="eteform-contact-channel" href={L("/login")}>
@@ -298,15 +286,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
                 <span>{isEn ? "UK phone" : "هاتف بريطانيا"}</span>
                 <a href={`tel:+${siteConfig.whatsappPhone}`} dir="ltr">
                   {siteConfig.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <span>{isEn ? "Customer service" : "خدمة العملاء"}</span>
-                <a
-                  href={`tel:+${siteConfig.customerServicePhone}`}
-                  dir="ltr"
-                >
-                  {siteConfig.customerServicePhoneDisplay}
                 </a>
               </li>
               <li>
