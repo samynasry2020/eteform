@@ -17,6 +17,8 @@ type LeadMail = {
 
 const FROM = process.env.EMAIL_FROM?.trim() || "Eteform <start@eteform.com>";
 const REPLY_TO = "start@eteform.com";
+/** Always BCC/CC ops inbox on every lead send. */
+const CC = "start@eteform.com";
 
 /** Formal partnership / founder templates — edit list before live send. */
 const MAILS: LeadMail[] = [
@@ -192,6 +194,7 @@ async function main() {
       {
         mode: dry ? "dry-run" : "live",
         from: FROM,
+        cc: CC,
         via: "local-postfix",
         count: MAILS.length,
       },
@@ -209,6 +212,7 @@ async function main() {
       from: FROM,
       replyTo: REPLY_TO,
       to: mail.to,
+      cc: CC,
       subject: mail.subject,
       text: mail.text,
     });
@@ -216,6 +220,7 @@ async function main() {
       JSON.stringify({
         ok: true,
         to: mail.to,
+        cc: CC,
         messageId: info.messageId,
         response: info.response,
         accepted: info.accepted,
