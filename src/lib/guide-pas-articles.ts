@@ -69,15 +69,15 @@ export const pasGuideArticles: LocalGuideArticle[] = [
   },
   {
     slug: "form-uk-company-online-2026",
-    title: "تأسيس شركة في بريطانيا من المنزل 2026 — بدون سفر وبتحقق ACSP",
+    title: "تسجيل شركة Ltd أونلاين من المنزل 2026 — بدون سفر وبتحقق ACSP",
     excerpt:
       "كيف يكتمل التقديم الإلكتروني من بلدك: الاسم، المستندات، ACSP، ثم استلام الشهادة — بعد الصفحة التجارية للتأسيس.",
     date: PUBLISHED,
     modified: MODIFIED,
     image: "/generated/guides/photo/form-uk-company-online-2026-ai.webp",
-    imageAlt: "تأسيس شركة في بريطانيا أونلاين من المنزل — Eteform",
+    imageAlt: "تسجيل شركة Ltd أونلاين من المنزل — Eteform",
     nextStepsHtml:
-      "بعد تجهيز الجواز وإثبات العنوان ابدأ من <a href=\"/uk-company-formation\">تأسيس شركة بريطانية</a>، أو راجع <a href=\"/acsp\">ACSP</a> و<a href=\"/packages\">الباقات</a>.",
+      "بعد تجهيز الجواز وإثبات العنوان ابدأ من <a href=\"/uk-company-formation\">خطوات التسجيل لدى Companies House</a>، أو راجع <a href=\"/acsp\">ACSP</a> و<a href=\"/packages\">الباقات</a>.",
     faqs: [
       {
         question: "هل الإنشاء الأونلاين قانوني لغير المقيم؟",
