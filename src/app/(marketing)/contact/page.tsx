@@ -28,8 +28,8 @@ async function generateMetadataPreUiLang({
   const copy = getContactPage(locale);
   const isEn = locale === "en";
   const title = isEn
-    ? "Contact us | UK Ltd registration support"
-    : "تواصل معنا | دعم تأسيس الشركات البريطانية";
+    ? "Contact us | Eteform support team"
+    : "تواصل معنا | فريق دعم إيتيفورم";
   return {
     title,
     description: copy.lead,
@@ -45,8 +45,8 @@ async function generateMetadataPreUiLang({
       : [
           "تواصل مع إيتيفورم",
           "دعم تسجيل شركة Ltd",
-          "واتساب تأسيس شركات",
-          "تأسيس شركات",
+          "واتساب إيتيفورم",
+          "خدمة العملاء",
           "start@eteform.com",
           "شركة بريطانية مسجّلة",
         ],

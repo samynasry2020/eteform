@@ -1,7 +1,7 @@
 import type { ContentSection } from "@/components/site/content-page";
 
 export const aboutPage = {
-  title: "من نحن — Eteform وكيل تأسيس شركات بريطانية",
+  title: "من نحن — Eteform وكيل ACSP مسجّل منذ 2015",
   lead:
     "Eteform.com Ltd شركة بريطانية مسجّلة منذ 2015 برقم 09613257، ووكيل ACSP لدى Companies House. نؤسس شركات محدودة بريطانية عن بُعد لرواد الأعمال، بدعم بالعربية وأسعار معلنة بالجنيه الإسترليني.",
   sections: [

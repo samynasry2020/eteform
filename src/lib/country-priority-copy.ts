@@ -77,7 +77,7 @@ export type PriorityCountryCopy = {
 
 export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCopy> = {
   egypt: {
-    contentUpdated: "2026-11-28",
+    contentUpdated: "2026-11-30",
     // Egypt/Saudi exact copy (10 Nov 2026): built only from drafts/egypt-saudi/page-egypt-*.final.md + meta.final.md + wa-links.json.
     titleAr: "من مصر: شركة UK Ltd عن بُعد — المستندات والخطوات",
     titleEn: "From Egypt: open a UK company remotely — documents and steps",
@@ -129,7 +129,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     ],
   },
   saudi: {
-    contentUpdated: "2026-11-28",
+    contentUpdated: "2026-11-30",
     // Egypt/Saudi exact copy (10 Nov 2026): built only from drafts/egypt-saudi/page-saudi-*.final.md + meta.final.md + wa-links.json.
     titleAr: "من السعودية: شركة UK Ltd عن بُعد — المستندات والخطوات",
     titleEn: "From Saudi Arabia: open a UK company remotely — documents and steps",
@@ -181,7 +181,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     ],
   },
   uae: {
-    contentUpdated: "2026-11-28",
+    contentUpdated: "2026-11-30",
     // Item G (9 Nov 2026): built only from drafts/uae/page-*.final.md + meta.final.md.
     titleAr: "شركة UK Ltd من الإمارات ودبي عن بُعد",
     titleEn: "UK Ltd Company Formation from Dubai & the UAE",

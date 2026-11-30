@@ -832,21 +832,22 @@ function CountryServicePage({
           </p>
           <Crawl8LeadAddition path={isEn ? `/en/${country.slug}` : `/${country.slug}`} />
           {!isEn && HEAD_TERM_COUNTRY_INTRO_SLUGS.has(country.slug) ? (
-            // Head-term 25 Nov 2026 (CANNIBALISATION.md section 4): head phrase -> home, country page keeps its country.
+            // Point founders to the homepage for the commercial head term; keep this URL on country intent only.
             <p className="eteform-svc-lead eteform-head-term-intro">
+              للتسجيل عن بُعد ودون سفر ابدأ من{" "}
               <Link href="/" className="link-gold underline">
-                تأسيس شركة في بريطانيا
-              </Link>{" "}
-              متاح لأي جنسية دون سفر؛ وهذه الصفحة تشرح ما يخص {country.name}.
+                الرئيسية
+              </Link>
+              . هذه الصفحة تشرح ما يخص {country.name} فقط — المستندات والتحويلات والملاحظات المحلية.
             </p>
           ) : null}
           {isEn && HEAD_TERM_COUNTRY_INTRO_EN[country.slug] ? (
-            // Head-term 25 Nov 2026 (INTERNAL-LINKS rows 56-69, STAGING-REVIEW 3b). Pending Translator.
             <p className="eteform-svc-lead eteform-head-term-intro">
+              To register remotely with no travel, start on the{" "}
               <Link href="/en" className="link-gold underline">
-                UK Ltd registration
-              </Link>{" "}
-              {`is available to any nationality, with no travel; this page explains what applies in ${HEAD_TERM_COUNTRY_INTRO_EN[country.slug]}.`}
+                homepage
+              </Link>
+              {`. This page covers what applies in ${HEAD_TERM_COUNTRY_INTRO_EN[country.slug]} — local documents, transfers and notes.`}
             </p>
           ) : null}
           {exactIntro ? (
@@ -892,10 +893,10 @@ function CountryServicePage({
           <div className="eteform-svc-hero-actions">
             {country.slug === "egypt" || country.slug === "saudi" ? (
               <>
-                <Link href={L("/packages")} className="btn btn-gold">
+                <Link href={L("/")} className="btn btn-gold">
                   {isEn
-                    ? "Start your UK Ltd registration"
-                    : "ابدأ تأسيس شركتك البريطانية"}
+                    ? "Homepage — start from £450"
+                    : "الرئيسية — ابدأ من £450"}
                 </Link>
                 <WhatsAppClickLink
                   href={whatsappHref(
