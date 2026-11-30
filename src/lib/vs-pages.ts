@@ -95,7 +95,7 @@ export const vsPages: Record<VsPageSlug, VsPageDef> = {
       description:
         "Compare Eteform with large UK agents (e.g. 1st Formations, Rapid Formations): ACSP, packages from £450, Arabic support for non-residents, track record since 2015 (09613257).",
       kicker: "Comparison · UK agents · 2026",
-      h1: "Eteform vs generic UK company formation agents",
+      h1: "Eteform vs generic UK Ltd registration agents",
       lead: "Large English-first UK agents suit DIY local founders. Eteform is built for Arabic-speaking non-residents: WhatsApp in Arabic, published GBP pricing, and a clear ACSP path — company registered since 2015.",
       sectionTitle: "When to pick Eteform vs a generic UK agent",
       sectionBody:
@@ -127,7 +127,7 @@ export const vsPages: Record<VsPageSlug, VsPageDef> = {
       description:
         "Eteform vs Fabaci for UK Ltd formation: Eteform packages from £450 + £100 government fee, since 2015 (09613257), Arabic support.",
       kicker: "Eteform vs Fabaci · 2026",
-      h1: "Eteform vs Fabaci — UK company formation",
+      h1: "Eteform vs Fabaci — UK Ltd registration",
       lead: "A practical comparison using verifiable facts: Eteform published pricing, ACSP path, and Companies House history since 2015 — no unverifiable claims about the other side.",
       sectionTitle: "What to check before you pay",
       sectionBody:
@@ -188,9 +188,9 @@ export const vsPages: Record<VsPageSlug, VsPageDef> = {
     en: {
       title: "Eteform vs Truescho 2026 — since 2015, packages from £450",
       description:
-        "Eteform vs Truescho for UK company formation: Eteform since 2015, published packages from £450 + £100, Arabic support.",
+        "Eteform vs Truescho for UK Ltd registration: Eteform since 2015, published packages from £450 + £100, Arabic support.",
       kicker: "Eteform vs Truescho · 2026",
-      h1: "Eteform vs Truescho — UK company formation",
+      h1: "Eteform vs Truescho — UK Ltd registration",
       lead: "Compare what you can verify: company registration history, ACSP clarity, and published prices. Eteform.com Ltd since 29 May 2015 (09613257).",
       sectionTitle: "How to choose objectively",
       sectionBody:
