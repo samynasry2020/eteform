@@ -95,8 +95,8 @@ export const siteOffices = [
     address: siteConfig.uaeAddress,
     phoneDigits: "971525441689",
     phoneDisplay: "+971 52 544 1689",
-    phoneLabelAr: "واتساب الإمارات",
-    phoneLabelEn: "UAE WhatsApp",
+    phoneLabelAr: "الهاتف",
+    phoneLabelEn: "Phone",
   },
 ] as const;
 
