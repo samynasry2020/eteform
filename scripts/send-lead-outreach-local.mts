@@ -3,6 +3,10 @@
  * Lead outreach via local Postfix only (mail.eteform.com / 127.0.0.1:25).
  * Do NOT use Zoho API / Composio Zoho for this path.
  *
+ * Always CC start@eteform.com.
+ * Human approval required before live send (use --dry-run first).
+ * Follow .cursor/rules/eteform-b2b-cold-email.mdc
+ *
  * Usage:
  *   npx tsx scripts/send-lead-outreach-local.mts --dry-run
  *   npx tsx scripts/send-lead-outreach-local.mts
@@ -17,164 +21,123 @@ type LeadMail = {
 
 const FROM = process.env.EMAIL_FROM?.trim() || "Eteform <start@eteform.com>";
 const REPLY_TO = "start@eteform.com";
-/** Always BCC/CC ops inbox on every lead send. */
+/** Always CC ops inbox on every lead send. */
 const CC = "start@eteform.com";
 
-/** Formal partnership / founder templates — edit list before live send. */
+const SIG = `Samy Abdelmalak
+ETEFORM.COM LTD
+start@eteform.com
+https://eteform.com`;
+
+/**
+ * Personalized drafts only — replace/extend after research + owner approval.
+ * No prices, CRNs, or keyword CTAs in first-touch cold email.
+ */
 const MAILS: LeadMail[] = [
   {
     to: "sahil@exotiqa.ae",
-    subject: "UK Ltd formation for Exotiqa — scope and fees (ACSP)",
+    subject: "Exotiqa and a UK company — quick thought",
     text: `Dear Sahil,
 
-Eteform.com Ltd (Companies House 09613257) is a registered ACSP. We incorporate UK limited companies for non-resident ecommerce founders in Dubai.
+I came across Exotiqa’s designer eyewear — designed in Dubai with a clear international positioning — and wanted to reach out briefly.
 
-If Exotiqa (or a brand you operate) needs a UK Ltd for international payments, Amazon UK, or supplier contracts:
+ETEFORM supports ecommerce founders who are expanding beyond their home market and need a UK company as part of that step: cleaner supplier contracts, overseas trading setup, and a more structured international footprint.
 
-• ACSP-led incorporation (IN01)
-• Service fee from £450; Companies House fee £100 — billed and disclosed separately
-• Registered office available when required
-• Typical filing window: 24–48 UK business hours after a complete file (timeline, not a guaranteed outcome)
+If that is on your radar for Exotiqa, I would be glad to compare notes on what usually makes sense at your stage — no hard sell, just a practical conversation.
 
-We do not guarantee bank accounts, Stripe approval, or visa results.
+Would you be open to a short call this week or next?
 
-Reply with your preferred company name direction and number of shareholders, and I will return a short filing checklist and quote.
-
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | ACSP | CH 09613257
-start@eteform.com | https://eteform.com/packages`,
+${SIG}`,
   },
   {
     to: "miqbal@dotcommerce.co",
-    subject: "Referral partnership — UK Ltd for Dot Commerce clients | Eteform ACSP",
+    subject: "Referral idea for Dot Commerce clients expanding internationally",
     text: `Dear Mudassar,
 
-Eteform.com Ltd (Companies House 09613257) is a registered ACSP. We form UK Ltd companies for non-resident ecommerce brands.
+Dot Commerce’s work building high-performance stores on Shopify, Adobe Commerce, and BigCommerce for scaling brands stood out — particularly the focus on conversion and long-term platform growth.
 
-For Dot Commerce clients who need a UK entity after store build (Stripe, Amazon UK, or supplier contracts), we can operate as your named formation partner:
+When those clients later need a UK company for cross-border trading, ETEFORM can take that handoff cleanly: formation and ongoing corporate administration, so your team stays focused on commerce engineering.
 
-• ACSP incorporation
-• From £450 service + £100 Companies House fee (separate)
-• Registered office options
-• Typical 24–48 UK business hours after complete documents
+If referrals of that kind would add value for your clients, I would welcome a short conversation about how a simple partner introduction could work.
 
-Excluded: bank / Stripe / visa guarantees.
+Would a 15-minute call be useful?
 
-Reply “pack” for a one-page referral brief (fees, document checklist, client introduction wording).
-
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | start@eteform.com
-https://eteform.com/packages`,
+${SIG}`,
   },
   {
     to: "moiz@expandabley.com",
-    subject: "Referral partnership — UK Ltd for Expandabley ecommerce clients | Eteform ACSP",
+    subject: "Partner handoff for Expandabley ecommerce clients",
     text: `Dear Moiz,
 
-Eteform.com Ltd (CH 09613257) is a registered ACSP incorporating UK Ltd companies for non-residents.
+I work with ecommerce agencies in the UAE whose clients eventually need a UK company as they sell or contract internationally.
 
-When Expandabley clients need a UK entity for payments infrastructure or marketplace expansion, we provide a defined handoff:
+ETEFORM handles that corporate side — formation and practical administration — so agencies like Expandabley can stay focused on growth work and still offer a reliable next step when the question comes up.
 
-• ACSP-led filing
-• From £450 + £100 Companies House fee (separate)
-• Registered office options
-• Typical filing 24–48 UK business hours after a complete file
+If that kind of referral handoff would be useful for your clients, I would be glad to explore it briefly.
 
-No bank, Stripe, or visa guarantees.
+Are you open to a short intro call?
 
-Reply “pack” for the one-page partner brief.
-
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | start@eteform.com`,
+${SIG}`,
   },
   {
     to: "shafraz@adzyn.com",
-    subject: "Partner brief — UK Ltd referrals for ADZYN clients | Eteform ACSP",
+    subject: "ADZYN clients who need a UK company — partnership angle",
     text: `Dear Shafraz,
 
-Eteform.com Ltd (Companies House 09613257) — registered ACSP.
+ADZYN’s ecommerce and growth work in Dubai caught my attention — especially supporting brands that are building a serious online presence.
 
-Offer for ADZYN: structured referral for clients who need a UK Ltd after digital delivery.
+Occasionally those brands need a UK company as they expand suppliers, contracts, or markets. ETEFORM can support that step as a quiet referral partner, without pulling your team into corporate admin.
 
-Deliverables: ACSP incorporation; from £450 + £100 CH fee separate; registered office options; typical 24–48 UK business hours after complete documents.
-Limits: no guaranteed banking, Stripe, or visas.
+If that would strengthen what you can offer selected clients, I would be happy to discuss a light-touch introduction process.
 
-Reply “pack” for the one-page referral brief.
+Would it make sense to connect for 15 minutes?
 
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | start@eteform.com`,
+${SIG}`,
   },
   {
     to: "mukta@misspalettable.com",
-    subject: "UK Ltd for MissPalettable — scope and fees (ACSP)",
+    subject: "MissPalettable — UK company for international growth?",
     text: `Dear Mukta,
 
-Eteform.com Ltd (Companies House 09613257) is a registered ACSP.
+MissPalettable’s conscious beauty curation in the UAE is a clear niche, and brands at that stage often start weighing international suppliers and shipping more carefully.
 
-If MissPalettable needs a UK limited company for international payments or supplier contracts:
+ETEFORM helps founders set up a UK company when that expansion path becomes real — practical corporate structure without turning the conversation into a product pitch.
 
-• UK Ltd incorporation via ACSP
-• Service from £450 + Companies House £100 (separate)
-• Registered office available
-• Typical filing 24–48 UK business hours after complete documents
+If a UK entity is something you have considered for MissPalettable, I would be glad to share how founders in similar positions usually approach it.
 
-We do not guarantee Stripe, banking, or immigration outcomes.
+Would a brief call be helpful?
 
-If relevant, reply with preferred company name direction and shareholder count for a short checklist and quote.
-
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | start@eteform.com
-https://eteform.com/packages`,
+${SIG}`,
   },
   {
     to: "reem@thewallpaperkids.com",
-    subject: "UK Ltd for The Wallpaper Kids — scope and fees (ACSP)",
+    subject: "The Wallpaper Kids — international structure conversation",
     text: `Dear Reem,
 
-Eteform.com Ltd (Companies House 09613257) is a registered ACSP forming UK Ltd companies for non-resident founders.
+The Wallpaper Kids’ sensory-informed designs for children’s spaces — created in Dubai and delivered internationally — stood out as a brand already operating across borders.
 
-If The Wallpaper Kids needs a UK entity for international sales or suppliers:
+As that footprint grows, some founders look at a UK company to support overseas customers, suppliers, or contracts more cleanly. ETEFORM helps with that corporate step in a straightforward way.
 
-• ACSP incorporation
-• From £450 service + £100 Companies House fee (separate)
-• Registered office options
-• Typical 24–48 UK business hours after complete file
+If that is relevant for where you are taking the brand, I would welcome a short conversation.
 
-No bank / Stripe / visa guarantees.
+Would you be open to connecting?
 
-Reply with name preference and shareholder count for a filing checklist and quote.
-
-Kind regards,
-Samy Abdelmalak
-Eteform.com Ltd | start@eteform.com`,
+${SIG}`,
   },
   {
     to: "omar.aboelsoud@shopbelong.com",
-    subject: "تأسيس Ltd بريطانية — نطاق ورسوم واضحة (Eteform ACSP)",
+    subject: "belong والتوسّع الدولي — فكرة مختصرة",
     text: `الأستاذ عمر،
 
-شركة Eteform.com Ltd (رقم Companies House: 09613257) وكيل ACSP مسجّل.
+اطلعت على مشروع belong في الأثاث والديكور المنزلي، ولاحظت أنكم تعملون على نطاق واسع يشمل فئات متعددة وبرامج للتجار.
 
-إذا احتجتَ شركة Ltd في بريطانيا لـ belong (مدفوعات دولية أو عقود توريد):
+عند التوسّع أو التعامل مع موردين ومدفوعات خارج السوق المحلي، يحتاج كثير من المؤسسين إلى هيكل شركة بريطانية بسيط وواضح. ETEFORM تقدّم هذا الجانب بشكل عملي دون تعقيد غير ضروري.
 
-• تأسيس عبر مسار ACSP / IN01
-• رسوم خدمة من £450 + رسوم Companies House £100 منفصلة ومعلنة مسبقاً
-• مكتب مسجّل عند الحاجة
-• نافذة تقديم معتادة 24–48 ساعة عمل بريطانية بعد اكتمال الملف (ليست ضماناً للنتيجة)
+إذا كان الموضوع على راداركم لـ belong، يسعدني أن نناقشه باختصار ونرى إن كان مناسباً لمرحلتكم الحالية.
 
-لا نضمن حساباً بنكياً ولا موافقة Stripe ولا تأشيرة.
+هل يناسبك مكالمة قصيرة خلال الأيام القادمة؟
 
-إن رغبت، أرسل اسم الشركة المقترح وعدد المساهمين لنرسل قائمة مستندات وعرض سعر مختصر.
-
-مع التقدير،
-سامي عبد الملاك
-Eteform.com Ltd | start@eteform.com
-https://eteform.com/packages`,
+${SIG}`,
   },
 ];
 
@@ -197,6 +160,9 @@ async function main() {
         cc: CC,
         via: "local-postfix",
         count: MAILS.length,
+        note: dry
+          ? "Human approval required before live send"
+          : "LIVE send — ensure owner approved these drafts",
       },
       null,
       2,
@@ -205,7 +171,13 @@ async function main() {
 
   for (const mail of MAILS) {
     if (dry) {
-      console.log(JSON.stringify({ wouldSend: mail.to, subject: mail.subject }));
+      console.log(
+        JSON.stringify({
+          wouldSend: mail.to,
+          subject: mail.subject,
+          words: mail.text.trim().split(/\s+/).length,
+        }),
+      );
       continue;
     }
     const info = await transporter.sendMail({
