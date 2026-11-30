@@ -46,6 +46,8 @@ export const siteConfig = {
   /** Sharjah innovation-park office (display + schema). */
   uaeAddress:
     "Block C-C01-198, Sharjah Research, Technology and Innovation Park, Sharjah, United Arab Emirates.",
+  /** Stripe agent registration / partner referral for the UAE office. */
+  stripeAgentReferral: "233",
   sameAs: [
     "https://www.facebook.com/Eteform",
     "https://www.linkedin.com/company/eteform/",
@@ -53,7 +55,7 @@ export const siteConfig = {
   ],
 } as const;
 
-/** Public office locations — country, address, optional phone (no marketing copy). */
+/** Public office locations — country, address, optional phone / credentials. */
 export type SiteOffice = {
   id: string;
   branchAr: string;
@@ -65,6 +67,11 @@ export type SiteOffice = {
   phoneDisplay?: string;
   phoneLabelAr?: string;
   phoneLabelEn?: string;
+  /** Optional trust credential (e.g. Stripe agent referral). */
+  credentialLabelAr?: string;
+  credentialLabelEn?: string;
+  credentialValueAr?: string;
+  credentialValueEn?: string;
 };
 
 export const siteOffices: readonly SiteOffice[] = [
@@ -87,11 +94,15 @@ export const siteOffices: readonly SiteOffice[] = [
     countryAr: "الإمارات العربية المتحدة — الشارقة",
     countryEn: "United Arab Emirates — Sharjah",
     address: siteConfig.uaeAddress,
-    /** UAE WhatsApp (E.164 digits, no +) */
+    /** UAE office phone (E.164 digits, no +) */
     phoneDigits: "971525441689",
     phoneDisplay: "+971 52 544 1689",
     phoneLabelAr: "الهاتف",
     phoneLabelEn: "Phone",
+    credentialLabelAr: "رقم إحالة وكيل Stripe",
+    credentialLabelEn: "Stripe agent referral",
+    credentialValueAr: siteConfig.stripeAgentReferral,
+    credentialValueEn: siteConfig.stripeAgentReferral,
   },
 ];
 

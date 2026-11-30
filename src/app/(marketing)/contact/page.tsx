@@ -295,6 +295,20 @@ export default async function ContactPage({ searchParams }: PageProps) {
                 <strong dir="ltr">{siteConfig.uaeAddress}</strong>
               </li>
               <li>
+                <span>{isEn ? "UAE phone" : "هاتف الإمارات"}</span>
+                <a href="tel:+971525441689" dir="ltr">
+                  +971 52 544 1689
+                </a>
+              </li>
+              <li>
+                <span>
+                  {isEn
+                    ? "Stripe agent referral"
+                    : "رقم إحالة وكيل Stripe"}
+                </span>
+                <strong dir="ltr">{siteConfig.stripeAgentReferral}</strong>
+              </li>
+              <li>
                 {/* EN: the link text already reads "WhatsApp"; no duplicate label. */}
                 {isEn ? null : <span>واتساب</span>}
                 <a

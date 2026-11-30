@@ -80,6 +80,20 @@ export function OfficesSection({
               </dd>
             </div>
           ) : null}
+          {selected.credentialLabelAr && selected.credentialValueAr ? (
+            <div>
+              <dt>
+                {isEn
+                  ? selected.credentialLabelEn || selected.credentialLabelAr
+                  : selected.credentialLabelAr}
+              </dt>
+              <dd dir="ltr">
+                {isEn
+                  ? selected.credentialValueEn || selected.credentialValueAr
+                  : selected.credentialValueAr}
+              </dd>
+            </div>
+          ) : null}
         </dl>
       </section>
     );
@@ -126,6 +140,20 @@ export function OfficesSection({
                       <a href={`tel:+${office.phoneDigits}`} dir="ltr">
                         {office.phoneDisplay}
                       </a>
+                    </dd>
+                  </div>
+                ) : null}
+                {office.credentialLabelAr && office.credentialValueAr ? (
+                  <div>
+                    <dt>
+                      {isEn
+                        ? office.credentialLabelEn || office.credentialLabelAr
+                        : office.credentialLabelAr}
+                    </dt>
+                    <dd dir="ltr">
+                      {isEn
+                        ? office.credentialValueEn || office.credentialValueAr
+                        : office.credentialValueAr}
                     </dd>
                   </div>
                 ) : null}
