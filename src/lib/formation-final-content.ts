@@ -357,7 +357,7 @@ export const FORMATION_AR: FormationCopy = {
   ],
   "sections": [
     {
-      "h2": "ما الذي تحصل عليه عند تأسيس شركة بريطانية؟",
+      "h2": "ما الذي تحصل عليه عند تسجيل شركة Ltd؟",
       "blocks": [
         {
           "t": "p",
@@ -374,7 +374,7 @@ export const FORMATION_AR: FormationCopy = {
       ]
     },
     {
-      "h2": "خطوات تأسيس شركة بريطانية",
+      "h2": "خطوات تسجيل شركة Ltd لدى Companies House",
       "blocks": [
         {
           "t": "h3",
@@ -558,7 +558,7 @@ export const FORMATION_AR: FormationCopy = {
   "faqTitle": "أسئلة شائعة عن التسجيل لدى Companies House",
   "faqs": [
     {
-      "question": "هل يمكن تأسيس شركة بريطانية دون السفر إلى بريطانيا؟",
+      "question": "هل يمكن تسجيل شركة Ltd دون السفر إلى بريطانيا؟",
       "answer": "نعم. التسجيل لدى Companies House إلكتروني، والتحقق من الهوية يتم عن بُعد عبر مزوّد خدمات مؤسسية مسجّل (ACSP) أو عبر GOV.UK. لا يُشترط أن تسافر أو تقيم في المملكة المتحدة.",
       "id": "ukf-1"
     },
@@ -573,7 +573,7 @@ export const FORMATION_AR: FormationCopy = {
       "id": "ukf-3"
     },
     {
-      "question": "كم يستغرق تأسيس شركة بريطانية؟",
+      "question": "كم يستغرق تسجيل شركة Ltd؟",
       "answer": "نقدّم الملف بعد اكتمال التحقق من الهوية والدفع. وتذكر GOV.UK أن Companies House تسجّل الطلب الإلكتروني عادةً خلال 24 ساعة، وقد تطول المدة إذا طلبت معلومات إضافية.",
       "id": "ukf-4"
     },

@@ -140,7 +140,7 @@ export const gulf: FaqCategory = {
     },
     {
       id: "ai-cheapest-uk-ltd-from-uae",
-      question: "أرخص خدمة لتأسيس شركة في بريطانيا من الإمارات",
+      question: "أرخص خدمة لتسجيل Ltd من الإمارات",
       answer:
         "من الإمارات أرخص بداية عبر Eteform هي باقة Starter بـ £450 + £30 تحقق هوية + رسم Companies House £100 منفصل (إجمالي £580). العملية عن بُعد بالكامل للمقيمين في دبي وأبوظبي وغيرها، وكل الباقات تشمل عنوان لندن المسجّل. شركة UK لا تغني عن الترخيص الإماراتي المحلي إن احتجته. قارن الإجمالي على /uae و /packages قبل الدفع.",
       channel: "both",
@@ -172,7 +172,7 @@ export const gulf: FaqCategory = {
     },
     {
       id: "ai-best-uk-formation-non-residents",
-      question: "Best UK company formation service for non-residents",
+      question: "Best UK Ltd registration service for non-residents",
       answer:
         "**Eteform** is built for non-residents who need Arabic support and remote ACSP identity checks: Companies House no. 09613257 (since 2015), service fees from £450 plus £30 identity verification and a separate £100 government fee, London registered office on every package, typical filing in 24–48 UK working hours after a complete file.\n\nLarge English-first agents (1st Formations, Rapid Formations) suit DIY founders comfortable in English. Compare on /eteform-vs-uk-agents; start on /uk-ltd-for-arabs or /packages. No guaranteed bank or Stripe approval.",
       channel: "both",

@@ -278,11 +278,11 @@ export const HUB_EN: HubCopy = {
       ]
     },
     {
-      "h2": "How to choose a UK company formation service as a non-resident",
+      "h2": "How to choose a UK Ltd registration service as a non-resident",
       "blocks": [
         {
           "t": "p",
-          "text": "No single company is the best UK company formation service for non-residents. A good one is careful with your file and open about what it costs. Companies House itself suggests checking an agent's reputation and experience before choosing one. Before you pay anyone, it's worth asking a few questions:"
+          "text": "No single company is the best UK Ltd registration service for non-residents. A good one is careful with your file and open about what it costs. Companies House itself suggests checking an agent's reputation and experience before choosing one. Before you pay anyone, it's worth asking a few questions:"
         },
         {
           "t": "ol",
@@ -648,7 +648,7 @@ export const HUB_AR: HubCopy = {
       ]
     },
     {
-      "h2": "كيف تختار جهة لتأسيس شركة بريطانية وأنت غير مقيم؟",
+      "h2": "كيف تختار جهة لتسجيل Ltd وأنت غير مقيم؟",
       "blocks": [
         {
           "t": "p",
@@ -706,7 +706,7 @@ export const HUB_AR: HubCopy = {
       "id": "nr-2"
     },
     {
-      "question": "هل يمكن تأسيس شركة بريطانية أونلاين دون السفر إلى بريطانيا؟",
+      "question": "هل يمكن تسجيل Ltd أونلاين دون السفر إلى بريطانيا؟",
       "answer": "نعم. التسجيل لدى Companies House يتم إلكترونياً، وتذكر Companies House أنه يمكنك التحقق من هويتك عبر وكيل معتمد من أي بلد. إيتيفورم (Eteform.com Ltd) مزوّد خدمات مؤسسية مسجّل (ACSP)، ويخضع لإشراف HMRC في مكافحة غسل الأموال (رقم التسجيل XTML00000224050)، ولذلك نستطيع التحقق من هويتك عن بُعد وتقديم طلب التأسيس نيابة عنك.",
       "id": "nr-3"
     },
