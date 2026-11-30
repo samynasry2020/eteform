@@ -2,47 +2,47 @@
 
 Updated: 2026-11-30 (America/Los_Angeles)
 
-## Implemented in this upgrade (P0)
+## P0 — complete
 
-| Requirement | Status | Location |
-|-------------|--------|----------|
-| Repo audit + gap analysis | Done | `docs/sales-platform/GAP-ANALYSIS.md` |
-| UK / UAE identity separation | Done | `src/server/services/sales-platform/identities.ts` |
-| Central sales knowledge base | Done (static approved facts; Package live merge = P1) | `knowledge-base.ts` |
-| DIRECT vs PARTNER pipelines | Done (logic + separation asserts) | `pipelines.ts` |
-| Qualification + intent scoring | Done | `qualification.ts` |
-| Service matching (formation vs RO/CS01/CT/UAE) | Done | `matchPrimaryService` |
-| Copy assembler (EN/AR scaffolds) | Done | `copywriter.ts` |
-| Deterministic email QC + send gate | Done | `email-qc.ts` |
-| Emergency pause + send caps config | Done | `config.ts` |
-| Local outreach: QC + suppressions + no default live | Done | `scripts/send-lead-outreach-local.mts` |
-| Additive CRM tables (SalesLead*) | Done (schema + migration) | `prisma/schema.prisma`, migration `20261130110000_sales_platform_leads` |
-| Lead upsert + idempotency | Done | `leads.ts` |
-| Unit tests | Done (13) | `src/server/services/sales-platform/*.test.ts` |
+| Requirement | Location |
+|-------------|----------|
+| Gap analysis | `docs/sales-platform/GAP-ANALYSIS.md` |
+| UK / UAE identities | `identities.ts` |
+| Knowledge base (static) | `knowledge-base.ts` |
+| Pipelines DIRECT / PARTNER | `pipelines.ts` |
+| Qualification + matching | `qualification.ts` |
+| Copy assembler + email QC | `copywriter.ts`, `email-qc.ts` |
+| Local outreach gates | `scripts/send-lead-outreach-local.mts` |
+| SalesLead tables | migration `20261130110000_sales_platform_leads` |
 
-## Explicitly unchanged
+## P1 / P2 — implemented this round
 
-- Marketing frontend pages, content, and URL/slugs
-- Existing `Prospect*` vertical campaign system (still the production sender for LAW/TRAVEL/…)
-- Production DNS / Postfix / Zoho configuration
+| Requirement | Location |
+|-------------|----------|
+| Live Package merge into KB | `knowledge-base-live.ts`, `getSalesKnowledge()` |
+| Admin approval queue UI/API | `/admin/sales-platform/approval`, `/api/admin/sales-platform/drafts/*` |
+| Follow-ups 4 BD then +7 BD | `follow-ups.ts`, cron `/api/cron/sales-platform-followups` + daily hook |
+| Reply classification + webhook | `reply-classifier.ts`, `inbound.ts`, `/api/webhooks/sales-platform-inbound` |
+| Funnel dashboard → revenue | `/admin/sales-platform`, `metrics.ts` |
+| Partner campaign UI | `/admin/sales-platform/partners` |
+| DNS/DMARC audit (read-only) | `dns-audit.ts`, `scripts/sales-platform-dns-audit.mts`, admin page |
 
-## Deferred (P1 / P2)
+## Explicitly unchanged / not done
 
-| Item | Why deferred |
-|------|----------------|
-| Admin approval queue UI/API for freeform BD | Needs admin route design; existing `/admin/prospects` remains |
-| Live Package DB merge into KB | Requires Prisma Package query wiring in API context |
-| Follow-up scheduler (4–5 / +7 business days) | Depends on approval queue + status worker |
-| Reply mailbox classifier | Needs mailbox IMAP/API access design + ops approval |
-| Funnel dashboard (reply→revenue CAC) | Admin metrics API not started |
-| Partner campaign UI | Logic ready; UI not built |
-| DMARC/DKIM path hardening | Ops approval required — audit only |
+- Marketing frontend pages, content, URL slugs
+- Production DNS records (audit only — **no changes**)
+- Live prospect email sends during development (still gated)
 
-## How to test (no live prospect sends)
+## Permissions added
+
+- `sales_platform_view`
+- `sales_platform_manage`
+- `sales_platform_approve`
+
+## How to verify
 
 ```bash
 node --import tsx --test src/server/services/sales-platform/*.test.ts
-npx tsx scripts/send-lead-outreach-local.mts --dry-run --no-db
+npx tsx scripts/sales-platform-dns-audit.mts
+# Admin: /admin/sales-platform (staff session)
 ```
-
-Live send remains blocked unless `--i-approve-live` is passed **and** QC + suppressions pass **and** `SALES_PLATFORM_EMERGENCY_PAUSE` is unset.

@@ -10,5 +10,8 @@ export * from "./qualification";
 export * from "./email-qc";
 export * from "./copywriter";
 export * from "./config";
-// leads.ts imports Prisma — import from "./leads" directly, not this barrel,
-// so dry-run scripts and unit tests stay DB-free.
+export * from "./business-days";
+export * from "./reply-classifier";
+export * from "./dns-audit";
+// Prisma-backed modules — import directly to keep this barrel DB-free for scripts/tests:
+// ./leads ./approval ./follow-ups ./inbound ./metrics ./knowledge-base-live ./access

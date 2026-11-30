@@ -160,6 +160,16 @@ export function getStaticSalesKnowledge(): SalesKnowledgeSnapshot {
   };
 }
 
+/** Prefer getLiveSalesKnowledge() in server paths; static is safe for unit tests. */
+export async function getSalesKnowledge(): Promise<SalesKnowledgeSnapshot> {
+  try {
+    const { getLiveSalesKnowledge } = await import("./knowledge-base-live");
+    return await getLiveSalesKnowledge();
+  } catch {
+    return getStaticSalesKnowledge();
+  }
+}
+
 export function getServiceFact(
   key: string,
   entity?: SalesEntityId,
