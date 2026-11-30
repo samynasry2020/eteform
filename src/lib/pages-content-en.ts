@@ -1,7 +1,7 @@
 import type { ContentSection } from "@/components/site/content-page";
 
 export const aboutPage = {
-  title: "About us — Eteform, a UK Ltd registration agent",
+  title: "About us — Eteform, a registered ACSP since 2015",
   lead:
     "Eteform.com Ltd has been UK-registered since 2015 (09613257) and is a registered ACSP. We form UK limited companies remotely for Arabic-speaking founders, with Arabic support and prices in pounds sterling.",
   sections: [
