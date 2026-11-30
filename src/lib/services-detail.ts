@@ -2454,8 +2454,8 @@ export const storeGroupMetaEn: Record<
   { title: string; lead: string }
 > = {
   "uk-company-formation": {
-    title: "UK company formation",
-    lead: "UK company formation, LLP, and Same-Day filing — from application to certificate.",
+    title: "UK Ltd registration",
+    lead: "UK Ltd, LLP, and Same-Day filing — from application to certificate.",
   },
   documentation: {
     title: "Documents",
