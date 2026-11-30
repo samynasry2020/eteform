@@ -496,13 +496,13 @@ function CountryServicePage({
     {
       // 27 Nov 2026 country-titles follow-up: AR head-term anchors -> /; EN stays on /en.
       href: L("/"),
-      label: isEn ? "UK company formation" : "تأسيس شركة بريطانية",
+      label: isEn ? "UK Ltd registration" : "تسجيل شركة Ltd",
     },
     {
       href: L("/packages"),
       label: isEn
         ? "UK Ltd packages & pricing"
-        : "باقات تأسيس شركة بريطانية",
+        : "باقات تسجيل شركة Ltd",
     },
     {
       href: L("/uk-ltd-for-arabs"),
@@ -525,7 +525,7 @@ function CountryServicePage({
       : [
           {
             href: L("/"),
-            label: "تأسيس شركة بريطانية أونلاين 2026",
+            label: "تسجيل شركة Ltd أونلاين 2026",
           },
         ]),
     {
@@ -617,7 +617,7 @@ function CountryServicePage({
             href: isEn ? L("/uk-company-formation") : L("/"),
             label: isEn
               ? "Complete UK formation guide"
-              : "الدليل الشامل لتأسيس شركة في بريطانيا",
+              : "الدليل الشامل لتسجيل شركة Ltd",
           },
         ]
       : [
@@ -625,7 +625,7 @@ function CountryServicePage({
             href: isEn ? L("/uk-company-formation") : L("/"),
             label: isEn
               ? "Complete UK formation guide"
-              : "الدليل الشامل لتأسيس شركة في بريطانيا",
+              : "الدليل الشامل لتسجيل شركة Ltd",
           },
           {
             href: L("/guide/uk-corporation-tax-non-resident-guide"),
@@ -636,8 +636,8 @@ function CountryServicePage({
           {
             href: L("/uk-company-formation-cost"),
             label: isEn
-              ? "UK company formation cost 2026"
-              : "تكلفة تأسيس شركة في بريطانيا 2026",
+              ? "UK Ltd formation cost 2026"
+              : "تكلفة تسجيل شركة Ltd 2026",
           },
         ];
 
@@ -665,8 +665,8 @@ function CountryServicePage({
       price: String(FORMATION_FROM_GBP),
       priceCurrency: "GBP",
       category: isEn
-        ? `UK company formation from ${country.name}`
-        : `تأسيس شركة بريطانية من ${country.name}`,
+        ? `UK Ltd registration from ${country.name}`
+        : `تسجيل شركة Ltd من ${country.name}`,
     }),
     articleJsonLd({
       title: country.h1,
@@ -721,8 +721,8 @@ function CountryServicePage({
         price: String(FORMATION_FROM_GBP),
         priceCurrency: "GBP",
         category: isEn
-          ? `UK company formation from ${country.name}`
-          : `تأسيس شركة بريطانية من ${country.name}`,
+          ? `UK Ltd registration from ${country.name}`
+          : `تسجيل شركة Ltd من ${country.name}`,
       }),
     );
     if (faqs.length > 0) {
@@ -844,7 +844,7 @@ function CountryServicePage({
             // Head-term 25 Nov 2026 (INTERNAL-LINKS rows 56-69, STAGING-REVIEW 3b). Pending Translator.
             <p className="eteform-svc-lead eteform-head-term-intro">
               <Link href="/en" className="link-gold underline">
-                UK company formation
+                UK Ltd registration
               </Link>{" "}
               {`is available to any nationality, with no travel; this page explains what applies in ${HEAD_TERM_COUNTRY_INTRO_EN[country.slug]}.`}
             </p>
@@ -894,7 +894,7 @@ function CountryServicePage({
               <>
                 <Link href={L("/packages")} className="btn btn-gold">
                   {isEn
-                    ? "Start your UK company formation"
+                    ? "Start your UK Ltd registration"
                     : "ابدأ تأسيس شركتك البريطانية"}
                 </Link>
                 <WhatsAppClickLink
@@ -902,7 +902,7 @@ function CountryServicePage({
                     exactWaPrefill ??
                     (isEn
                       ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                      : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`),
+                      : `مرحبا، أريد معرفة الباقة المناسبة لتسجيل شركة Ltd من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`),
                     locale,
                     `/${country.slug}`,
                   )}
@@ -962,8 +962,8 @@ function CountryServicePage({
             <figcaption className="eteform-svc-caption">
               <strong>
                 {isEn
-                  ? `UK company formation from ${country.name}`
-                  : `تأسيس شركة بريطانية من ${country.name}`}
+                  ? `UK Ltd registration from ${country.name}`
+                  : `تسجيل شركة Ltd من ${country.name}`}
               </strong>
               <span>{image.alt}</span>
             </figcaption>
@@ -1225,7 +1225,7 @@ function CountryServicePage({
           primaryLabel={
             country.slug === "egypt" || country.slug === "saudi"
               ? isEn
-                ? "Start your UK company formation"
+                ? "Start your UK Ltd registration"
                 : "ابدأ تأسيس شركتك البريطانية"
               : isEn
                 ? "Start formation"
@@ -1248,7 +1248,7 @@ function CountryServicePage({
             (country.slug === "egypt" || country.slug === "saudi"
               ? isEn
                 ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`
+                : `مرحبا، أريد معرفة الباقة المناسبة لتسجيل شركة Ltd من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`
               : undefined)
           }
         />
