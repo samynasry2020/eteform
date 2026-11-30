@@ -16,11 +16,33 @@ test("extracts message-ids from reply headers", () => {
   assert.deepEqual(extractMessageIds("<abc@x>; <def@y>"), ["abc@x", "def@y"]);
 });
 
-test("parses Authentication-Results instead of trusting a boolean", () => {
-  assert.equal(authenticationResultsPass(null), false);
-  assert.equal(authenticationResultsPass("mx.example; spf=pass smtp.mailfrom=a@b"), true);
-  assert.equal(authenticationResultsPass("mx.example; dkim=pass header.d=b"), true);
-  assert.equal(authenticationResultsPass("mx.example; spf=fail; dkim=fail"), false);
+test("Authentication-Results require From alignment; SPF alone is insufficient", () => {
+  assert.equal(authenticationResultsPass(null, "a@example.com"), false);
+  assert.equal(
+    authenticationResultsPass("mx.example; spf=pass smtp.mailfrom=other@x.com", "victim@example.com"),
+    false,
+  );
+  assert.equal(
+    authenticationResultsPass(
+      "mx.example; spf=pass; dmarc=fail; dkim=pass header.d=attacker.test",
+      "victim@example.com",
+    ),
+    false,
+  );
+  assert.equal(
+    authenticationResultsPass(
+      "mx.example; dkim=pass header.d=example.com",
+      "victim@example.com",
+    ),
+    true,
+  );
+  assert.equal(
+    authenticationResultsPass(
+      "mx.example; dmarc=pass header.from=example.com",
+      "victim@example.com",
+    ),
+    true,
+  );
 });
 
 test("lead mutation requires draft bind or verified auth results", () => {

@@ -23,6 +23,21 @@ test("standalone STOP unsubscribes", () => {
   assert.equal(r.category, "UNSUBSCRIBE");
 });
 
+test("please stop by is meeting language, not unsubscribe", () => {
+  const r = classifyInboundReply({
+    subject: "Re: UK company",
+    bodyText: "Please stop by our office next week so we can talk.",
+  });
+  assert.notEqual(r.category, "UNSUBSCRIBE");
+});
+
+test("please stop emailing still unsubscribes", () => {
+  const r = classifyInboundReply({
+    bodyText: "Please stop emailing me.",
+  });
+  assert.equal(r.category, "UNSUBSCRIBE");
+});
+
 test("quoted compliance footer with interested reply is not unsubscribe", () => {
   const r = classifyInboundReply({
     subject: "Re: UK company formation — Acme",

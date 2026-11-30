@@ -70,9 +70,12 @@ const RULES: Array<{
     category: "UNSUBSCRIBE",
     patterns: [
       /\bunsubscribe\b/i,
-      /\bremove me\b/i,
-      /\bplease stop(\s+emailing|\s+contacting)?\b/i,
-      /\bstop (emailing|contacting|messaging)\b/i,
+      /\bremove me (from|off)\b/i,
+      /\bopt[-\s]?out\b/i,
+      // Require explicit emailing/contacting intent — never bare "please stop by …"
+      /\bplease stop(\s+emailing|\s+contacting|\s+messaging)\b/i,
+      /\bstop (emailing|contacting|messaging)( me| us)?\b/i,
+      /\bdo not (email|contact|message)\b/i,
       // Standalone STOP as the whole message (or first line only)
       /^\s*stop[.!]?\s*$/im,
       /إلغاء الاشتراك/,

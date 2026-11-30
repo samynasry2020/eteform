@@ -2,10 +2,10 @@
  * Apply classified inbound replies to SalesLead records.
  *
  * Trust rules (security):
- * - fromEmail alone is never enough for global ProspectSuppression.
+ * - fromEmail alone is never enough for CRM mutation or ProspectSuppression.
  * - Prefer binding via In-Reply-To / References → sent draft providerMessageId.
- * - Shared suppress list only when authPass (SPF/DKIM) OR draft-bound.
- * - Lead must already have outbound history before mutating CRM.
+ * - Auth path requires From-aligned Authentication-Results (DMARC pass or
+ *   DKIM pass with header.d aligned). Unaligned SPF alone is rejected.
  */
 
 import { prisma } from "@/server/db/prisma";
@@ -90,7 +90,10 @@ export async function ingestSalesPlatformReply(input: {
     });
   }
 
-  const authVerified = authenticationResultsPass(input.authenticationResults);
+  const authVerified = authenticationResultsPass(
+    input.authenticationResults,
+    input.fromEmail,
+  );
 
   if (!lead) {
     return {
