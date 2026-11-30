@@ -32,7 +32,7 @@ Eteform.com Ltd (Companies House 09613257) is a registered ACSP. We incorporate 
 If Exotiqa (or a brand you operate) needs a UK Ltd for international payments, Amazon UK, or supplier contracts:
 
 • ACSP-led incorporation (IN01)
-• Service fee from £226; Companies House fee £100 — billed and disclosed separately
+• Service fee from £450; Companies House fee £100 — billed and disclosed separately
 • Registered office available when required
 • Typical filing window: 24–48 UK business hours after a complete file (timeline, not a guaranteed outcome)
 
@@ -55,7 +55,7 @@ Eteform.com Ltd (Companies House 09613257) is a registered ACSP. We form UK Ltd 
 For Dot Commerce clients who need a UK entity after store build (Stripe, Amazon UK, or supplier contracts), we can operate as your named formation partner:
 
 • ACSP incorporation
-• From £226 service + £100 Companies House fee (separate)
+• From £450 service + £100 Companies House fee (separate)
 • Registered office options
 • Typical 24–48 UK business hours after complete documents
 
@@ -78,7 +78,7 @@ Eteform.com Ltd (CH 09613257) is a registered ACSP incorporating UK Ltd companie
 When Expandabley clients need a UK entity for payments infrastructure or marketplace expansion, we provide a defined handoff:
 
 • ACSP-led filing
-• From £226 + £100 Companies House fee (separate)
+• From £450 + £100 Companies House fee (separate)
 • Registered office options
 • Typical filing 24–48 UK business hours after a complete file
 
@@ -99,7 +99,7 @@ Eteform.com Ltd (Companies House 09613257) — registered ACSP.
 
 Offer for ADZYN: structured referral for clients who need a UK Ltd after digital delivery.
 
-Deliverables: ACSP incorporation; from £226 + £100 CH fee separate; registered office options; typical 24–48 UK business hours after complete documents.
+Deliverables: ACSP incorporation; from £450 + £100 CH fee separate; registered office options; typical 24–48 UK business hours after complete documents.
 Limits: no guaranteed banking, Stripe, or visas.
 
 Reply “pack” for the one-page referral brief.
@@ -118,7 +118,7 @@ Eteform.com Ltd (Companies House 09613257) is a registered ACSP.
 If MissPalettable needs a UK limited company for international payments or supplier contracts:
 
 • UK Ltd incorporation via ACSP
-• Service from £226 + Companies House £100 (separate)
+• Service from £450 + Companies House £100 (separate)
 • Registered office available
 • Typical filing 24–48 UK business hours after complete documents
 
@@ -141,7 +141,7 @@ Eteform.com Ltd (Companies House 09613257) is a registered ACSP forming UK Ltd c
 If The Wallpaper Kids needs a UK entity for international sales or suppliers:
 
 • ACSP incorporation
-• From £226 service + £100 Companies House fee (separate)
+• From £450 service + £100 Companies House fee (separate)
 • Registered office options
 • Typical 24–48 UK business hours after complete file
 
@@ -163,7 +163,7 @@ Eteform.com Ltd | start@eteform.com`,
 إذا احتجتَ شركة Ltd في بريطانيا لـ belong (مدفوعات دولية أو عقود توريد):
 
 • تأسيس عبر مسار ACSP / IN01
-• رسوم خدمة من £226 + رسوم Companies House £100 منفصلة ومعلنة مسبقاً
+• رسوم خدمة من £450 + رسوم Companies House £100 منفصلة ومعلنة مسبقاً
 • مكتب مسجّل عند الحاجة
 • نافذة تقديم معتادة 24–48 ساعة عمل بريطانية بعد اكتمال الملف (ليست ضماناً للنتيجة)
 
