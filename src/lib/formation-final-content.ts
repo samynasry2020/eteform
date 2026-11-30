@@ -163,7 +163,7 @@ export const FORMATION_EN: FormationCopy = {
         },
         {
           "t": "p",
-          "text": "Year-1 composition and renewals: [UK company formation cost](/en/uk-company-formation-cost). Tier comparison (Starter to Premium): [packages](/en/packages)."
+          "text": "Year-1 composition and renewals: [UK Ltd formation cost](/en/uk-company-formation-cost). Tier comparison (Starter to Premium): [packages](/en/packages)."
         },
         {
           "t": "cta",
@@ -264,7 +264,7 @@ export const FORMATION_EN: FormationCopy = {
     },
     {
       "question": "Where is the year-1 fee breakdown?",
-      "answer": "On [UK company formation cost](/en/uk-company-formation-cost). Compare service tiers on [packages](/en/packages). Same-day filing, if you need it, is an optional £156 add-on on [same-day filing](/en/service/same-day).",
+      "answer": "On [UK Ltd formation cost](/en/uk-company-formation-cost). Compare service tiers on [packages](/en/packages). Same-day filing, if you need it, is an optional £156 add-on on [same-day filing](/en/service/same-day).",
       "id": "ukf-2"
     },
     {
@@ -463,7 +463,7 @@ export const FORMATION_AR: FormationCopy = {
         },
         {
           "t": "p",
-          "text": "تركيب تكلفة السنة الأولى والتجديدات: [تكلفة تأسيس شركة في بريطانيا](/uk-company-formation-cost). مقارنة المستويات من البداية إلى بريميوم: [الباقات](/packages)."
+          "text": "تركيب تكلفة السنة الأولى والتجديدات: [تكلفة تسجيل شركة Ltd](/uk-company-formation-cost). مقارنة المستويات من البداية إلى بريميوم: [الباقات](/packages)."
         },
         {
           "t": "cta",
@@ -564,7 +564,7 @@ export const FORMATION_AR: FormationCopy = {
     },
     {
       "question": "أين تفصيل رسوم السنة الأولى؟",
-      "answer": "في [تكلفة تأسيس شركة في بريطانيا](/uk-company-formation-cost). قارن مستويات الخدمة في [الباقات](/packages). والتقديم في نفس اليوم، إن احتجته، إضافة اختيارية بـ £156 في [التقديم في نفس اليوم](/service/same-day).",
+      "answer": "في [تكلفة تسجيل شركة Ltd](/uk-company-formation-cost). قارن مستويات الخدمة في [الباقات](/packages). والتقديم في نفس اليوم، إن احتجته، إضافة اختيارية بـ £156 في [التقديم في نفس اليوم](/service/same-day).",
       "id": "ukf-2"
     },
     {
