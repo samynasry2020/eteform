@@ -4861,8 +4861,7 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
   grid-template-columns: 1fr;
   grid-template-areas:
     "copy"
-    "search"
-    "aside";
+    "search";
   gap: 1.5rem;
   align-items: stretch;
 }
@@ -4877,16 +4876,14 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
 @media (min-width: 1024px) {
   .marketing-shell .eteform-hero--mint .eteform-hero-inner {
     grid-template-columns: minmax(0, 1.12fr) minmax(22.5rem, 0.88fr);
-    grid-template-areas:
-      "copy search"
-      "aside search";
+    grid-template-areas: "copy search";
     gap: 1.35rem 3rem;
     align-items: start;
     padding-block: 4.75rem 5.25rem;
   }
 
   .marketing-shell .eteform-hero--mint .eteform-hero-search {
-    align-self: center;
+    align-self: start;
   }
 }
 
@@ -4901,10 +4898,18 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
 .marketing-shell .eteform-hero-search {
   grid-area: search;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.marketing-shell .eteform-hero-search .eteform-hero-checks {
+  margin-top: 0;
+  width: 100%;
 }
 
 .marketing-shell .eteform-hero-aside {
-  grid-area: aside;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
