@@ -1,0 +1,1537 @@
+/* Eteform main navigation — parity with live eteform.com theme */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgba(10, 22, 40, 0.96);
+  border-bottom: 1px solid var(--eteform-border);
+  backdrop-filter: blur(12px);
+  overflow: visible;
+}
+
+.eteform-main-nav {
+  padding: 0.35rem 0;
+}
+
+/* Avoid Tailwind `.container` — use our own wrapper */
+.eteform-nav-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0.25rem 0;
+}
+
+.navbar-brand .logo-img {
+  aspect-ratio: 280 / 56;
+  width: 180px;
+  height: auto;
+  max-width: 180px;
+  max-height: 40px;
+  object-fit: contain;
+}
+
+.navbar-toggler {
+  display: none;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--eteform-gold);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.navbar-collapse {
+  visibility: visible;
+  min-width: 0;
+}
+
+.navbar-nav {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: inherit;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--eteform-gold-light);
+}
+
+.dropdown-toggle::after {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  vertical-align: 0.2em;
+  content: "";
+  border-top: 0.3em solid currentColor;
+  border-right: 0.3em solid transparent;
+  border-left: 0.3em solid transparent;
+}
+
+.eteform-nav-links {
+  align-items: stretch;
+}
+
+/* Full phrase on mobile + wide desktop; compact label on mid desktop. */
+.eteform-nav-text-short {
+  display: none;
+}
+
+.eteform-nav-end {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+.eteform-nav-actions {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.15rem;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.15);
+}
+
+.eteform-nav-login {
+  color: var(--eteform-muted) !important;
+}
+
+.eteform-nav-cta-wrap {
+  padding: 0.35rem 0;
+}
+
+.eteform-nav-cta {
+  padding: 0.45rem 1rem !important;
+  font-size: 0.88rem !important;
+  white-space: nowrap;
+}
+
+.eteform-lang-switch {
+  padding: 0.25rem 0;
+}
+
+.eteform-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  color: var(--eteform-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.eteform-lang-flag {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.eteform-lang-flag svg {
+  display: block;
+}
+
+.eteform-lang-btn:hover {
+  color: var(--eteform-gold);
+  border-color: rgba(201, 162, 39, 0.45);
+}
+
+.eteform-lang-menu {
+  position: relative;
+}
+
+.eteform-lang-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.eteform-lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.eteform-lang-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  inset-inline-end: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  width: min(18.5rem, calc(100vw - 1.5rem));
+  max-height: min(70vh, 28rem);
+  overflow: hidden;
+  padding: 0.4rem;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+}
+
+.eteform-lang-menu__code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.eteform-lang-menu summary::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.eteform-lang-menu__site {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding-bottom: 0.4rem;
+  background: #fff;
+}
+
+.eteform-lang-menu__site a {
+  text-align: center;
+  font-weight: 700;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.eteform-lang-menu__search {
+  display: block;
+  margin: 0 0 0.35rem;
+}
+
+.eteform-lang-menu__search input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.eteform-lang-menu__search input:focus {
+  outline: 2px solid rgba(201, 168, 76, 0.55);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.eteform-lang-menu__scroll {
+  overflow: auto;
+  max-height: min(58vh, 22rem);
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eteform-lang-menu__label,
+.eteform-lang-menu__empty {
+  margin: 0.45rem 0.35rem 0.15rem;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eteform-lang-menu__empty {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.eteform-lang-menu__panel a,
+.eteform-lang-menu__panel button {
+  display: block;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  padding: 0.42rem 0.6rem;
+  color: #0f172a;
+  background: transparent;
+  text-decoration: none;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Language with no real page for the current URL: plain text, not a link. */
+.eteform-lang-menu__panel span.is-unavailable {
+  display: block;
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  color: #64748b;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.eteform-lang-menu__panel a:hover,
+.eteform-lang-menu__panel a:focus-visible,
+.eteform-lang-menu__panel button:hover,
+.eteform-lang-menu__panel button:focus-visible {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.eteform-lang-menu__panel a.is-current,
+.eteform-lang-menu__panel button.is-current {
+  color: #0f172a;
+  background: #f8f1dc;
+  border-inline-start: 3px solid #c9a84c;
+}
+
+.eteform-lang-menu__site a.is-current {
+  border: 1px solid #c9a84c;
+  border-inline-start: 1px solid #c9a84c;
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1030;
+  min-width: 280px;
+  margin-top: 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(160deg, #0a1e3a 0%, #0d2847 50%, #091b33 100%);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-item.dropdown.show > .dropdown-menu,
+.nav-item.dropdown.is-open > .dropdown-menu {
+  display: block;
+}
+
+.eteform-activities-dd {
+  min-width: 260px;
+}
+
+.eteform-activities-dd-label {
+  margin: 0 0 0.35rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--eteform-gold);
+}
+
+/* Company Formation jurisdiction rows */
+.eteform-cf-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.eteform-cf-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.eteform-cf-item-main > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.eteform-cf-flag {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.eteform-cf-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.3;
+}
+
+.eteform-cf-badge {
+  flex-shrink: 0;
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--eteform-gold-light);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.dropdown-menu-wide {
+  min-width: 560px;
+  max-width: min(720px, 94vw);
+  padding: 1.25rem 1.5rem;
+}
+
+/* Activities mega panel — compact for long lists */
+.dropdown-mega-item {
+  position: static;
+}
+
+.dropdown-menu-mega {
+  inset-inline: 0;
+  right: auto;
+  left: 0;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 0.35rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.eteform-mega-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.eteform-mega-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--eteform-gold);
+}
+
+.eteform-mega-title {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.eteform-mega-sub {
+  margin: 0.25rem 0 0;
+  max-width: 42rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Services mega — 4 balanced columns, content-height (no empty stretch) */
+.eteform-services-mega-body {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 0.45rem 0.55rem 0.65rem;
+}
+
+.eteform-services-mega-body .eteform-mega-group {
+  padding: 0.45rem 0.7rem;
+  min-width: 0;
+  height: auto;
+}
+
+.eteform-services-mega-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.eteform-services-mega-links .dropdown-item {
+  padding: 0.34rem 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.eteform-services-mega-strong {
+  color: inherit;
+}
+
+.eteform-services-mega-foot {
+  justify-content: flex-end;
+}
+
+.eteform-services-dd > .dropdown-menu-mega {
+  width: min(920px, calc(100vw - 2rem));
+  max-width: min(920px, calc(100vw - 2rem));
+  inset-inline: auto 0;
+  left: auto;
+  right: 0;
+}
+
+html[dir="ltr"] .eteform-services-dd > .dropdown-menu-mega {
+  inset-inline: 0 auto;
+  left: 0;
+  right: auto;
+}
+
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .eteform-services-mega-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(420px, 58vh);
+    overflow-y: auto;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:nth-child(n) {
+    grid-column: auto;
+    border-inline-start: 1px solid rgba(201, 162, 39, 0.1);
+    border-top: 0;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:nth-child(2n + 1) {
+    border-inline-start: 0;
+  }
+
+  .eteform-services-dd > .dropdown-menu-mega {
+    width: min(560px, calc(100vw - 2rem));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .eteform-services-mega-body {
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+    overflow: visible;
+    padding: 0.25rem 0.5rem 0.75rem;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(201, 162, 39, 0.1);
+    padding: 0.65rem 0.35rem;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:first-child {
+    border-top: 0;
+  }
+
+  .eteform-services-dd > .dropdown-menu-mega {
+    width: 100%;
+    max-width: none;
+    inset: auto;
+  }
+
+  .eteform-mega-foot {
+    justify-content: stretch;
+  }
+
+  .eteform-mega-foot-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.eteform-mega-all {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--eteform-gold-light);
+  white-space: nowrap;
+}
+
+.eteform-mega-all:hover {
+  background: rgba(201, 162, 39, 0.12);
+  color: #fff;
+}
+
+.eteform-mega-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  max-height: min(420px, 58vh);
+  overflow-y: auto;
+  padding: 0.35rem 0.5rem 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 39, 0.35) transparent;
+}
+
+.eteform-mega-group {
+  padding: 0.65rem 0.55rem;
+  border-inline-start: 1px solid rgba(201, 162, 39, 0.1);
+}
+
+.eteform-mega-group:first-child {
+  border-inline-start: 0;
+}
+
+.eteform-mega-group-title {
+  margin: 0 0 0.55rem;
+  padding: 0 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--eteform-gold);
+  text-transform: none;
+}
+
+.eteform-mega-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.eteform-mega-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.32rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.eteform-mega-chip:hover {
+  background: rgba(201, 162, 39, 0.14);
+  border-color: rgba(201, 162, 39, 0.35);
+  color: #fff;
+}
+
+.eteform-mega-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.18);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.eteform-mega-foot-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.eteform-mega-foot-link:hover {
+  color: var(--eteform-gold-light);
+}
+
+.eteform-mega-foot-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--eteform-gold), var(--eteform-gold-light));
+  color: var(--eteform-navy) !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.eteform-dropdown-footer-link {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.2);
+}
+
+.eteform-dropdown-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.eteform-dropdown-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.eteform-dropdown-heading {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--eteform-gold);
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.eteform-dropdown-icon {
+  display: inline-block;
+  width: 1.2rem;
+  text-align: center;
+  margin-inline-end: 0.15rem;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(201, 162, 39, 0.12);
+  color: #fff;
+}
+
+.dropdown-header {
+  display: block;
+  padding: 0.35rem 0.5rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--eteform-gold);
+}
+
+.dropdown-divider {
+  height: 0;
+  margin: 0.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ACSP strip under header */
+.eteform-acsp-banner .eteform-nav-container,
+.eteform-acsp-banner .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.55rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  text-align: center;
+}
+
+.eteform-acsp-banner {
+  background: linear-gradient(
+    90deg,
+    rgba(26, 122, 76, 0.15),
+    rgba(201, 162, 39, 0.08)
+  );
+  border-bottom: 1px solid rgba(201, 162, 39, 0.15);
+  font-size: 0.85rem;
+  color: var(--eteform-muted);
+}
+
+.eteform-acsp-check {
+  color: var(--eteform-green-light);
+  font-weight: 700;
+}
+
+.eteform-acsp-sep {
+  opacity: 0.45;
+}
+
+.eteform-acsp-banner a {
+  color: var(--eteform-gold);
+  font-weight: 600;
+}
+
+.eteform-acsp-banner a:hover {
+  color: var(--eteform-gold-light);
+}
+
+/* Desktop: single horizontal row — keep brand + CTA clear of nav labels */
+@media (min-width: 1200px) {
+  .eteform-nav-container {
+    max-width: 1440px;
+    gap: 0.75rem;
+  }
+
+  .navbar-toggler {
+    display: none !important;
+  }
+
+  .navbar-brand {
+    position: relative;
+    z-index: 3;
+    background: inherit;
+    margin-inline-end: 0.25rem;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    width: auto;
+    overflow: visible;
+  }
+
+  .navbar-nav {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  /* Logo already links home — free a slot for Formation / Activities. */
+  .eteform-nav-links > .nav-item:first-child {
+    display: none;
+  }
+
+  /* About + Trademark: mobile menu until wide desktop. */
+  .eteform-nav-links > .nav-item.eteform-nav-optional {
+    display: none;
+  }
+
+  .eteform-nav-text-full {
+    display: none;
+  }
+
+  .eteform-nav-text-short {
+    display: inline;
+  }
+
+  .eteform-nav-links {
+    flex: 1 1 auto;
+    justify-content: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    /* overflow-x:auto clips dropdown menus in Chromium — keep visible on desktop */
+    overflow: visible;
+    gap: 0.2rem;
+  }
+
+  .eteform-nav-links > .nav-item.dropdown {
+    position: relative;
+  }
+
+  .eteform-nav-links > .nav-item.dropdown > .dropdown-menu {
+    z-index: 1100;
+  }
+
+  .eteform-nav-links > .nav-item {
+    flex: 0 0 auto;
+    min-width: auto;
+  }
+
+  .dropdown-mega-item {
+    position: static;
+  }
+
+  .nav-item.dropdown:hover > .dropdown-menu-mega,
+  .nav-item.dropdown.show > .dropdown-menu-mega,
+  .nav-item.dropdown.is-open > .dropdown-menu-mega {
+    display: block;
+  }
+
+  .eteform-nav-links .nav-link {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.32rem;
+  }
+
+  .eteform-nav-end {
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 0.4rem;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+    position: relative;
+    z-index: 1200;
+    overflow: visible;
+    background: inherit;
+  }
+
+  .eteform-lang-switch,
+  .eteform-lang-menu {
+    position: relative;
+    z-index: 1201;
+    overflow: visible;
+  }
+
+  .eteform-nav-actions {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+    gap: 0.35rem;
+  }
+
+  .eteform-nav-actions .nav-link {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.4rem;
+  }
+
+  .eteform-nav-cta {
+    padding: 0.4rem 0.85rem !important;
+    font-size: 0.8rem !important;
+    min-height: 0 !important;
+  }
+
+  .eteform-lang-switch {
+    padding: 0;
+  }
+
+  .nav-link {
+    width: auto;
+  }
+
+  .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+
+  .navbar-brand .logo-img {
+    aspect-ratio: 280 / 56;
+    width: 150px;
+    height: auto;
+    max-width: 150px;
+    max-height: 32px;
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 1400px) {
+  .eteform-nav-links .nav-link {
+    font-size: 0.84rem;
+    padding: 0.45rem 0.4rem;
+  }
+
+  .eteform-nav-links {
+    gap: 0.25rem;
+  }
+
+  .navbar-brand .logo-img {
+    width: 180px;
+    max-width: 180px;
+    max-height: 38px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .eteform-nav-links > .nav-item.eteform-nav-optional {
+    display: list-item;
+  }
+
+  .eteform-nav-text-full {
+    display: inline;
+  }
+
+  .eteform-nav-text-short {
+    display: none;
+  }
+
+  .eteform-nav-links {
+    overflow-x: visible;
+    gap: 0.35rem;
+  }
+
+  .eteform-nav-links .nav-link {
+    font-size: 0.88rem;
+    padding: 0.5rem 0.45rem;
+  }
+
+  .navbar-brand .logo-img {
+    width: 200px;
+    max-width: 200px;
+    max-height: 42px;
+  }
+}
+
+/* Tablet landscape: compact row or scroll */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-toggler {
+    display: none !important;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .navbar-nav {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .eteform-nav-links > .nav-item:first-child,
+  .eteform-nav-links > .nav-item.eteform-nav-optional {
+    display: none;
+  }
+
+  .eteform-nav-text-full {
+    display: none;
+  }
+
+  .eteform-nav-text-short {
+    display: inline;
+  }
+
+  .eteform-nav-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+  }
+
+  .eteform-nav-links > .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .eteform-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eteform-nav-links .nav-link {
+    font-size: 0.76rem;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .eteform-nav-end {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 0.35rem;
+    position: relative;
+    z-index: 1200;
+    overflow: visible;
+  }
+
+  .eteform-nav-actions {
+    flex-direction: row;
+    align-items: center;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+    gap: 0.25rem;
+  }
+
+  .eteform-nav-cta {
+    padding: 0.4rem 0.65rem !important;
+    font-size: 0.76rem !important;
+    min-height: 0 !important;
+  }
+
+  .eteform-lang-btn span:last-child {
+    display: none;
+  }
+
+  .navbar-brand .logo-img {
+    width: 140px;
+    max-width: 140px;
+    max-height: 30px;
+  }
+
+  .dropdown-menu-wide {
+    min-width: 480px;
+  }
+
+  .dropdown-mega-item {
+    position: static;
+  }
+
+  .dropdown-menu-mega {
+    width: min(720px, calc(100vw - 2rem));
+    inset-inline: auto 0;
+    left: auto;
+  }
+
+  .eteform-mega-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(380px, 55vh);
+  }
+
+  .eteform-mega-group:nth-child(3) {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+    border-top: 1px solid rgba(201, 162, 39, 0.1);
+  }
+
+  .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+
+  .nav-link {
+    width: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+  .eteform-nav-container {
+    flex-wrap: wrap;
+  }
+
+  .navbar-toggler {
+    display: block;
+  }
+
+  .navbar-collapse:not(.is-expanded) {
+    display: none;
+  }
+
+  .navbar-collapse.is-expanded {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    padding-bottom: 0.75rem;
+    max-height: min(78vh, 640px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-link.dropdown-toggle {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(201, 162, 39, 0.2);
+  }
+
+  .nav-item.dropdown.is-open > .dropdown-toggle,
+  .nav-item.dropdown.show > .dropdown-toggle {
+    color: var(--eteform-gold-light);
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: static;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    padding-inline-start: 1rem;
+    min-width: auto;
+  }
+
+  .nav-item.dropdown.show > .dropdown-menu,
+  .nav-item.dropdown.is-open > .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-menu::before {
+    display: none;
+  }
+
+  .dropdown-menu-wide {
+    min-width: auto;
+    padding: 0;
+    padding-inline-start: 1rem;
+  }
+
+  .dropdown-menu-mega {
+    position: static;
+    width: 100%;
+    margin: 0.35rem 0 0;
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    background: rgba(0, 0, 0, 0.22);
+    transform: none;
+    inset: auto;
+  }
+
+  .eteform-mega-head {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .eteform-mega-body {
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+    overflow: visible;
+    padding: 0.25rem 0.5rem 0.75rem;
+  }
+
+  .eteform-mega-group {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(201, 162, 39, 0.1);
+    padding: 0.75rem 0.35rem;
+  }
+
+  .eteform-mega-group:first-child {
+    border-top: 0;
+  }
+
+  .eteform-mega-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eteform-mega-foot-cta {
+    justify-content: center;
+  }
+
+  .eteform-dropdown-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .dropdown-item {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.88rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* -- Mint-style navy marketing chrome (scoped) -- */
+.marketing-shell .header {
+  background: #0a0e1a;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+  box-shadow: 0 1px 0 rgba(10, 14, 26, 0.35);
+}
+
+.marketing-shell .nav-link {
+  color: rgba(241, 245, 249, 0.88);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.marketing-shell .nav-link:hover,
+.marketing-shell .nav-link.active {
+  color: #e8d49a;
+}
+
+.marketing-shell .navbar-toggler {
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #c9a84c;
+  border-radius: 10px;
+}
+
+.marketing-shell .eteform-nav-login {
+  color: rgba(241, 245, 249, 0.82) !important;
+}
+
+.marketing-shell .eteform-nav-actions {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.marketing-shell .eteform-nav-cta,
+.marketing-shell .eteform-nav-cta.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8d49a 100%) !important;
+  color: #0a0e1a !important;
+  border: 0 !important;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-nav-cta:hover {
+  background: #a8863a !important;
+  color: #fff !important;
+}
+
+.marketing-shell .eteform-lang-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+  border-radius: 8px;
+}
+
+.marketing-shell .eteform-lang-btn:hover {
+  color: #e8d49a;
+  border-color: #c9a84c;
+}
+
+.marketing-shell .eteform-lang-flag {
+  box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+@media (min-width: 992px) {
+  .marketing-shell .dropdown-menu {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    border-radius: 12px;
+  }
+
+  .marketing-shell .dropdown-item {
+    color: #1e293b;
+  }
+
+  .marketing-shell .dropdown-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+.marketing-shell .eteform-country-search-input {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+}
+
+.marketing-shell .eteform-country-search-input::placeholder {
+  color: rgba(241, 245, 249, 0.55);
+}
+
+.marketing-shell .eteform-country-search-input:focus {
+  border-color: #c9a84c;
+  color: #f1f5f9;
+}
+
+.marketing-shell .eteform-country-search-list {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.marketing-shell .eteform-country-search-item {
+  color: #1e293b;
+}
+
+.marketing-shell .eteform-country-search-item:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.marketing-shell .eteform-country-search-item.is-active {
+  background: rgba(201, 168, 76, 0.16);
+  color: #0f172a;
+}
+
+.marketing-shell .eteform-country-search-empty {
+  color: #64748b;
+}
+
+.marketing-shell .eteform-dropdown-heading,
+.marketing-shell .dropdown-header,
+.marketing-shell .eteform-activities-dd-label,
+.marketing-shell .eteform-mega-kicker,
+.marketing-shell .eteform-mega-group-title {
+  color: #8a6f2e;
+}
+
+.marketing-shell .eteform-mega-sub {
+  color: #475569;
+}
+
+/* Light panels: CF rows were styled for navy dropdowns */
+.marketing-shell .eteform-cf-sub {
+  color: #64748b;
+}
+
+.marketing-shell .eteform-cf-badge {
+  border-color: rgba(168, 134, 58, 0.45);
+  background: rgba(201, 168, 76, 0.12);
+  color: #8a6f2e;
+}
+
+.marketing-shell .eteform-cf-flag {
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.marketing-shell .eteform-activities-dd-label {
+  margin: 0 0 0.55rem;
+  padding: 0.2rem 0.35rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.marketing-shell .eteform-services-mega-strong,
+.marketing-shell .eteform-services-mega-strong strong {
+  color: #0f172a;
+}
+
+.marketing-shell .dropdown-divider {
+  border-top-color: #e2e8f0;
+}
+
+.marketing-shell .dropdown-menu-mega {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.marketing-shell .eteform-mega-head,
+.marketing-shell .eteform-mega-foot {
+  background: #f8f9fc;
+  border-color: #e2e8f0;
+}
+
+.marketing-shell .eteform-mega-head {
+  padding: 0.75rem 1rem;
+  gap: 0.75rem;
+}
+
+.marketing-shell .eteform-mega-title {
+  color: #0f172a;
+}
+
+.marketing-shell .eteform-mega-all {
+  border-color: #cbd5e1;
+  color: #a8863a;
+}
+
+.marketing-shell .eteform-mega-all:hover {
+  background: rgba(201, 168, 76, 0.12);
+  color: #a8863a;
+}
+
+.marketing-shell .eteform-mega-group {
+  border-inline-start-color: #e2e8f0;
+}
+
+.marketing-shell .eteform-mega-chip {
+  border: 1px solid #e2e8f0;
+  background: #f8f9fc;
+  color: #1e293b;
+}
+
+.marketing-shell .eteform-mega-chip:hover {
+  background: rgba(201, 168, 76, 0.12);
+  border-color: #c9a84c;
+  color: #0f172a;
+}
+
+.marketing-shell .eteform-mega-foot-link {
+  color: #475569;
+}
+
+.marketing-shell .eteform-mega-foot-link:hover {
+  color: #a8863a;
+}
+
+.marketing-shell .eteform-mega-foot-cta {
+  background: linear-gradient(135deg, #c9a84c, #e8d49a);
+  color: #0a0e1a !important;
+}
+
+.marketing-shell .eteform-dropdown-footer-link {
+  border-top-color: #e2e8f0;
+}
+
+.marketing-shell .eteform-acsp-banner {
+  background: #0a0e1a;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.28);
+  color: #94a3b8;
+  font-size: 0.8125rem;
+}
+
+.marketing-shell .eteform-acsp-banner strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-acsp-check {
+  color: #c9a84c;
+}
+
+.marketing-shell .eteform-acsp-banner a {
+  color: #e8d49a;
+}
+
+.marketing-shell .eteform-acsp-banner a:hover {
+  color: #f5e6b8;
+}
+
+@media (max-width: 991.98px) {
+  /* Keep accordion items readable on the dark mobile header */
+  .marketing-shell .dropdown-menu {
+    background: rgba(255, 255, 255, 0.04);
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    margin-block: 0.15rem 0.35rem;
+    padding-block: 0.35rem;
+  }
+
+  .marketing-shell .dropdown-item {
+    color: rgba(241, 245, 249, 0.88);
+  }
+
+  .marketing-shell .dropdown-item:hover,
+  .marketing-shell .dropdown-item:active {
+    background: rgba(201, 168, 76, 0.12);
+    color: #fff;
+  }
+
+  .marketing-shell .eteform-cf-sub {
+    color: rgba(241, 245, 249, 0.62);
+  }
+
+  .marketing-shell .dropdown-menu-mega {
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    background: rgba(0, 0, 0, 0.28);
+  }
+
+  .marketing-shell .eteform-mega-group {
+    border-top-color: #e2e8f0;
+  }
+}

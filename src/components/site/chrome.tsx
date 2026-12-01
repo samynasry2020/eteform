@@ -252,11 +252,10 @@ function SiteHeaderInner() {
               <NavDropdown
                 id="navbarFormationDropdown"
                 label={t.companyFormation}
-                wide
                 mobileOpen={mobileOpen}
-                className={formationActive ? "is-active-branch" : ""}
+                className={`eteform-formation-dd${formationActive ? " is-active-branch" : ""}`}
               >
-                <div className="eteform-activities-dd" style={{ minWidth: 300 }}>
+                <div className="eteform-activities-dd eteform-formation-dd-panel">
                   <p className="eteform-activities-dd-label">
                     {t.companyFormationHint}
                   </p>

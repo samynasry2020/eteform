@@ -1227,14 +1227,22 @@ html[dir="rtl"] .marketing-shell .eteform-home-country-aside-heading {
   padding: 1.5rem;
   border-radius: var(--mkt-radius);
   border: 1px solid var(--mkt-border);
-  border-inline-start: 3px solid var(--mkt-green);
+  border-inline-start: 3px solid var(--mkt-gold);
   background: var(--mkt-card);
   box-shadow: var(--mkt-shadow);
+  text-align: start;
+  height: 100%;
 }
 
 .marketing-shell .eteform-feature h3 {
   color: var(--mkt-ink) !important;
   font-size: 1.125rem;
+  text-align: start;
+}
+
+.marketing-shell .eteform-feature p {
+  color: var(--mkt-secondary, #475569);
+  text-align: start;
 }
 
 /* Body checklist (not hero — hero ticks are white-on-photo) */
@@ -2539,9 +2547,21 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
 
 .marketing-shell .eteform-home-faq-body {
   padding: 0 1.2rem 1.15rem;
-  color: var(--mkt-secondary);
+  color: var(--mkt-body, #1e293b);
   font-size: 0.95rem;
   line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-faq-body p,
+.marketing-shell .eteform-home-faq-body li,
+.marketing-shell .eteform-home-faq-a {
+  color: var(--mkt-body, #1e293b);
+}
+
+.marketing-shell .eteform-home-faq-body a,
+.marketing-shell .eteform-home-faq-a a {
+  color: var(--mkt-gold-link, #7a6028);
+  font-weight: 700;
 }
 
 .marketing-shell .eteform-home-faq-cta {
@@ -2703,23 +2723,27 @@ html[dir="rtl"] .marketing-shell .eteform-home-scope-kicker {
 .marketing-shell .eteform-home-idv-list li {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 0.35rem;
   padding: 1.1rem 1.15rem;
   border-radius: 14px;
   border: 1px solid var(--eteform-border-strong, #e2e8f0);
   background: #fff;
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-idv-list strong {
   font-size: 1rem;
   font-weight: 800;
   color: var(--mkt-ink, #0f172a);
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-idv-list span {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: var(--eteform-muted, #64748b);
+  color: var(--mkt-secondary, #475569);
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-idv-note {
@@ -4783,6 +4807,40 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
     background: #f1f5f9;
     color: #0f172a;
   }
+
+  /* Company Formation: compact panel under the trigger (not 560px empty wide) */
+  .marketing-shell .eteform-formation-dd > .dropdown-menu {
+    min-width: 0;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 1.5rem));
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    right: 0;
+    left: auto;
+    padding: 0.75rem 0.85rem;
+  }
+
+  html[dir="ltr"] .marketing-shell .eteform-formation-dd > .dropdown-menu {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    left: 0;
+    right: auto;
+  }
+
+  .marketing-shell .eteform-formation-dd-panel {
+    min-width: 16.5rem;
+    max-width: 22rem;
+  }
+
+  /* Services mega: fill width, no empty half; keep under Services trigger */
+  .marketing-shell .eteform-services-dd > .dropdown-menu-mega {
+    width: min(48rem, calc(100vw - 2rem));
+    max-width: min(48rem, calc(100vw - 2rem));
+  }
+
+  .marketing-shell .eteform-services-mega-body {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Mobile accordion lives inside the dark sticky header — must stay light-on-dark */
@@ -5199,11 +5257,13 @@ html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
 .marketing-shell .eteform-compare-cards {
   display: grid;
   gap: 1rem;
+  align-items: start;
 }
 
 @media (min-width: 640px) {
   .marketing-shell .eteform-compare-cards {
     grid-template-columns: 1fr 1fr;
+    align-items: stretch;
   }
 }
 
@@ -5213,6 +5273,7 @@ html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
   border-radius: var(--mkt-radius-lg);
   padding: 1.35rem 1.25rem;
   box-shadow: var(--mkt-shadow);
+  height: 100%;
 }
 
 .marketing-shell .eteform-compare-card--accent {
