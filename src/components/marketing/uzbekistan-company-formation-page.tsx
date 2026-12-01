@@ -7,10 +7,14 @@ import {
   serviceJsonLd,
 } from "@/components/seo/json-ld";
 import { UzbekistanInquiryForm } from "@/components/marketing/uzbekistan-inquiry-form";
-import { withLocalePrefix } from "@/lib/i18n";
-import type { SiteLocale } from "@/lib/locale";
+import {
+  UzbekistanPageView,
+  UzbekistanTrackLink,
+} from "@/components/marketing/uzbekistan-track";
+import { withLocalePrefix, type SiteLocale } from "@/lib/locale";
 import {
   UZBEKISTAN_COMPANY_FORMATION_PATH,
+  UZBEKISTAN_LAST_REVIEWED,
   getUzbekistanCompanyFormationContent,
 } from "@/lib/uzbekistan-company-formation";
 import { whatsappHref } from "@/lib/site";
@@ -28,15 +32,13 @@ export function UzbekistanCompanyFormationPage({
 
   return (
     <article className="uz-page">
+      <UzbekistanPageView locale={locale} />
       <JsonLdScript
         data={[
           breadcrumbJsonLd([
             { name: isEn ? "Home" : "الرئيسية", url: L("/") },
-            {
-              name: isEn ? "Company Formation" : "تأسيس الشركات",
-              url: L("/uk-company-formation"),
-            },
-            { name: c.h1, url: L(path) },
+            { name: c.breadcrumbFormation, url: L("/uk-company-formation") },
+            { name: c.breadcrumbUz, url: L(path) },
           ]),
           serviceJsonLd({
             name: c.h1,
@@ -48,7 +50,7 @@ export function UzbekistanCompanyFormationPage({
           }),
           faqJsonLd(
             c.faqs.map((f) => ({ question: f.q, answer: f.a })),
-            { max: 8 },
+            { max: 20, allowAboveDefaultCap: true },
           ),
         ]}
       />
@@ -69,74 +71,144 @@ export function UzbekistanCompanyFormationPage({
           <nav className="uz-crumb" aria-label={isEn ? "Breadcrumb" : "مسار التنقل"}>
             <Link href={L("/")}>{isEn ? "Home" : "الرئيسية"}</Link>
             <span aria-hidden>/</span>
-            <span>{isEn ? "Uzbekistan" : "أوزبكستان"}</span>
+            <Link href={L("/uk-company-formation")}>{c.breadcrumbFormation}</Link>
+            <span aria-hidden>/</span>
+            <span>{c.breadcrumbUz}</span>
           </nav>
           <p className="uz-kicker">{c.kicker}</p>
           <h1 className="uz-title">{c.h1}</h1>
+          <p className="uz-lead uz-lead-strong">{c.subtitle}</p>
           <p className="uz-lead">{c.lead}</p>
-          <ul className="uz-points">
-            {c.heroPoints.map((item) => (
+          <ul className="uz-highlights">
+            {c.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="uz-disclaimer">{c.disclaimer}</p>
           <div className="uz-hero-actions">
-            <a href="#uz-eligibility" className="btn btn-gold">
-              {c.ctaEligibility}
-            </a>
-            <a
-              href={wa}
-              className="btn btn-outline-gold"
-              target="_blank"
-              rel="noopener noreferrer"
+            <UzbekistanTrackLink
+              href="#uz-eligibility"
+              className="btn btn-gold"
+              event="uzbekistan_consultation_click"
+              locale={locale}
+              placement="hero"
             >
-              {c.ctaWhatsApp}
-            </a>
+              {c.ctaPrimary}
+            </UzbekistanTrackLink>
+            <UzbekistanTrackLink
+              href="#uz-eligibility"
+              className="btn btn-outline-gold"
+              event="uzbekistan_consultation_click"
+              locale={locale}
+              placement="hero-secondary"
+            >
+              {c.ctaSecondary}
+            </UzbekistanTrackLink>
           </div>
+          <p className="uz-trust-line">{c.trustLine}</p>
         </div>
       </header>
 
-      <section className="uz-section" aria-labelledby="uz-why-heading">
+      <section className="uz-section" aria-labelledby="uz-intro-heading">
         <div className="uz-section-inner">
-          <h2 id="uz-why-heading">{c.whyHeading}</h2>
-          <p className="uz-section-lead">{c.whyLead}</p>
+          <h2 id="uz-intro-heading">{c.introHeading}</h2>
+          {c.introParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <a href="#uz-benefits" className="btn btn-outline-gold uz-inline-cta">
+            {c.introCta}
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="uz-benefits"
+        className="uz-section uz-section-alt"
+        aria-labelledby="uz-benefits-heading"
+      >
+        <div className="uz-section-inner">
+          <h2 id="uz-benefits-heading">{c.benefitsHeading}</h2>
+          <p className="uz-section-lead">{c.benefitsLead}</p>
           <div className="uz-why-grid">
-            {c.whyItems.map((item) => (
+            {c.benefits.map((item) => (
               <div key={item.title} className="uz-why-item">
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </div>
             ))}
           </div>
+          <UzbekistanTrackLink
+            href="#uz-eligibility"
+            className="btn btn-gold uz-inline-cta"
+            event="uzbekistan_consultation_click"
+            locale={locale}
+            placement="benefits"
+          >
+            {c.benefitsCta}
+          </UzbekistanTrackLink>
         </div>
       </section>
 
-      <section className="uz-section uz-section-alt" aria-labelledby="uz-park-heading">
+      <section className="uz-section" aria-labelledby="uz-park-heading">
         <div className="uz-section-inner">
           <h2 id="uz-park-heading">{c.parkHeading}</h2>
-          <p className="uz-section-lead">{c.parkLead}</p>
+          {c.parkParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
           <h3 className="uz-subheading">{c.parkBenefitsHeading}</h3>
-          <ul className="uz-check-list">
+          <ul className="uz-check-list uz-check-list-2">
             {c.parkBenefits.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+          <p className="uz-section-lead">{c.parkSupport}</p>
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.parkCta}
+          </a>
         </div>
       </section>
 
-      <section className="uz-section" aria-labelledby="uz-visa-heading">
+      <section className="uz-section uz-section-alt" aria-labelledby="uz-visa-heading">
         <div className="uz-section-inner">
           <h2 id="uz-visa-heading">{c.visaHeading}</h2>
-          <p className="uz-section-lead">{c.visaLead}</p>
-          <h3 className="uz-subheading" id="uz-pathways-heading">
-            {c.pathwaysHeading}
-          </h3>
+          <p className="uz-direct-answer">{c.visaAnswer}</p>
+          {c.visaParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <h3 className="uz-subheading">{c.visaPerksHeading}</h3>
+          <ul className="uz-check-list uz-check-list-2">
+            {c.visaPerks.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="uz-section-lead">{c.visaSupport}</p>
+          <a href="#uz-pathways" className="btn btn-outline-gold uz-inline-cta">
+            {c.visaCta}
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="uz-pathways"
+        className="uz-section"
+        aria-labelledby="uz-pathways-heading"
+      >
+        <div className="uz-section-inner">
+          <h2 id="uz-pathways-heading">{c.pathwaysHeading}</h2>
           <div className="uz-pathway-grid">
             {c.pathways.map((p) => (
               <article key={p.id} className="uz-pathway" id={p.id}>
-                <h4>{p.title}</h4>
+                <h3>{p.title}</h3>
                 <p>{p.body}</p>
                 {p.note ? <p className="uz-pathway-note">{p.note}</p> : null}
+                <a href={p.href} className="btn btn-outline-gold">
+                  {p.cta}
+                </a>
               </article>
             ))}
           </div>
@@ -147,29 +219,50 @@ export function UzbekistanCompanyFormationPage({
         <div className="uz-section-inner">
           <h2 id="uz-act-heading">{c.activitiesHeading}</h2>
           <p className="uz-section-lead">{c.activitiesLead}</p>
-          <ul className="uz-pill-list">
+          <div className="uz-why-grid">
             {c.activities.map((item) => (
-              <li key={item}>{item}</li>
+              <div key={item.title} className="uz-why-item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+          <p className="uz-section-lead">{c.activitiesSupport}</p>
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.activitiesCta}
+          </a>
         </div>
       </section>
 
       <section className="uz-section" aria-labelledby="uz-svc-heading">
         <div className="uz-section-inner">
           <h2 id="uz-svc-heading">{c.servicesHeading}</h2>
-          <ul className="uz-check-list uz-check-list-2">
+          <p className="uz-section-lead">{c.servicesLead}</p>
+          <div className="uz-why-grid">
             {c.services.map((item) => (
-              <li key={item}>{item}</li>
+              <div key={item.title} className="uz-why-item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+          <UzbekistanTrackLink
+            href="#uz-eligibility"
+            className="btn btn-gold uz-inline-cta"
+            event="uzbekistan_quote_request"
+            locale={locale}
+            placement="services"
+          >
+            {c.servicesCta}
+          </UzbekistanTrackLink>
         </div>
       </section>
 
       <section className="uz-section uz-section-alt" aria-labelledby="uz-process-heading">
         <div className="uz-section-inner">
           <h2 id="uz-process-heading">{c.processHeading}</h2>
-          <div className="uz-steps">
+          <p className="uz-section-lead">{c.processLead}</p>
+          <div className="uz-steps uz-steps-6">
             {c.process.map((step) => (
               <div key={step.n} className="uz-step">
                 <p className="uz-step-n">{step.n}</p>
@@ -178,27 +271,61 @@ export function UzbekistanCompanyFormationPage({
               </div>
             ))}
           </div>
+          <a href="#uz-eligibility" className="btn btn-gold uz-inline-cta">
+            {c.processCta}
+          </a>
         </div>
       </section>
 
       <section className="uz-section" aria-labelledby="uz-docs-heading">
-        <div className="uz-section-inner uz-two-col">
-          <div>
-            <h2 id="uz-docs-heading">{c.docsHeading}</h2>
-            <ul className="uz-check-list">
-              {c.docs.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+        <div className="uz-section-inner">
+          <h2 id="uz-docs-heading">{c.docsHeading}</h2>
+          <p className="uz-section-lead">{c.docsLead}</p>
+          <ul className="uz-check-list uz-check-list-2">
+            {c.docs.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="uz-section-lead">{c.docsNote}</p>
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.docsCta}
+          </a>
+        </div>
+      </section>
+
+      <section className="uz-section uz-section-alt" aria-labelledby="uz-tax-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-tax-heading">{c.taxHeading}</h2>
+          {c.taxParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.taxCta}
+          </a>
+        </div>
+      </section>
+
+      <section className="uz-section" aria-labelledby="uz-family-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-family-heading">{c.familyHeading}</h2>
+          {c.familyParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <div className="uz-why-grid">
+            {c.familyCards.map((item) => (
+              <div key={item.title} className="uz-why-item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
           </div>
-          <div>
-            <h2>{c.bankingHeading}</h2>
-            <p>{c.bankingBody}</p>
-            <h2 className="uz-spaced-h2">{c.familyHeading}</h2>
-            <p>{c.familyBody}</p>
-            <h2 className="uz-spaced-h2">{c.taxHeading}</h2>
-            <p>{c.taxBody}</p>
-          </div>
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.familyCta}
+          </a>
         </div>
       </section>
 
@@ -214,24 +341,70 @@ export function UzbekistanCompanyFormationPage({
             {c.packages.map((pkg) => (
               <article key={pkg.id} className="uz-pkg" id={`pkg-${pkg.id}`}>
                 <h3>{pkg.title}</h3>
+                <p className="uz-pkg-en">{pkg.nameEn}</p>
                 <p>{pkg.summary}</p>
                 <ul>
                   {pkg.includes.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <a href={`#uz-eligibility`} className="btn btn-outline-gold">
+                <UzbekistanTrackLink
+                  href="#uz-eligibility"
+                  className="btn btn-outline-gold"
+                  event="uzbekistan_quote_request"
+                  locale={locale}
+                  placement="packages"
+                  packageId={pkg.id}
+                >
                   {pkg.cta}
-                </a>
+                </UzbekistanTrackLink>
               </article>
             ))}
           </div>
         </div>
       </section>
 
+      <section className="uz-section" aria-labelledby="uz-cost-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-cost-heading">{c.costHeading}</h2>
+          {c.costParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <UzbekistanTrackLink
+            href="#uz-eligibility"
+            className="btn btn-gold uz-inline-cta"
+            event="uzbekistan_quote_request"
+            locale={locale}
+            placement="cost"
+          >
+            {c.costCta}
+          </UzbekistanTrackLink>
+        </div>
+      </section>
+
+      <section className="uz-section uz-section-alt" aria-labelledby="uz-why-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-why-heading">{c.whyHeading}</h2>
+          <p className="uz-section-lead">{c.whyLead}</p>
+          <div className="uz-why-grid">
+            {c.whyItems.map((item) => (
+              <div key={item.title} className="uz-why-item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+          <a href="#uz-eligibility" className="btn btn-outline-gold uz-inline-cta">
+            {c.whyCta}
+          </a>
+        </div>
+      </section>
+
       <section className="uz-section" aria-labelledby="uz-faq-heading">
         <div className="uz-section-inner">
-          <h2 id="uz-faq-heading">{isEn ? "Frequently asked questions" : "أسئلة شائعة"}</h2>
+          <h2 id="uz-faq-heading">{c.faqsHeading}</h2>
           <div className="uz-faq-list">
             {c.faqs.map((faq) => (
               <details key={faq.q} className="uz-faq">
@@ -240,44 +413,53 @@ export function UzbekistanCompanyFormationPage({
               </details>
             ))}
           </div>
-          <p className="uz-source">{c.sourceNote}</p>
-          <p className="uz-cross">
-            {isEn ? (
-              <>
-                Also exploring{" "}
-                <Link href={L("/uk-company-formation")}>UK company formation</Link>
-                {" · "}
-                <Link href={L("/egypt-company-formation")}>
-                  Egypt company formation
-                </Link>
-                {" · "}
-                <a
-                  href="https://eteform.ae/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  UAE formation
-                </a>
-              </>
-            ) : (
-              <>
-                قارن أيضاً{" "}
-                <Link href={L("/uk-company-formation")}>تأسيس شركة بريطانية</Link>
-                {" · "}
-                <Link href={L("/egypt-company-formation")}>
-                  تأسيس شركة في مصر
-                </Link>
-                {" · "}
-                <a
-                  href="https://eteform.ae/ar/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  تأسيس في الإمارات
-                </a>
-              </>
-            )}
-          </p>
+        </div>
+      </section>
+
+      <section className="uz-section uz-section-cta" aria-labelledby="uz-final-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-final-heading">{c.finalHeading}</h2>
+          {c.finalParas.map((p) => (
+            <p key={p.slice(0, 40)} className="uz-section-lead">
+              {p}
+            </p>
+          ))}
+          <div className="uz-hero-actions">
+            <UzbekistanTrackLink
+              href="#uz-eligibility"
+              className="btn btn-gold"
+              event="uzbekistan_consultation_click"
+              locale={locale}
+              placement="final"
+            >
+              {c.finalPrimary}
+            </UzbekistanTrackLink>
+            <UzbekistanTrackLink
+              href={wa}
+              className="btn btn-outline-gold"
+              event="uzbekistan_whatsapp_click"
+              locale={locale}
+              placement="final"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {c.finalWhatsApp}
+            </UzbekistanTrackLink>
+            <UzbekistanTrackLink
+              href="#uz-eligibility"
+              className="btn btn-outline-gold"
+              event="uzbekistan_quote_request"
+              locale={locale}
+              placement="final"
+            >
+              {c.finalQuote}
+            </UzbekistanTrackLink>
+          </div>
+          <ul className="uz-check-list">
+            {c.finalTrust.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -289,25 +471,89 @@ export function UzbekistanCompanyFormationPage({
         <div className="uz-section-inner">
           <h2 id="uz-form-heading">{c.formHeading}</h2>
           <p className="uz-section-lead">{c.formLead}</p>
-          <p className="uz-quote-note">
-            <strong>{c.quoteHeading}</strong> — {c.quoteLead}
-          </p>
           <UzbekistanInquiryForm locale={locale} />
           <div className="uz-form-side-cta">
-            <a
+            <UzbekistanTrackLink
               href={wa}
               className="btn btn-gold"
+              event="uzbekistan_whatsapp_click"
+              locale={locale}
+              placement="form"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {c.ctaWhatsApp}
-            </a>
-            <a href="#uz-packages" className="btn btn-outline-gold">
-              {c.ctaQuote}
-            </a>
+              {c.finalWhatsApp}
+            </UzbekistanTrackLink>
           </div>
         </div>
       </section>
+
+      <section className="uz-section uz-section-alt" aria-labelledby="uz-sources-heading">
+        <div className="uz-section-inner">
+          <h2 id="uz-sources-heading">{c.sourcesHeading}</h2>
+          <ul className="uz-source-links">
+            {c.sources.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="uz-legal">{c.legalNotice}</p>
+          <p className="uz-reviewed">
+            {c.reviewedLabel}: {UZBEKISTAN_LAST_REVIEWED}
+          </p>
+          <p className="uz-cross">
+            {isEn ? (
+              <>
+                Also explore{" "}
+                <Link href={L("/uk-company-formation")}>UK company formation</Link>
+                {" · "}
+                <Link href={L("/egypt-company-formation")}>Egypt company formation</Link>
+                {" · "}
+                <a href="https://eteform.ae/" target="_blank" rel="noopener noreferrer">
+                  UAE formation
+                </a>
+              </>
+            ) : (
+              <>
+                قارن أيضاً{" "}
+                <Link href={L("/uk-company-formation")}>تأسيس شركة بريطانية</Link>
+                {" · "}
+                <Link href={L("/egypt-company-formation")}>تأسيس شركة في مصر</Link>
+                {" · "}
+                <a href="https://eteform.ae/ar/" target="_blank" rel="noopener noreferrer">
+                  تأسيس في الإمارات
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      </section>
+
+      <div className="uz-sticky-cta" role="navigation" aria-label={isEn ? "Quick actions" : "إجراءات سريعة"}>
+        <UzbekistanTrackLink
+          href="#uz-eligibility"
+          className="uz-sticky-cta-btn"
+          event="uzbekistan_consultation_click"
+          locale={locale}
+          placement="sticky"
+        >
+          {c.ctaSecondary}
+        </UzbekistanTrackLink>
+        <UzbekistanTrackLink
+          href={wa}
+          className="uz-sticky-cta-wa"
+          event="uzbekistan_whatsapp_click"
+          locale={locale}
+          placement="sticky"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </UzbekistanTrackLink>
+      </div>
     </article>
   );
 }

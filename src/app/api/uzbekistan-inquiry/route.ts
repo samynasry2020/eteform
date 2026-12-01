@@ -19,20 +19,22 @@ function row(label: string, value: string) {
     </tr>`;
 }
 
-function leadTag(input: {
-  packageInterest?: string;
-  interestItVisa?: string;
-}): string {
-  if (
-    input.packageInterest === "founder-it-visa" ||
-    input.interestItVisa === "yes"
-  ) {
-    return "Uzbekistan IT Visa";
+function leadTag(serviceInterest: string): string {
+  switch (serviceInterest) {
+    case "formation-and-it-visa":
+    case "it-professional-visa":
+      return "Uzbekistan IT Visa";
+    case "family-relocation":
+      return "Uzbekistan Family Relocation";
+    case "it-park-membership":
+      return "Uzbekistan IT Park";
+    case "tech-investment":
+      return "Uzbekistan Tech Investment";
+    case "company-formation":
+      return "Uzbekistan Business Setup";
+    default:
+      return "Uzbekistan Consultation";
   }
-  if (input.packageInterest === "family-relocation") {
-    return "Uzbekistan Business Setup";
-  }
-  return "Uzbekistan Business Setup";
 }
 
 export async function POST(request: Request) {
@@ -67,12 +69,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const tag = leadTag(body);
-  const interestedService = `${tag}${
-    body.packageInterest && body.packageInterest !== "unsure"
-      ? ` · ${body.packageInterest}`
-      : ""
-  }`;
+  const tag = leadTag(body.serviceInterest);
+  const interestedService = `${tag} · ${body.serviceInterest}`;
 
   try {
     const lead = await createLead({
@@ -88,14 +86,8 @@ export async function POST(request: Request) {
         nationality: body.nationality,
         residenceCountry: body.residenceCountry,
         businessActivity: body.businessActivity,
-        existingCompany: body.existingCompany || null,
-        foundersCount: body.foundersCount || null,
-        employeesExpected: body.employeesExpected || null,
-        interestItVisa: body.interestItVisa,
-        interestFamily: body.interestFamily,
-        expectedBudget: body.expectedBudget || null,
-        packageInterest: body.packageInterest,
-        additionalRequirements: body.additionalRequirements || null,
+        serviceInterest: body.serviceInterest,
+        projectNotes: body.projectNotes || null,
         locale: body.locale || null,
         consent: true,
       },
@@ -120,7 +112,7 @@ export async function POST(request: Request) {
       locale: "en",
       replyTo: body.email,
       subject: `[Uzbekistan] ${tag} · ${body.name}`,
-      title: "New Uzbekistan eligibility inquiry",
+      title: "New Uzbekistan consultation inquiry",
       htmlBody: `
         <p style="line-height:1.7;color:#9CA3AF;">
           New Uzbekistan form submission
@@ -134,19 +126,13 @@ export async function POST(request: Request) {
           ${row("Nationality", body.nationality)}
           ${row("Residence", body.residenceCountry)}
           ${row("Activity", body.businessActivity)}
-          ${row("Existing company", body.existingCompany || "—")}
-          ${row("Founders", body.foundersCount || "—")}
-          ${row("Expected employees", body.employeesExpected || "—")}
-          ${row("IT Visa interest", body.interestItVisa || "—")}
-          ${row("Family relocation", body.interestFamily || "—")}
-          ${row("Budget", body.expectedBudget || "—")}
-          ${row("Package", body.packageInterest || "—")}
+          ${row("Service", body.serviceInterest)}
           ${row("Locale", body.locale || "—")}
           ${row("Lead ID", lead.id)}
         </table>
-        <p style="margin:0 0 8px;color:#9CA3AF;font-weight:700;">Additional requirements</p>
+        <p style="margin:0 0 8px;color:#9CA3AF;font-weight:700;">Project notes</p>
         <div style="padding:14px 16px;border-radius:12px;border:1px solid #2A3548;background:#111827;color:#E5E7EB;white-space:pre-wrap;line-height:1.7;">
-${escapeHtml(body.additionalRequirements || "(none)")}
+${escapeHtml(body.projectNotes || "(none)")}
         </div>
       `,
     });

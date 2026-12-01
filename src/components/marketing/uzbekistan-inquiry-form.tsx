@@ -1,38 +1,76 @@
 "use client";
 
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useRef, useState } from "react";
+import type { FormEvent, FocusEvent, MutableRefObject } from "react";
 import { pushDataLayer } from "@/lib/analytics";
 import type { SiteLocale } from "@/lib/locale";
+import { getUzbekistanCompanyFormationContent } from "@/lib/uzbekistan-company-formation";
+import {
+  UZBEKISTAN_SERVICE_OPTIONS,
+  type UzbekistanServiceOption,
+} from "@/lib/validation/uzbekistan-inquiry";
 
 type Props = {
   locale: SiteLocale;
-  defaultPackage?: string;
+  defaultService?: UzbekistanServiceOption;
 };
 
-const YES_NO = [
-  { value: "yes", ar: "نعم", en: "Yes" },
-  { value: "no", ar: "لا", en: "No" },
-  { value: "unsure", ar: "غير متأكد", en: "Unsure" },
-] as const;
-
-const PACKAGES = [
-  { value: "business-setup", ar: "تأسيس أعمال", en: "Business Setup" },
-  { value: "founder-it-visa", ar: "مؤسس وتأشيرة IT", en: "Founder & IT Visa" },
-  {
-    value: "family-relocation",
-    ar: "أعمال وانتقال عائلي",
-    en: "Business & Family Relocation",
+const SERVICE_LABELS: Record<
+  UzbekistanServiceOption,
+  { ar: string; en: string }
+> = {
+  "company-formation": {
+    ar: "تأسيس شركة في أوزبكستان",
+    en: "Uzbekistan company formation",
   },
-  { value: "unsure", ar: "غير محدد بعد", en: "Not sure yet" },
-] as const;
+  "it-park-membership": {
+    ar: "عضوية IT Park",
+    en: "IT Park membership",
+  },
+  "formation-and-it-visa": {
+    ar: "تأسيس شركة وتأشيرة IT",
+    en: "Company formation & IT Visa",
+  },
+  "tech-investment": {
+    ar: "الاستثمار في شركة تقنية",
+    en: "Investment in a technology company",
+  },
+  "it-professional-visa": {
+    ar: "تأشيرة متخصص تقنية المعلومات",
+    en: "IT professional visa",
+  },
+  "family-relocation": {
+    ar: "الانتقال مع العائلة",
+    en: "Family relocation",
+  },
+  "general-consultation": {
+    ar: "استشارة عامة",
+    en: "General consultation",
+  },
+};
 
-export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
+function trackOnce(
+  fired: MutableRefObject<Set<string>>,
+  event: string,
+  payload: Record<string, unknown>,
+) {
+  if (fired.current.has(event)) return;
+  fired.current.add(event);
+  pushDataLayer(event, payload);
+}
+
+export function UzbekistanInquiryForm({ locale, defaultService }: Props) {
   const isEn = locale === "en";
+  const c = getUzbekistanCompanyFormationContent(locale);
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">(
     "idle",
   );
   const [error, setError] = useState<string | null>(null);
+  const fired = useRef(new Set<string>());
+
+  function onFieldFocus(_e: FocusEvent<HTMLFormElement>) {
+    trackOnce(fired, "uzbekistan_form_start", { locale });
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,14 +90,8 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
           nationality: fd.get("nationality"),
           residenceCountry: fd.get("residenceCountry"),
           businessActivity: fd.get("businessActivity"),
-          existingCompany: fd.get("existingCompany") || "",
-          foundersCount: fd.get("foundersCount") || "",
-          employeesExpected: fd.get("employeesExpected") || "",
-          interestItVisa: fd.get("interestItVisa") || "unsure",
-          interestFamily: fd.get("interestFamily") || "unsure",
-          expectedBudget: fd.get("expectedBudget") || "",
-          packageInterest: fd.get("packageInterest") || "unsure",
-          additionalRequirements: fd.get("additionalRequirements") || "",
+          serviceInterest: fd.get("serviceInterest"),
+          projectNotes: fd.get("projectNotes") || "",
           locale,
           consent: fd.get("consent") === "on",
           companyWebsite: fd.get("companyWebsite") || "",
@@ -67,6 +99,7 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) throw new Error(data.error || "failed");
+      pushDataLayer("uzbekistan_form_submit", { locale });
       pushDataLayer("generate_lead", {
         method: "uzbekistan_inquiry",
         locale,
@@ -86,16 +119,8 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
   if (status === "done") {
     return (
       <div className="uz-form-success" role="status">
-        <p className="uz-form-success-title">
-          {isEn
-            ? "Thank you — we received your Uzbekistan inquiry."
-            : "شكراً — استلمنا طلب تقييم أوزبكستان."}
-        </p>
-        <p>
-          {isEn
-            ? "Our team will contact you by email or WhatsApp during business hours."
-            : "سيتواصل فريقنا عبر البريد أو واتساب خلال ساعات العمل."}
-        </p>
+        <p className="uz-form-success-title">{c.formSuccessTitle}</p>
+        <p>{c.formSuccessBody}</p>
         <button
           type="button"
           className="btn btn-outline-gold"
@@ -108,13 +133,17 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
   }
 
   const label = (ar: string, en: string) => (isEn ? en : ar);
+  const defaultSvc =
+    defaultService && UZBEKISTAN_SERVICE_OPTIONS.includes(defaultService)
+      ? defaultService
+      : "general-consultation";
 
   return (
     <form
       onSubmit={handleSubmit}
+      onFocus={onFieldFocus}
       className="uz-form"
       aria-labelledby="uz-form-heading"
-      noValidate={false}
     >
       <div className="uz-form-grid">
         <label className="uz-field">
@@ -126,7 +155,7 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
           <input name="email" type="email" required autoComplete="email" maxLength={255} />
         </label>
         <label className="uz-field">
-          <span>{label("رقم واتساب", "WhatsApp number")}</span>
+          <span>{label("رقم الهاتف أو واتساب", "Phone or WhatsApp")}</span>
           <input name="phone" type="tel" required autoComplete="tel" maxLength={64} />
         </label>
         <label className="uz-field">
@@ -137,71 +166,26 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
           <span>{label("بلد الإقامة", "Country of residence")}</span>
           <input name="residenceCountry" type="text" required maxLength={120} />
         </label>
-        <label className="uz-field uz-field-span">
-          <span>{label("النشاط التجاري المقترح", "Proposed business activity")}</span>
+        <label className="uz-field">
+          <span>{label("نوع النشاط التجاري", "Business activity type")}</span>
           <input name="businessActivity" type="text" required maxLength={500} />
         </label>
         <label className="uz-field uz-field-span">
-          <span>
-            {label(
-              "شركة قائمة (إن وُجدت)",
-              "Existing company (if applicable)",
-            )}
-          </span>
-          <input name="existingCompany" type="text" maxLength={500} />
-        </label>
-        <label className="uz-field">
-          <span>{label("عدد المؤسسين", "Number of founders")}</span>
-          <input name="foundersCount" type="text" inputMode="numeric" maxLength={32} />
-        </label>
-        <label className="uz-field">
-          <span>{label("عدد الموظفين المتوقع", "Expected employees")}</span>
-          <input name="employeesExpected" type="text" inputMode="numeric" maxLength={32} />
-        </label>
-        <label className="uz-field">
-          <span>{label("الاهتمام بتأشيرة IT", "Interest in IT Visa")}</span>
-          <select name="interestItVisa" defaultValue="unsure">
-            {YES_NO.map((o) => (
-              <option key={o.value} value={o.value}>
-                {isEn ? o.en : o.ar}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="uz-field">
-          <span>{label("الاهتمام بانتقال العائلة", "Interest in family relocation")}</span>
-          <select name="interestFamily" defaultValue="unsure">
-            {YES_NO.map((o) => (
-              <option key={o.value} value={o.value}>
-                {isEn ? o.en : o.ar}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="uz-field">
-          <span>{label("الميزانية المتوقعة", "Expected budget")}</span>
-          <input name="expectedBudget" type="text" maxLength={120} />
-        </label>
-        <label className="uz-field">
-          <span>{label("الباقة محل الاهتمام", "Package interest")}</span>
-          <select
-            name="packageInterest"
-            defaultValue={defaultPackage || "unsure"}
-          >
-            {PACKAGES.map((o) => (
-              <option key={o.value} value={o.value}>
-                {isEn ? o.en : o.ar}
+          <span>{label("الخدمة المطلوبة", "Service required")}</span>
+          <select name="serviceInterest" required defaultValue={defaultSvc}>
+            {UZBEKISTAN_SERVICE_OPTIONS.map((value) => (
+              <option key={value} value={value}>
+                {isEn ? SERVICE_LABELS[value].en : SERVICE_LABELS[value].ar}
               </option>
             ))}
           </select>
         </label>
         <label className="uz-field uz-field-span">
-          <span>{label("متطلبات إضافية", "Additional requirements")}</span>
-          <textarea name="additionalRequirements" rows={4} maxLength={4000} />
+          <span>{label("أخبرنا المزيد عن مشروعك (اختياري)", "Tell us more about your project (optional)")}</span>
+          <textarea name="projectNotes" rows={4} maxLength={4000} />
         </label>
       </div>
 
-      {/* Honeypot */}
       <div className="uz-hp" aria-hidden="true">
         <label>
           Company website
@@ -213,8 +197,8 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
         <input name="consent" type="checkbox" required />
         <span>
           {isEn
-            ? "I agree to the processing of my data under the Eteform privacy policy for this consultation request."
-            : "أوافق على معالجة بياناتي وفق سياسة خصوصية Eteform لغرض طلب الاستشارة."}
+            ? "I agree to the processing of my data under the privacy policy so ETEFORM can contact me about this request."
+            : "أوافق على معالجة بياناتي وفق سياسة الخصوصية للتواصل معي بشأن هذا الطلب."}
         </span>
       </label>
 
@@ -224,18 +208,12 @@ export function UzbekistanInquiryForm({ locale, defaultPackage }: Props) {
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        className="btn btn-gold"
-        disabled={status === "saving"}
-      >
+      <button type="submit" className="btn btn-gold" disabled={status === "saving"}>
         {status === "saving"
           ? isEn
             ? "Sending…"
             : "جاري الإرسال…"
-          : isEn
-            ? "Submit eligibility request"
-            : "إرسال طلب التقييم"}
+          : c.formSubmit}
       </button>
     </form>
   );

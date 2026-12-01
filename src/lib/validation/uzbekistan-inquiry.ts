@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+export const UZBEKISTAN_SERVICE_OPTIONS = [
+  "company-formation",
+  "it-park-membership",
+  "formation-and-it-visa",
+  "tech-investment",
+  "it-professional-visa",
+  "family-relocation",
+  "general-consultation",
+] as const;
+
+export type UzbekistanServiceOption =
+  (typeof UZBEKISTAN_SERVICE_OPTIONS)[number];
+
 export const uzbekistanInquirySchema = z.object({
   name: z.string().trim().min(1).max(255),
   email: z.string().trim().email().max(255),
@@ -7,22 +20,8 @@ export const uzbekistanInquirySchema = z.object({
   nationality: z.string().trim().min(1).max(120),
   residenceCountry: z.string().trim().min(1).max(120),
   businessActivity: z.string().trim().min(1).max(500),
-  existingCompany: z.string().trim().max(500).optional().default(""),
-  foundersCount: z.string().trim().max(32).optional().default(""),
-  employeesExpected: z.string().trim().max(32).optional().default(""),
-  interestItVisa: z.enum(["yes", "no", "unsure"]).optional().default("unsure"),
-  interestFamily: z.enum(["yes", "no", "unsure"]).optional().default("unsure"),
-  expectedBudget: z.string().trim().max(120).optional().default(""),
-  packageInterest: z
-    .enum([
-      "business-setup",
-      "founder-it-visa",
-      "family-relocation",
-      "unsure",
-    ])
-    .optional()
-    .default("unsure"),
-  additionalRequirements: z.string().trim().max(4000).optional().default(""),
+  serviceInterest: z.enum(UZBEKISTAN_SERVICE_OPTIONS),
+  projectNotes: z.string().trim().max(4000).optional().default(""),
   locale: z.enum(["ar", "en"]).optional(),
   consent: z.literal(true, {
     errorMap: () => ({ message: "Consent required" }),
