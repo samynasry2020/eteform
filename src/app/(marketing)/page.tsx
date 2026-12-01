@@ -268,7 +268,7 @@ export default async function HomePage({ searchParams }: PageProps) {
               ? "A UK private company limited by shares (Ltd) is an independent legal entity registered at Companies House. It can trade, contract, invoice and own assets in its own name. One natural-person director and one shareholder are enough, and UK residency is not required to form the company."
               : "الشركة البريطانية الخاصة المحدودة بالأسهم، المعروفة باسم UK Limited Company أو Ltd، هي كيان قانوني مستقل يُسجّل لدى Companies House. تستطيع ممارسة الأنشطة المسموح بها وإبرام العقود وإصدار الفواتير وامتلاك الأصول باسمها. ويجوز أن يكون للشركة مدير واحد ومساهم واحد، ولا يُشترط أن يقيم المدير أو المساهم داخل المملكة المتحدة."}
           </p>
-          <ul className="eteform-hero-checks" style={{ marginTop: "1.25rem" }}>
+          <ul className="eteform-body-checks">
             {(isEn
               ? [
                   "Legal form: Private Limited Company",
@@ -288,7 +288,7 @@ export default async function HomePage({ searchParams }: PageProps) {
                 ]
             ).map((line) => (
               <li key={line}>
-                <span className="check" aria-hidden>
+                <span className="eteform-body-checks__mark" aria-hidden>
                   ✓
                 </span>
                 <span>{line}</span>
