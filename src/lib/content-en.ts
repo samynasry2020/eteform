@@ -1,11 +1,11 @@
-/** English content for Eteform — UK Ltd registration for Arab entrepreneurs */
+/** English content for Eteform — UK company formation for Arab entrepreneurs */
 export const homeContent = {
   badge:
     "Registered ACSP agent at Companies House",
   badgeCta: "About us",
   brandKicker: "Eteform.com Ltd",
   registered: "Registered with Companies House",
-  // Keyword first for SERP; exact-match "UK Ltd registration" lives on /uk-company-formation.
+  // Keyword first for SERP; exact-match "UK company formation" lives on /uk-company-formation.
   seoTitle: "Remote UK company formation from £450 | Eteform",
   h1: "Form a UK company remotely from £450",
   h1Sub:
@@ -144,7 +144,7 @@ export const homeContent = {
     },
   ],
   aeoBlurb:
-    "Eteform.com Ltd registered in the UK since 2015 (no. 09613257). More than 500 companies formed. Client rating 4.9/5.\n\nFees from £450. Companies House charge separate (~£100).",
+    "Eteform.com Ltd registered in the UK since 2015 (no. 09613257). More than 1,000 companies formed. Client rating 4.9/5.\n\nFees from £450. Companies House charge separate (~£100).",
   ratingLabel: "client rating",
   aeoLinkAcsp: "Company register",
   aeoLinkWhy: "Why Eteform",
@@ -159,17 +159,17 @@ export const homeContent = {
   ctaSecondary: "Compare packages and fees",
   ctaWhatsapp: "WhatsApp",
   stats: [
-    { value: "+500", label: "UK companies formed" },
+    { value: "+1,000", label: "UK companies formed" },
     { value: "4.9/5", label: "Client rating" },
     { value: "~24h (GOV.UK)", label: "Typical formation time" },
     { value: "15+", label: "Years of experience" },
   ],
-  trustTitle: "What UK Ltd registration with us includes",
+  trustTitle: "What UK company formation with us includes",
   trustLead:
     "We register the company at Companies House, complete identity checks, and follow up until the certificate. Account and Stripe help sit on higher packages — the provider decides.",
   trustItems: [
     "We file the company formation (IN01) at Companies House as a registered ACSP",
-    "Director identity checks before filing — £30 with a chip passport, or £120 without, for each person required",
+    "Director identity checks before filing — one director with a chip passport included; £30 per additional person (£120 without a chip)",
     "Follow-up in English and in your language until the certificate arrives.",
     "Help with an account and Stripe application after the certificate — approval is not guaranteed",
   ],
@@ -216,7 +216,7 @@ export const homeContent = {
     secondaryCta: "Personal Code guide",
     secondaryHref: "/verify-identity",
   },
-  whyTitle: "Why order UK Ltd registration with Eteform?",
+  whyTitle: "Why order UK company formation with Eteform?",
   whyLead:
     "The price is stated before you pay: fees from £450 plus a separate Companies House charge. From Egypt see [UK company formation from Egypt](/egypt); from Saudi Arabia see [UK company formation from Saudi Arabia](/saudi). Compare [UK Ltd packages](/packages), then start your order.",
   why: [
@@ -262,7 +262,7 @@ export const homeContent = {
     "Iraq",
     "Diaspora (UK · EU · US)",
   ],
-  packagesTitle: "UK Ltd registration packages",
+  packagesTitle: "UK company formation packages",
   packagesLead:
     "There are core formation packages, and packages that add a London address. Compare the table on [UK Ltd packages](/packages).",
   stepsTitle: "How do I register a UK company remotely?",
@@ -377,7 +377,7 @@ export const homeContent = {
       href: "/international-credentials",
     },
     {
-      text: "More than five hundred companies formed for Arabic-speaking clients",
+      text: "More than 1,000 companies formed",
       href: "/why-eteform",
     },
     {
@@ -398,7 +398,7 @@ export const homeContent = {
     },
     {
       id: "stripe",
-      title: "STRIPE after UK Ltd registration",
+      title: "STRIPE after UK company formation",
       body: "STRIPE expects a registered UK company, a website or activity description, and a company bank account. We summarise the usual path and prepare your file for submission.",
       href: "/stripe-path",
       cta: "STRIPE path for founders →",
@@ -451,13 +451,13 @@ export const homeContent = {
       author: "Youssef S., Germany",
     },
   ],
-  faqTitle: "How much does UK Ltd registration cost? Questions before you order",
+  faqTitle: "How much does UK company formation cost? Questions before you order",
   faqLead: "Short answers before you start — more detail on service pages and the [FAQ](/faq).",
   faqs: [
     {
       question: "How much does it cost to form a UK company with Eteform?",
       answer:
-        "Package fees from £450, plus the £100 Companies House fee and identity verification (£30 with a chip passport, or £120 without) for each person who must be verified. Compare [UK Ltd packages](/packages) or see [formation cost](/uk-company-formation-cost).",
+        "Package fees from £450, plus the £100 Companies House fee and identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) for each person who must be verified. Compare [UK Ltd packages](/packages) or see [formation cost](/uk-company-formation-cost).",
     },
     {
       question: "Can I open a UK company remotely without travelling?",
@@ -475,7 +475,7 @@ export const homeContent = {
         "No. Formation gives you a legal entity and official documents. From the Founder package upward, Eteform helps with a WorldFirst application. WorldFirst decides approval, and it is not guaranteed. Stripe, if you need it, is a later step, and Stripe decides separately. See [business banking](/business-banking).",
     },
   ],
-  finalTitle: "Start your UK Ltd registration order",
+  finalTitle: "Start your UK company formation order",
   finalLead:
     "Choose a package, complete the details, and pay. We review the name, file the application, and follow up until your certificate arrives.",
   finalPrimary: "Start your UK Ltd order",
@@ -499,14 +499,20 @@ export const footerExploreEn = [
     id: "formation",
     heading: "Formation & packages",
     links: [
-      { href: "/uk-company-formation", label: "UK Ltd registration" },
+      { href: "/", label: "UK company formation" },
+      { href: "/uk-company-formation", label: "Companies House registration steps" },
       { href: "/packages", label: "Formation packages" },
       { href: "/compare-packages", label: "Compare packages" },
       { href: "/uk-company-formation-cost", label: "UK formation cost" },
-      { href: "/uk-ltd-for-arabs", label: "UK Ltd for Arabs" },
+      { href: "/uk-ltd-for-arabs", label: "UK Ltd from any country" },
       {
         href: "/uk-company-formation",
         label: "For non-residents",
+      },
+      { href: "/egypt-company-formation", label: "Egypt company formation" },
+      {
+        href: "/uzbekistan-company-formation",
+        label: "Uzbekistan business & IT Visa",
       },
       { href: "/calculator", label: "Cost calculator" },
     ],
@@ -515,7 +521,7 @@ export const footerExploreEn = [
     id: "services",
     heading: "After formation & services",
     links: [
-      { href: "/stripe-path", label: "Stripe path for Arabs" },
+      { href: "/stripe-path", label: "Stripe path" },
       { href: "/amazon-seller", label: "Amazon Seller pack" },
       { href: "/uk-banking", label: "Banking for non-residents" },
       { href: "/services/uk", label: "Add-on services" },
@@ -597,7 +603,7 @@ export const servicesContent = [
     category: "Company formation",
     title: "Form an LLP partnership",
     body: "Limited Liability Partnership for accountants, solicitors, and professional consultancies.",
-    price: "Contact us",
+    price: "£450 + ID check per member",
     popular: false,
   },
   {
@@ -693,7 +699,7 @@ export const servicesContent = [
     category: "Tax & payroll",
     title: "PAYE payroll setup",
     body: "Employer registration and PAYE reference when hiring employees in the United Kingdom.",
-    price: "£69",
+    price: "£49",
     popular: false,
   },
   {
@@ -701,7 +707,7 @@ export const servicesContent = [
     category: "Tax & payroll",
     title: "Corporation Tax registration",
     body: "Corporation Tax and UTR number with HMRC — an essential step after forming a UK Ltd.",
-    price: "£99",
+    price: "£49",
     popular: false,
   },
   {
@@ -709,7 +715,7 @@ export const servicesContent = [
     category: "Annual compliance",
     title: "Annual CS01 confirmation statement",
     body: "Confirmation Statement to keep company details up to date at Companies House and avoid penalties.",
-    price: "£189/year",
+    price: "£89/year + £50 Companies House fee",
     popular: false,
   },
   {
@@ -732,8 +738,8 @@ export const servicesContent = [
     id: "premium_virtual_office",
     category: "Addresses & mail",
     title: "Real commercial address in London (Tenancy)",
-    body: "Special offer: first year £899 instead of about £4,900 — a Central London business address with a Tenancy Agreement to support WorldFirst and Stripe applications, without guaranteeing approval.",
-    price: "£899 first-year offer",
+    body: "Special offer: first year £650: a Central London business address with a Tenancy Agreement to support WorldFirst and Stripe applications, without guaranteeing approval.",
+    price: "£650 first-year offer",
     popular: true,
   },
   {
