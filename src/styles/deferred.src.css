@@ -2331,10 +2331,12 @@ html[data-theme="dark"] .eteform-explore-item:not(:last-child)::after {
 
 @media (max-width: 640px) {
   .eteform-wa-float {
-    bottom: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     inset-inline-start: 1rem;
+    inset-inline-end: auto;
     min-height: 3.5rem;
     min-width: 3.5rem;
+    max-width: 3.5rem;
     padding: 0.85rem;
     border-radius: 50%;
     justify-content: center;
