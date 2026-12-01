@@ -5096,10 +5096,25 @@ html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
 .marketing-shell .eteform-hero-ctas {
   margin-top: 1.35rem;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.7rem 0.8rem;
+  flex-wrap: nowrap;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 0.55rem;
   align-self: stretch;
+  width: 100%;
+}
+
+.marketing-shell .eteform-hero-ctas .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  padding: 0.7rem 0.55rem;
+  font-size: clamp(0.72rem, 1.05vw + 0.45rem, 0.9rem);
 }
 
 .marketing-shell .eteform-hero-rating {
@@ -6538,6 +6553,12 @@ html[dir="rtl"] .marketing-shell .eteform-hero .eteform-hero-price-strip {
 }
 .marketing-shell .eteform-hero-copy .eteform-hero-ctas {
   margin-top: 1rem;
+  flex-wrap: nowrap;
+}
+
+.marketing-shell .eteform-hero-copy .eteform-hero-ctas .btn {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .marketing-shell .eteform-hero-copy .eteform-hero-legal {
   margin-top: 0.75rem;
