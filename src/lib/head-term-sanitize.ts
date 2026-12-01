@@ -47,14 +47,8 @@ export function sanitizeOwnedFormationHeadTitle(
 
   if (locale === "en") {
     if (!EN_HEAD.test(raw)) return raw;
-    if (isGeoQualifiedEn(raw)) {
-      // Prefer "Open a UK Ltd from …" over bare "UK company formation from …" only when
-      // the string opens with the head term (strong SERP signal).
-      return raw.replace(/^UK company formation\b/i, "UK Ltd from abroad").replace(
-        /^Form a UK company\b/i,
-        "Open a UK Ltd",
-      );
-    }
+    // Country/GEO pages that already qualify with "from …" keep the commercial phrase.
+    if (isGeoQualifiedEn(raw)) return raw;
     return raw
       .replace(/^UK company formation for\b/i, "UK Ltd package for")
       .replace(/^UK company formation\b/i, "UK Ltd registration")
@@ -63,7 +57,8 @@ export function sanitizeOwnedFormationHeadTitle(
 
   // Arabic
   if (!raw.includes(AR_FI) && !raw.includes(AR_BR)) return raw;
-  if (isGeoQualifiedAr(raw) && /^من\s+/.test(raw.trim())) return raw;
+  // Country/GEO pages may open with the head term when already qualified («… من مصر»).
+  if (isGeoQualifiedAr(raw)) return raw;
 
   let out = raw;
   // Non-resident / pan-Arab hub: keep qualifier, drop bare commercial open.

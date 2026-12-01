@@ -46,7 +46,7 @@ test("activity titles do not keep the bare Arabic or English head term", () => {
   }
 });
 
-test("country titles stay geo-led and sanitizer keeps من-prefix forms", () => {
+test("country titles stay geo-led and sanitizer keeps من-prefix or من-suffix forms", () => {
   for (const country of countries.slice(0, 40)) {
     const title = sanitizeOwnedFormationHeadTitle(
       country.title,
@@ -54,9 +54,32 @@ test("country titles stay geo-led and sanitizer keeps من-prefix forms", () => 
       "ar",
     );
     if (title.includes("تأسيس شركة بريطانية") || title.includes("تأسيس شركة في بريطانيا")) {
-      assert.match(title, /^من\s+/, `${country.slug}: ${title}`);
+      assert.match(
+        title,
+        /(^من\s+)|(\sمن\s+)/,
+        `${country.slug}: ${title}`,
+      );
     }
   }
+});
+
+test("egypt UK-from-Egypt commercial title keeps the geo head term", () => {
+  assert.equal(
+    sanitizeOwnedFormationHeadTitle(
+      "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
+      "/egypt",
+      "ar",
+    ),
+    "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
+  );
+  assert.equal(
+    sanitizeOwnedFormationHeadTitle(
+      "UK Company Formation from Egypt | ETEFORM",
+      "/egypt",
+      "en",
+    ),
+    "UK Company Formation from Egypt | ETEFORM",
+  );
 });
 
 test("meta padding no longer injects the commercial head term", () => {
