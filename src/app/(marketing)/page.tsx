@@ -256,11 +256,11 @@ export default async function HomePage({ searchParams }: PageProps) {
       <AccreditationsStrip locale={locale} />
 
       <section className="eteform-section" aria-labelledby="home-ltd-heading">
-        <div className="eteform-section-inner">
+        <div className="eteform-section-inner eteform-home-prose">
           <h2 id="home-ltd-heading" className="eteform-h2">
             {isEn ? "What is a UK Limited company?" : "ما هي الشركة البريطانية Limited؟"}
           </h2>
-          <p className="eteform-lead">
+          <p className="eteform-lead eteform-home-prose-lead">
             {isEn
               ? "A UK private company limited by shares (Ltd) is an independent legal entity registered at Companies House. It can trade, contract, invoice and own assets in its own name. One natural-person director and one shareholder are enough, and UK residency is not required to form the company."
               : "الشركة البريطانية الخاصة المحدودة بالأسهم، المعروفة باسم UK Limited Company أو Ltd، هي كيان قانوني مستقل يُسجّل لدى Companies House. تستطيع ممارسة الأنشطة المسموح بها وإبرام العقود وإصدار الفواتير وامتلاك الأصول باسمها. ويجوز أن يكون للشركة مدير واحد ومساهم واحد، ولا يُشترط أن يقيم المدير أو المساهم داخل المملكة المتحدة."}
@@ -303,11 +303,11 @@ export default async function HomePage({ searchParams }: PageProps) {
       <HomeCountryServices locale={locale} />
 
       <section className="eteform-section eteform-section--muted" aria-labelledby="home-cost-heading">
-        <div className="eteform-section-inner">
+        <div className="eteform-section-inner eteform-home-prose">
           <h2 id="home-cost-heading" className="eteform-h2">
             {isEn ? "How much does UK company formation cost?" : "كم تكلفة تأسيس شركة في بريطانيا؟"}
           </h2>
-          <p className="eteform-lead">
+          <p className="eteform-lead eteform-home-prose-lead">
             {isEn
               ? "With ETEFORM, eligible base formation starts at £550 — £450 Starter service fees plus £100 Companies House registration. Totals vary by package, the number of people who need identity checks, document type and optional services."
               : "تبدأ تكلفة تأسيس شركة بريطانية مع ETEFORM من £550 للحالة الأساسية المؤهلة، وتشمل أتعاب باقة البداية البالغة £450 ورسوم تسجيل الشركة لدى Companies House البالغة £100. وتختلف التكلفة الإجمالية حسب الباقة وعدد الأشخاص ومتطلبات التحقق والخدمات الإضافية."}
@@ -330,11 +330,11 @@ export default async function HomePage({ searchParams }: PageProps) {
         aria-labelledby="home-trademark-heading"
         data-nosnippet=""
       >
-        <div className="eteform-section-inner">
+        <div className="eteform-section-inner eteform-home-prose">
           <h2 id="home-trademark-heading" className="eteform-h2">
             {isEn ? "Register a UK trademark" : "سجّل علامتك التجارية في بريطانيا"}
           </h2>
-          <p className="eteform-lead">
+          <p className="eteform-lead eteform-home-prose-lead">
             {isEn
               ? "Protect your brand name or logo with UKIPO filing support. Service fees and office fees stay on separate lines."
               : "احمِ اسم علامتك التجارية أو شعارك من خلال خدمات إعداد وتقديم طلبات التسجيل لدى UKIPO. رسوم الخدمة ورسوم المكتب كل واحدة في بندها."}
@@ -411,17 +411,17 @@ export default async function HomePage({ searchParams }: PageProps) {
 
       <section className="eteform-section eteform-section--muted">
         <div className="eteform-section-inner">
-          <h2 className="eteform-h2">{c.whyTitle}</h2>
-          <p className="eteform-lead">
-            {linkifyMarkdownAndPaths(c.whyLead, locale)}
-          </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <header className="eteform-home-prose eteform-home-why-intro">
+            <h2 className="eteform-h2">{c.whyTitle}</h2>
+            <p className="eteform-lead eteform-home-prose-lead">
+              {linkifyMarkdownAndPaths(c.whyLead, locale)}
+            </p>
+          </header>
+          <div className="eteform-home-feature-grid">
             {c.why.map((item) => (
               <article key={item.title} className="eteform-feature">
-                <h3 className="text-lg font-bold">{item.title}</h3>
-                <p className="mt-2 leading-7 text-[var(--eteform-muted)]">
-                  {linkifyMarkdownAndPaths(item.body, locale)}
-                </p>
+                <h3>{item.title}</h3>
+                <p>{linkifyMarkdownAndPaths(item.body, locale)}</p>
               </article>
             ))}
           </div>
@@ -430,11 +430,13 @@ export default async function HomePage({ searchParams }: PageProps) {
 
       {headTermSections.map((s) => (
         <section key={s.id} id={s.id} className={s.className} aria-labelledby={s.headingId}>
-          <div className="eteform-section-inner">
+          <div className="eteform-section-inner eteform-home-prose">
             <h2 id={s.headingId} className="eteform-h2">
               {s.title}
             </h2>
-            <p className="eteform-lead">{linkifyMarkdownAndPaths(s.lead, locale)}</p>
+            <p className="eteform-lead eteform-home-prose-lead">
+              {linkifyMarkdownAndPaths(s.lead, locale)}
+            </p>
           </div>
         </section>
       ))}
@@ -446,25 +448,30 @@ export default async function HomePage({ searchParams }: PageProps) {
         className="eteform-section"
         aria-labelledby="uk-incorporation-service-heading"
       >
-        <div className="eteform-section-inner">
+        <div className="eteform-section-inner eteform-home-prose">
           <header>
             <h2 id="uk-incorporation-service-heading" className="eteform-h2">
-              {isEn
-                ? "Why form your UK company with ETEFORM?"
-                : "لماذا تؤسس شركتك البريطانية مع ETEFORM؟"}
+              {isEn ? (
+                "Why form your UK company with ETEFORM?"
+              ) : (
+                <>
+                  لماذا تؤسس شركتك البريطانية مع{" "}
+                  <bdi dir="ltr">ETEFORM</bdi>؟
+                </>
+              )}
             </h2>
           </header>
-          <p className="eteform-lead">
+          <p className="eteform-lead eteform-home-prose-lead">
             {isEn
-              ? "ETEFORM brings together company formation, identity verification, addresses and ongoing administration so international founders can choose what they need from one team — with support in Arabic and English. Official registration steps remain on the Companies House registration page."
-              : "في ETEFORM نجمع بين خدمات تأسيس الشركات والتحقق من الهوية والعناوين وإدارة الأعمال، لتتمكن من اختيار ما يناسب مشروعك من خلال نقطة تواصل واحدة، مع دعم بالعربية والإنجليزية. خطوات التسجيل الرسمية تبقى في صفحة التسجيل لدى Companies House."}
+              ? "ETEFORM brings together company formation, identity verification, addresses and ongoing administration so international founders can choose what they need from one team — with support in Arabic and English."
+              : "في ETEFORM نجمع بين خدمات تأسيس الشركات والتحقق من الهوية والعناوين وإدارة الأعمال، لتتمكن من اختيار ما يناسب مشروعك من خلال نقطة تواصل واحدة، مع دعم بالعربية والإنجليزية."}
           </p>
           <div className="eteform-home-steps-actions">
             <Link href={L("/about")} className="btn btn-outline-gold">
               {isEn ? "About ETEFORM" : "تعرّف على ETEFORM"}
             </Link>
-            <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
-              {isEn ? "Companies House registration steps" : "خطوات التسجيل لدى Companies House"}
+            <Link href={L("/packages")} className="btn btn-gold">
+              {isEn ? "Compare UK packages" : "قارن باقات UK"}
             </Link>
           </div>
         </div>

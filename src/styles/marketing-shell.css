@@ -1227,25 +1227,90 @@ html[dir="rtl"] .marketing-shell .eteform-home-country-aside-heading {
   padding: 1.5rem;
   border-radius: var(--mkt-radius);
   border: 1px solid var(--mkt-border);
-  border-inline-start: 3px solid var(--mkt-green);
+  border-inline-start: 3px solid var(--mkt-gold);
   background: var(--mkt-card);
   box-shadow: var(--mkt-shadow);
+  text-align: start;
+  height: 100%;
 }
 
 .marketing-shell .eteform-feature h3 {
+  margin: 0;
   color: var(--mkt-ink) !important;
   font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.marketing-shell .eteform-feature p {
+  margin: 0.65rem 0 0;
+  color: var(--mkt-body, #1e293b);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: start;
+}
+
+/* Why-UK feature grid — equal cards, full section width */
+.marketing-shell .eteform-home-feature-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+/*
+ * Single-column prose blocks: center the column so RTL pages are not
+ * stuck to the start edge with a huge empty opposite side.
+ */
+.marketing-shell .eteform-home-prose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-prose .eteform-h2 {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.marketing-shell .eteform-home-prose-lead,
+.marketing-shell .eteform-home-prose .eteform-lead {
+  margin-inline: auto;
+  max-width: 46rem;
+  width: 100%;
+  text-align: start;
+  color: var(--mkt-body, #1e293b);
+}
+
+.marketing-shell .eteform-home-why-intro {
+  margin-bottom: 0;
+}
+
+.marketing-shell .eteform-home-prose .eteform-home-steps-actions {
+  width: 100%;
+  justify-content: center;
 }
 
 /* Body checklist (not hero — hero ticks are white-on-photo) */
 .marketing-shell .eteform-body-checks {
   list-style: none;
-  margin: 1.25rem 0 0;
+  margin: 1.25rem auto 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
   max-width: 42rem;
+  width: 100%;
+  text-align: start;
 }
 
 .marketing-shell .eteform-body-checks li {
@@ -2482,6 +2547,9 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  width: 100%;
 }
 
 .marketing-shell .eteform-home-faq-item {
@@ -2539,9 +2607,21 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
 
 .marketing-shell .eteform-home-faq-body {
   padding: 0 1.2rem 1.15rem;
-  color: var(--mkt-secondary);
+  color: var(--mkt-body, #1e293b) !important;
   font-size: 0.95rem;
   line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-faq-body p,
+.marketing-shell .eteform-home-faq-body li,
+.marketing-shell .eteform-home-faq-a {
+  color: var(--mkt-body, #1e293b) !important;
+}
+
+.marketing-shell .eteform-home-faq-body a,
+.marketing-shell .eteform-home-faq-a a {
+  color: var(--mkt-gold-link, #7a6028);
+  font-weight: 700;
 }
 
 .marketing-shell .eteform-home-faq-cta {
@@ -2556,10 +2636,15 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
 /* Home — what we do / do not */
 .marketing-shell .eteform-home-scope-head {
   margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .marketing-shell .eteform-home-scope-head .eteform-h2 {
   margin: 0;
+  max-width: 48rem;
 }
 
 .marketing-shell .eteform-home-scope-head .eteform-h2::before {
@@ -2567,17 +2652,20 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
   display: block;
   width: 2.25rem;
   height: 3px;
+  margin-inline: auto;
   margin-bottom: 0.75rem;
   border-radius: 99px;
   background: var(--mkt-gold);
 }
 
 .marketing-shell .eteform-home-scope-lead {
-  margin: 0.75rem 0 0;
+  margin: 0.75rem auto 0;
   max-width: 46rem;
-  color: var(--mkt-secondary);
+  width: 100%;
+  color: var(--mkt-body, #1e293b);
   font-size: 1rem;
   line-height: 1.8;
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-scope-grid {
@@ -2685,6 +2773,11 @@ html[dir="rtl"] .marketing-shell .eteform-home-scope-kicker {
   color: var(--mkt-gold-deeper, #a8863a);
 }
 
+html[dir="rtl"] .marketing-shell .eteform-home-idv-kicker {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
 .marketing-shell .eteform-home-idv-list {
   list-style: none;
   margin: 1.5rem 0 0;
@@ -2703,36 +2796,66 @@ html[dir="rtl"] .marketing-shell .eteform-home-scope-kicker {
 .marketing-shell .eteform-home-idv-list li {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.1rem 1.15rem;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 1.15rem 1.2rem 1.25rem;
   border-radius: 14px;
   border: 1px solid var(--eteform-border-strong, #e2e8f0);
   background: #fff;
+  text-align: start;
+  min-height: 100%;
+  height: 100%;
+  box-shadow: var(--mkt-shadow);
 }
 
 .marketing-shell .eteform-home-idv-list strong {
   font-size: 1rem;
   font-weight: 800;
   color: var(--mkt-ink, #0f172a);
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-idv-list span {
+  flex: 1;
   font-size: 0.92rem;
   line-height: 1.65;
-  color: var(--eteform-muted, #64748b);
+  color: var(--mkt-body, #1e293b);
+  text-align: start;
+}
+
+.marketing-shell .eteform-home-idv-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-idv-head .eteform-h2 {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.marketing-shell .eteform-home-idv-head .eteform-lead {
+  margin-inline: auto;
+  max-width: 46rem;
+  width: 100%;
+  text-align: start;
+  color: var(--mkt-body, #1e293b);
 }
 
 .marketing-shell .eteform-home-idv-note {
-  margin: 1.15rem 0 0;
+  margin: 1.15rem auto 0;
   max-width: 42rem;
   font-size: 0.92rem;
   line-height: 1.65;
-  color: var(--eteform-muted, #64748b);
+  color: var(--mkt-secondary, #475569);
+  text-align: start;
 }
 
 .marketing-shell .eteform-home-idv-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 1.25rem;
 }
@@ -4783,6 +4906,54 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
     background: #f1f5f9;
     color: #0f172a;
   }
+
+  /* Company Formation: compact panel under the trigger (not 560px empty wide) */
+  .marketing-shell .eteform-formation-dd > .dropdown-menu {
+    min-width: 0;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 1.5rem));
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    right: 0;
+    left: auto;
+    padding: 0.75rem 0.85rem;
+  }
+
+  html[dir="ltr"] .marketing-shell .eteform-formation-dd > .dropdown-menu {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    left: 0;
+    right: auto;
+  }
+
+  .marketing-shell .eteform-formation-dd-panel {
+    min-width: 16.5rem;
+    max-width: 22rem;
+  }
+
+  /* Services mega: compact 4-col panel centered under the nav */
+  .marketing-shell .eteform-services-dd {
+    position: static;
+  }
+
+  .marketing-shell .eteform-services-dd > .dropdown-menu-mega {
+    width: min(42rem, calc(100vw - 2rem));
+    max-width: min(42rem, calc(100vw - 2rem));
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .marketing-shell .eteform-services-mega-body {
+    grid-template-columns: repeat(4, minmax(9.5rem, 1fr));
+    padding: 0.4rem 0.5rem 0.45rem;
+  }
+
+  .marketing-shell .eteform-services-mega-foot {
+    justify-content: center;
+  }
 }
 
 /* Mobile accordion lives inside the dark sticky header — must stay light-on-dark */
@@ -5199,11 +5370,13 @@ html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
 .marketing-shell .eteform-compare-cards {
   display: grid;
   gap: 1rem;
+  align-items: start;
 }
 
 @media (min-width: 640px) {
   .marketing-shell .eteform-compare-cards {
     grid-template-columns: 1fr 1fr;
+    align-items: stretch;
   }
 }
 
@@ -5213,6 +5386,7 @@ html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
   border-radius: var(--mkt-radius-lg);
   padding: 1.35rem 1.25rem;
   box-shadow: var(--mkt-shadow);
+  height: 100%;
 }
 
 .marketing-shell .eteform-compare-card--accent {
