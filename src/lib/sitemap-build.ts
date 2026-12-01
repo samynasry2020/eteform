@@ -268,7 +268,6 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
     "/uk-company-formation-cost",
     "/egypt-company-formation",
     "/uzbekistan-company-formation",
-    "/lithuania-company-formation",
     "/uk-ltd-for-arabs",
     "/company-types",
     "/stripe-path",

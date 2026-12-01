@@ -247,8 +247,8 @@ export function UzbekistanCompanyFormationPage({
                 Also exploring{" "}
                 <Link href={L("/uk-company-formation")}>UK company formation</Link>
                 {" · "}
-                <Link href={L("/lithuania-company-formation")}>
-                  Lithuania company & residence
+                <Link href={L("/egypt-company-formation")}>
+                  Egypt company formation
                 </Link>
                 {" · "}
                 <a
@@ -264,8 +264,8 @@ export function UzbekistanCompanyFormationPage({
                 قارن أيضاً{" "}
                 <Link href={L("/uk-company-formation")}>تأسيس شركة بريطانية</Link>
                 {" · "}
-                <Link href={L("/lithuania-company-formation")}>
-                  ليتوانيا — تأسيس وإقامة
+                <Link href={L("/egypt-company-formation")}>
+                  تأسيس شركة في مصر
                 </Link>
                 {" · "}
                 <a

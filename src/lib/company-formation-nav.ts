@@ -72,7 +72,8 @@ const FORMATION_NAV_ITEMS: CompanyFormationNavItem[] = [
     labelEn: "Lithuania",
     subAr: "تأسيس شركة وإقامة",
     subEn: "Company formation & residence",
-    published: true,
+    /** Public Lithuania surfaces redirect to UK formation — keep off the live menu. */
+    published: false,
   },
   {
     id: "uzbekistan",

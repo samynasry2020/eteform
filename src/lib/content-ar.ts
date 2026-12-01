@@ -5,8 +5,8 @@ export const homeContent = {
   brandKicker: "Eteform.com Ltd",
   registered: "مسجّلون لدى Companies House",
   // Head commercial intent owns on `/` (see home-final-copy + seo-keyword-url-map).
-  seoTitle: "تأسيس شركة في بريطانيا عن بُعد من £450 | Eteform",
-  h1: "تأسيس شركة في بريطانيا عن بُعد من £450",
+  seoTitle: "تأسيس شركة في بريطانيا عن بعد من £450 | Eteform",
+  h1: "تأسيس شركة في بريطانيا عن بعد من £450",
   h1Sub:
     "Eteform.com Ltd شركة بريطانية مسجّلة منذ 2015 (09613257)، وهي مسجّلة حالياً كوكيل ACSP.",
   directAnswer:
@@ -142,12 +142,12 @@ export const homeContent = {
     },
   ],
   aeoBlurb:
-    "أكثر من 500 شركة أسّسناها. تقييم العملاء 4.9/5.\n\nمعرّف D-U-N-S 220906913 · ضريبة القيمة المضافة GB389288918.",
+    "أكثر من 1,000 شركة أسّسناها. تقييم العملاء 4.9/5.\n\nمعرّف D-U-N-S 220906913 · ضريبة القيمة المضافة GB389288918.",
   ratingLabel: "تقييم العملاء",
   aeoLinkAcsp: "سجل الشركة",
   aeoLinkWhy: "لماذا Eteform",
   aeoLinkPackages: "قارن الباقات",
-  aeoLinkArabs: "دليل التأسيس للعرب",
+  aeoLinkArabs: "دليل التأسيس",
   searchLabel: "افحص اسم شركتك البريطانية قبل الطلب",
   searchHint:
     "يُسمح باستخدام الحروف اللاتينية والأرقام وعلامات الترقيم فقط حسب قواعد Companies House.",
@@ -157,7 +157,7 @@ export const homeContent = {
   ctaSecondary: "قارن الباقات والأسعار",
   ctaWhatsapp: "واتساب",
   stats: [
-    { value: "+500", label: "شركة بريطانية مُأسّسة" },
+    { value: "+1,000", label: "شركة بريطانية مُأسّسة" },
     { value: "4.9/5", label: "تقييم العملاء" },
     { value: "~24 ساعة (GOV.UK)", label: "متوسط التأسيس" },
     { value: "+15", label: "سنوات خبرة" },
@@ -167,7 +167,7 @@ export const homeContent = {
     "نسجّل الشركة لدى Companies House، نتحقق من الهوية، ونتابعك حتى الشهادة. مساعدة طلب WorldFirst وStripe من الباقات الأعلى، وكل مزود يقرر القبول، وهو غير مضمون.",
   trustItems: [
     "نقدّم ملف تأسيس الشركة (IN01) لدى Companies House كوكيل ACSP",
-    "تحقق هوية المديرين قبل التقديم — £30 لجواز السفر ذي الشريحة، أو £120 بدونه، لكل شخص مطلوب",
+    "تحقق هوية المديرين قبل التقديم — تحقق مدير واحد بجواز ذي شريحة مشمول؛ £30 لكل شخص إضافي (£120 للجواز بلا شريحة)",
     "متابعة بالإنجليزية وبلغتك حتى وصول شهادة التأسيس",
     "مساعدة طلب WorldFirst وStripe بعد الشهادة — القبول غير مضمون",
   ],
@@ -251,7 +251,7 @@ export const homeContent = {
     "العراق",
     "المغتربون (UK · EU · US)",
   ],
-  packagesTitle: "باقات التسجيل",
+  packagesTitle: "باقات تأسيس شركة بريطانية",
   packagesLead:
     "هناك باقات تأسيس أساسية، وباقات تضيف عنواناً في لندن. قارن الجدول على [باقات تأسيس شركة بريطانية](/packages).",
   stepsTitle: "كيف تسجّل شركة في بريطانيا عن بُعد؟",
@@ -340,9 +340,9 @@ export const homeContent = {
     "قبول بطاقات العملاء عبر رابط الدفع",
     "تسوية إلى محفظتك الشخصية",
   ],
-  intlTitle: "باقات التسجيل",
+  intlTitle: "باقات تأسيس شركة بريطانية",
   intlLead:
-    "هناك باقات حسب مستوى الخدمة، وباقات حسب النشاط. وكلها مخصصة لتسجيل Ltd.",
+    "هناك باقات حسب مستوى الخدمة، وباقات حسب النشاط. وكلها مخصصة لتأسيس شركة في بريطانيا.",
   intlCta: "تصفّح الباقات",
   proofTickerKicker: "من السجل الرسمي",
   proofTickerTitle: "بيانات عن Eteform",
@@ -361,7 +361,7 @@ export const homeContent = {
       href: "/international-credentials",
     },
     {
-      text: "أكثر من 500 شركة بريطانية أسّسناها لعملاء عرب",
+      text: "أكثر من 1,000 شركة بريطانية أسّسناها",
       href: "/why-eteform",
     },
     {
@@ -386,14 +386,14 @@ export const homeContent = {
     },
     {
       id: "stripe",
-      title: "STRIPE بعد تسجيل Ltd",
+      title: "STRIPE بعد تأسيس شركة بريطانية",
       body: "STRIPE يطلب كياناً مسجلاً، موقعاً أو وصف نشاط، وحساباً باسم الشركة. نلخّص المسار الشائع ونجهّز الملف ونرافقك في التقديم.",
       href: "/stripe-path",
       cta: "مسار STRIPE للعرب ←",
     },
     {
       id: "formation",
-      title: "تسجيل Ltd من £450 — الخطوة الأولى",
+      title: "تأسيس شركة بريطانية من £450 — الخطوة الأولى",
       body: "وكيل ACSP مسجّل، تحقق هوية، وتقديم IN01 لدى Companies House. أتعاب من £450 مع رسم السجل الرسمي منفصلاً — الشركة عادةً تُسجّل خلال 24 ساعة حسب GOV.UK بعد اكتمال الملف.",
       href: "/uk-company-formation",
       cta: "تفاصيل التأسيس ←",
@@ -424,13 +424,13 @@ export const homeContent = {
       author: "محمد ع.، القاهرة",
     },
   ],
-  faqTitle: "كم تكلفة التسجيل؟ وأهم الأسئلة قبل الطلب",
+  faqTitle: "كم تكلفة تأسيس شركة في بريطانيا؟ وأهم الأسئلة قبل الطلب",
   faqLead: "إجابات مباشرة قبل أن تبدأ الطلب — للتفاصيل راجع صفحات الخدمة أو [الأسئلة الشائعة](/faq).",
   faqs: [
     {
-      question: "كم تكلفة التسجيل مع Eteform؟",
+      question: "كم تكلفة تأسيس شركة في بريطانيا مع Eteform؟",
       answer:
-        "أتعاب الباقة من £450، ويُضاف رسم Companies House £100 وتحقق الهوية (£30 لجواز السفر ذي الشريحة، أو £120 بدونه) لكل شخص مطلوب التحقق منه. قارن [باقات تأسيس شركة بريطانية](/packages) أو راجع [تكلفة التأسيس](/uk-company-formation-cost).",
+        "أتعاب الباقة من £450، ويُضاف رسم Companies House £100 وتحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) لكل شخص مطلوب التحقق منه. قارن [باقات تأسيس شركة بريطانية](/packages) أو راجع [تكلفة التأسيس](/uk-company-formation-cost).",
     },
     {
       question: "هل يمكن فتح شركة في بريطانيا عن بُعد بدون سفر؟",
@@ -473,14 +473,20 @@ export const footerExploreAr = [
     id: "formation",
     heading: "التأسيس والباقات",
     links: [
-      { href: "/uk-company-formation", label: "خطوات التسجيل" },
+      { href: "/", label: "تأسيس شركة في بريطانيا" },
+      { href: "/uk-company-formation", label: "خطوات التسجيل لدى Companies House" },
       { href: "/packages", label: "باقات التأسيس" },
       { href: "/compare-packages", label: "مقارنة الباقات" },
       { href: "/uk-company-formation-cost", label: "تكلفة التأسيس" },
-      { href: "/uk-ltd-for-arabs", label: "UK Ltd للعرب" },
+      { href: "/uk-ltd-for-arabs", label: "UK Ltd من أي بلد" },
       {
         href: "/uk-company-formation",
         label: "لغير المقيمين",
+      },
+      { href: "/egypt-company-formation", label: "تأسيس شركة في مصر" },
+      {
+        href: "/uzbekistan-company-formation",
+        label: "تأسيس الشركات وتأشيرة IT في أوزبكستان",
       },
       { href: "/calculator", label: "حاسبة التكلفة" },
     ],
@@ -489,7 +495,7 @@ export const footerExploreAr = [
     id: "services",
     heading: "بعد التأسيس والخدمات",
     links: [
-      { href: "/stripe-path", label: "مسار سترايب للعرب" },
+      { href: "/stripe-path", label: "مسار سترايب" },
       { href: "/amazon-seller", label: "باقة بائع Amazon" },
       { href: "/uk-banking", label: "بنوك لغير المقيم" },
       { href: "/services/uk", label: "خدمات إضافية" },
@@ -569,7 +575,7 @@ export const servicesContent = [
     category: "تأسيس الشركات",
     title: "تأسيس شراكة LLP",
     body: "Limited Liability Partnership للمحاسبين والمحامين والاستشارات المهنية.",
-    price: "اتصل بنا",
+    price: "£450 + تحقق هوية لكل عضو",
     popular: false,
   },
   {
@@ -665,7 +671,7 @@ export const servicesContent = [
     category: "الضرائب والرواتب",
     title: "إعداد نظام الرواتب PAYE",
     body: "تسجيل صاحب العمل ومرجع PAYE عند توظيف موظفين في المملكة المتحدة.",
-    price: "£69",
+    price: "£49",
     popular: false,
   },
   {
@@ -673,7 +679,7 @@ export const servicesContent = [
     category: "الضرائب والرواتب",
     title: "تسجيل ضريبة الشركات",
     body: "Corporation Tax ورقم UTR لدى HMRC — خطوة أساسية بعد تأسيس UK Ltd.",
-    price: "£99",
+    price: "£49",
     popular: false,
   },
   {
@@ -681,7 +687,7 @@ export const servicesContent = [
     category: "الامتثال السنوي",
     title: "التصريح السنوي CS01",
     body: "Confirmation Statement لتأكيد بيانات الشركة على Companies House وتجنب الغرامات.",
-    price: "£189/سنة",
+    price: "£89/سنة + £50 رسم Companies House",
     popular: false,
   },
   {
@@ -704,8 +710,8 @@ export const servicesContent = [
     id: "premium_virtual_office",
     category: "العناوين والبريد",
     title: "عنوان تجاري حقيقي في لندن (عقد إيجار)",
-    body: "عرض خاص: السنة الأولى £899 بدلاً من حوالي £4,900 — عنوان تجاري كامل في وسط لندن مع عقد إيجار باسم شركتك لدعم ملفات WorldFirst وStripe، دون ضمان القبول.",
-    price: "£899 عرض السنة الأولى",
+    body: "عرض خاص: السنة الأولى £650، عنوان تجاري كامل في وسط لندن مع عقد إيجار باسم شركتك لدعم ملفات WorldFirst وStripe، دون ضمان القبول.",
+    price: "£650 عرض السنة الأولى",
     popular: true,
   },
   {

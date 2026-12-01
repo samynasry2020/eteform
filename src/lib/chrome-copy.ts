@@ -100,7 +100,7 @@ export function getChromeCopy(locale: SiteLocale) {
       companyFormation: "Company Formation",
       companyFormationShort: "Formation",
       companyFormationHint:
-        "Choose a jurisdiction — UK, UAE, Egypt, Lithuania, Uzbekistan, and more as we expand.",
+        "Choose a jurisdiction — UK, UAE, Egypt, Uzbekistan, and more as we expand.",
       uaeFormation: "UAE company formation",
       uaeFormationShort: "UAE company formation",
       egyptFormation: "Egypt company formation",
@@ -184,7 +184,7 @@ export function getChromeCopy(locale: SiteLocale) {
     companyFormation: "تأسيس الشركات",
     companyFormationShort: "التأسيس",
     companyFormationHint:
-      "اختر الدولة — بريطانيا، الإمارات، مصر، ليتوانيا، أوزبكستان، والمزيد مع توسّعنا.",
+      "اختر الدولة — بريطانيا، الإمارات، مصر، أوزبكستان، والمزيد مع توسّعنا.",
     uaeFormation: "تأسيس شركة في الإمارات",
     uaeFormationShort: "تأسيس شركة في الإمارات",
     egyptFormation: "تأسيس شركة في مصر",

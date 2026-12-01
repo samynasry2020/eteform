@@ -27,6 +27,7 @@ export async function generateMetadata({
       description,
       url: UZBEKISTAN_COMPANY_FORMATION_PATH,
       locale,
+      image: "/uzbekistan/tashkent-skyline.webp",
     }),
   };
 }
