@@ -1,0 +1,850 @@
+/**
+ * /uk-company-formation — dedicated layout (RTL-first, EN same grid).
+ * Scoped under .eteform-ukf inside .marketing-shell
+ */
+
+.eteform-ukf {
+  --ukf-max: 75rem;
+  --ukf-text: #0b1220;
+  --ukf-muted: #475569;
+  --ukf-surface: #ffffff;
+  --ukf-page: #f7f4ee;
+  --ukf-border: rgba(11, 18, 32, 0.12);
+  --ukf-radius: 16px;
+  --ukf-section-gap: 4.5rem;
+  color: var(--ukf-text);
+  background: var(--ukf-page);
+}
+
+.eteform-ukf .ukf-container {
+  margin-inline: auto;
+  max-width: var(--ukf-max);
+  padding-inline: 1.25rem;
+}
+
+.eteform-ukf .ukf-section {
+  margin-top: var(--ukf-section-gap);
+}
+
+.eteform-ukf .ukf-section-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ukf-text);
+}
+
+.eteform-ukf .ukf-section-lead {
+  margin: 1rem 0 0;
+  max-width: 45rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #a8863a;
+  line-height: 1.5;
+}
+
+.eteform-ukf .ukf-h1 {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--ukf-text);
+}
+
+.eteform-ukf .ukf-lead {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-price-line {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ukf-text);
+  font-weight: 600;
+}
+
+.eteform-ukf .ukf-check-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eteform-ukf .ukf-check-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+  line-height: 1.7;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-check-list li::before {
+  content: "✓";
+  flex-shrink: 0;
+  color: #a8863a;
+  font-weight: 700;
+}
+
+.eteform-ukf .ukf-img {
+  display: block;
+  width: 100%;
+  border-radius: var(--ukf-radius);
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ----- Hero ----- */
+.eteform-ukf .ukf-hero {
+  padding: 2.75rem 0 2rem;
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 0%, rgba(196, 164, 106, 0.1), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, var(--ukf-page) 100%);
+  border-bottom: 1px solid var(--ukf-border);
+}
+
+.eteform-ukf .ukf-hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.eteform-ukf .ukf-hero-copy {
+  min-width: 0;
+}
+
+.eteform-ukf .ukf-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+.eteform-ukf .ukf-hero-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.eteform-ukf .ukf-hero-media {
+  overflow: hidden;
+  border-radius: var(--ukf-radius);
+  border: 1px solid var(--ukf-border);
+  background: #e8edf2;
+  box-shadow: 0 10px 28px rgba(11, 18, 32, 0.08);
+  aspect-ratio: 5 / 4;
+  max-height: 320px;
+}
+
+.eteform-ukf .ukf-hero-media .ukf-img {
+  height: 100%;
+  min-height: 220px;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .eteform-ukf .ukf-hero-actions .btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .eteform-ukf .ukf-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .eteform-ukf .ukf-hero-media {
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ----- Trust bar ----- */
+.eteform-ukf .ukf-trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ukf-border);
+  border-radius: var(--ukf-radius);
+  background: var(--ukf-surface);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-trust strong {
+  display: block;
+  color: var(--ukf-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* ----- Callout box ----- */
+.eteform-ukf .ukf-callout {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--ukf-radius);
+  border: 1px solid var(--ukf-border);
+  background: var(--ukf-surface);
+}
+
+.eteform-ukf .ukf-callout-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #a8863a;
+  text-transform: uppercase;
+}
+
+.eteform-ukf .ukf-callout p {
+  margin: 0.65rem 0 0;
+  line-height: 1.8;
+  color: var(--ukf-muted);
+}
+
+/* ----- Two-column sections ----- */
+.eteform-ukf .ukf-two-col {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-two-col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.eteform-ukf .ukf-section-img-wrap {
+  overflow: hidden;
+  border-radius: var(--ukf-radius);
+  border: 1px solid var(--ukf-border);
+  background: #e8edf2;
+  height: 200px;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-section-img-wrap {
+    height: 300px;
+  }
+
+  .eteform-ukf .ukf-section-img-wrap--short {
+    height: 240px;
+  }
+}
+
+.eteform-ukf .ukf-section-img-wrap .ukf-img {
+  height: 100%;
+}
+
+/* ----- Twin cards (includes / excludes) ----- */
+.eteform-ukf .ukf-twin-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-twin-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.eteform-ukf .ukf-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--ukf-radius);
+  border: 1px solid var(--ukf-border);
+  background: var(--ukf-surface);
+}
+
+.eteform-ukf .ukf-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ukf-text);
+}
+
+/* ----- Cost box ----- */
+.eteform-ukf .ukf-cost-box {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--ukf-radius);
+  border: 1px solid rgba(196, 164, 106, 0.45);
+  background: #fffdf8;
+}
+
+.eteform-ukf .ukf-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.eteform-ukf .ukf-inline-links a {
+  color: #a8863a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ----- Narrow prose ----- */
+.eteform-ukf .ukf-narrow {
+  max-width: 45rem;
+}
+
+/* ----- Guides grid ----- */
+.eteform-ukf .ukf-guides {
+  display: grid;
+  gap: 0.65rem;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-guides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.eteform-ukf .ukf-guide-link {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--ukf-border);
+  background: var(--ukf-surface);
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ukf-text);
+  transition: border-color 0.15s ease;
+}
+
+.eteform-ukf .ukf-guide-link:hover {
+  border-color: #c4a46a;
+  color: #a8863a;
+}
+
+/* ----- FAQ accordion ----- */
+.eteform-ukf .ukf-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eteform-ukf .ukf-faq-item {
+  border: 1px solid var(--ukf-border);
+  border-radius: 12px;
+  background: var(--ukf-surface);
+  padding: 0;
+}
+
+.eteform-ukf .ukf-faq-item summary {
+  padding: 1rem 1.1rem;
+  font-weight: 700;
+  color: var(--ukf-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.eteform-ukf .ukf-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.eteform-ukf .ukf-faq-body {
+  padding: 0 1.1rem 1rem;
+  color: var(--ukf-muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+/* ----- Final CTA ----- */
+.eteform-ukf .ukf-final-cta {
+  padding: 2rem 1.5rem;
+  border-radius: var(--ukf-radius);
+  background: linear-gradient(145deg, #0b1220 0%, #152238 100%);
+  color: #f6f1e8;
+  text-align: center;
+}
+
+.eteform-ukf .ukf-final-cta h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f6f1e8;
+}
+
+.eteform-ukf .ukf-final-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  align-items: center;
+}
+
+.eteform-ukf .ukf-final-actions .btn {
+  width: 100%;
+  max-width: 280px;
+}
+
+@media (min-width: 768px) {
+  .eteform-ukf .ukf-final-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .eteform-ukf .ukf-final-actions .btn {
+    width: auto;
+  }
+}
+
+.eteform-ukf .ukf-body {
+  padding: 2rem 0 4rem;
+}
+
+@media (max-width: 767px) {
+  .eteform-ukf {
+    --ukf-section-gap: 3rem;
+  }
+}
+
+/* Commercial rewrite additions */
+.eteform-ukf.ukf-commercial {
+  padding-bottom: 4.5rem;
+}
+
+.eteform-ukf .ukf-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-crumb a {
+  color: #a8863a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eteform-ukf .ukf-lead-strong {
+  font-weight: 650;
+  color: var(--ukf-text);
+}
+
+.eteform-ukf .ukf-price-card {
+  margin-top: 1.15rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background: linear-gradient(135deg, #fffdf8, #f7f1e4);
+  max-width: 36rem;
+}
+
+.eteform-ukf .ukf-price-eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #a8863a;
+}
+
+.eteform-ukf .ukf-price-total {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ukf-text);
+}
+
+.eteform-ukf .ukf-price-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-highlights {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 36rem;
+}
+
+.eteform-ukf .ukf-highlights li {
+  position: relative;
+  padding-inline-start: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.eteform-ukf .ukf-highlights li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: #c9a84c;
+}
+
+.eteform-ukf .ukf-card-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+  .eteform-ukf .ukf-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eteform-ukf .ukf-card-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .eteform-ukf .ukf-check-2 {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+.eteform-ukf .ukf-card p {
+  margin: 0.55rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-card-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.eteform-ukf .ukf-fact-panel {
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+  max-width: 48rem;
+}
+
+.eteform-ukf .ukf-fact {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ukf-border);
+  background: #fff;
+}
+
+@media (min-width: 700px) {
+  .eteform-ukf .ukf-fact {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.eteform-ukf .ukf-fact dt {
+  margin: 0;
+  font-weight: 750;
+  font-size: 0.88rem;
+}
+
+.eteform-ukf .ukf-fact dd {
+  margin: 0;
+  color: var(--ukf-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.eteform-ukf .ukf-doc-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+@media (min-width: 700px) {
+  .eteform-ukf .ukf-doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.eteform-ukf .ukf-doc-card {
+  padding: 0.95rem 1rem;
+  border: 1px dashed rgba(168, 134, 58, 0.45);
+  background: #fff;
+}
+
+.eteform-ukf .ukf-doc-sample {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a8863a;
+}
+
+.eteform-ukf .ukf-doc-en {
+  margin: 0.25rem 0 0 !important;
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  color: #64748b !important;
+}
+
+.eteform-ukf .ukf-steps {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+  .eteform-ukf .ukf-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .eteform-ukf .ukf-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.eteform-ukf .ukf-step {
+  padding: 1rem;
+  border-top: 2px solid #c9a84c;
+  background: #fff;
+}
+
+.eteform-ukf .ukf-step-n {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #a8863a;
+}
+
+.eteform-ukf .ukf-step h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+}
+
+.eteform-ukf .ukf-step p {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-subheading {
+  margin: 1.35rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.eteform-ukf .ukf-inline-cta {
+  margin-top: 1.25rem;
+  display: inline-flex;
+}
+
+.eteform-ukf .ukf-pkg-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 800px) {
+  .eteform-ukf .ukf-pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.eteform-ukf .ukf-pkg {
+  padding: 1.1rem;
+  border: 1px solid var(--ukf-border);
+  background: #fff;
+}
+
+.eteform-ukf .ukf-pkg h3 {
+  margin: 0;
+}
+
+.eteform-ukf .ukf-pkg-price {
+  margin: 0.4rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #a8863a;
+}
+
+.eteform-ukf .ukf-pkg p {
+  margin: 0.55rem 0 1rem;
+  color: var(--ukf-muted);
+  line-height: 1.65;
+}
+
+.eteform-ukf .ukf-pkg .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.eteform-ukf .ukf-cred-list,
+.eteform-ukf .ukf-source-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.eteform-ukf .ukf-cred-list a,
+.eteform-ukf .ukf-source-list a {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.eteform-ukf .ukf-legal {
+  margin: 1.25rem 0 0;
+  max-width: 48rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #64748b;
+}
+
+.eteform-ukf .ukf-reviewed {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.eteform-ukf .ukf-reviews {
+  margin-top: 1rem;
+}
+
+.eteform-ukf .ukf-review-score {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.eteform-ukf .ukf-review-stars .is-on {
+  color: #c9a84c;
+}
+
+.eteform-ukf .ukf-review-stars .is-off {
+  color: #cbd5e1;
+}
+
+.eteform-ukf .ukf-review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 800px) {
+  .eteform-ukf .ukf-review-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.eteform-ukf .ukf-review-list li {
+  padding: 1rem;
+  border: 1px solid var(--ukf-border);
+  background: #fff;
+}
+
+.eteform-ukf .ukf-review-author {
+  margin: 0;
+  font-weight: 750;
+}
+
+.eteform-ukf .ukf-review-date {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.eteform-ukf .ukf-review-text {
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ukf-muted);
+}
+
+.eteform-ukf .ukf-sticky-cta {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .eteform-ukf .ukf-sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 18, 32, 0.96);
+    border-top: 1px solid rgba(201, 168, 76, 0.35);
+  }
+
+  .eteform-ukf .ukf-sticky-cta-btn,
+  .eteform-ukf .ukf-sticky-cta-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .eteform-ukf .ukf-sticky-cta-btn {
+    background: #c9a84c;
+    color: #0f172a;
+  }
+
+  .eteform-ukf .ukf-sticky-cta-wa {
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    color: #fef3c7;
+    min-width: 5.5rem;
+  }
+
+  body:has(.ukf-commercial) .eteform-wa-float {
+    bottom: 4.75rem;
+  }
+}
