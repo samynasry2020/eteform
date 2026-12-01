@@ -4931,14 +4931,28 @@ html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
     max-width: 22rem;
   }
 
-  /* Services mega: fill width, no empty half; keep under Services trigger */
+  /* Services mega: compact 4-col panel centered under the nav */
+  .marketing-shell .eteform-services-dd {
+    position: static;
+  }
+
   .marketing-shell .eteform-services-dd > .dropdown-menu-mega {
-    width: min(48rem, calc(100vw - 2rem));
-    max-width: min(48rem, calc(100vw - 2rem));
+    width: min(42rem, calc(100vw - 2rem));
+    max-width: min(42rem, calc(100vw - 2rem));
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
 
   .marketing-shell .eteform-services-mega-body {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(9.5rem, 1fr));
+    padding: 0.4rem 0.5rem 0.45rem;
+  }
+
+  .marketing-shell .eteform-services-mega-foot {
+    justify-content: center;
   }
 }
 

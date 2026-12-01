@@ -482,115 +482,6 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Services mega — 4 balanced columns, content-height (no empty stretch) */
-.eteform-services-mega-body {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 0;
-  max-height: none;
-  overflow: visible;
-  padding: 0.45rem 0.55rem 0.65rem;
-}
-
-.eteform-services-mega-body .eteform-mega-group {
-  padding: 0.45rem 0.7rem;
-  min-width: 0;
-  height: auto;
-}
-
-.eteform-services-mega-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-}
-
-.eteform-services-mega-links .dropdown-item {
-  padding: 0.34rem 0.4rem;
-  font-size: 0.84rem;
-  line-height: 1.35;
-  white-space: normal;
-}
-
-.eteform-services-mega-strong {
-  color: inherit;
-}
-
-.eteform-services-mega-foot {
-  justify-content: flex-end;
-}
-
-.eteform-services-dd > .dropdown-menu-mega {
-  width: min(920px, calc(100vw - 2rem));
-  max-width: min(920px, calc(100vw - 2rem));
-  inset-inline: auto 0;
-  left: auto;
-  right: 0;
-}
-
-html[dir="ltr"] .eteform-services-dd > .dropdown-menu-mega {
-  inset-inline: 0 auto;
-  left: 0;
-  right: auto;
-}
-
-@media (max-width: 1199.98px) and (min-width: 992px) {
-  .eteform-services-mega-body {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-height: min(420px, 58vh);
-    overflow-y: auto;
-  }
-
-  .eteform-services-mega-body .eteform-mega-group:nth-child(n) {
-    grid-column: auto;
-    border-inline-start: 1px solid rgba(201, 162, 39, 0.1);
-    border-top: 0;
-  }
-
-  .eteform-services-mega-body .eteform-mega-group:nth-child(2n + 1) {
-    border-inline-start: 0;
-  }
-
-  .eteform-services-dd > .dropdown-menu-mega {
-    width: min(560px, calc(100vw - 2rem));
-  }
-}
-
-@media (max-width: 991.98px) {
-  .eteform-services-mega-body {
-    display: flex;
-    flex-direction: column;
-    max-height: none;
-    overflow: visible;
-    padding: 0.25rem 0.5rem 0.75rem;
-  }
-
-  .eteform-services-mega-body .eteform-mega-group {
-    border-inline-start: 0;
-    border-top: 1px solid rgba(201, 162, 39, 0.1);
-    padding: 0.65rem 0.35rem;
-  }
-
-  .eteform-services-mega-body .eteform-mega-group:first-child {
-    border-top: 0;
-  }
-
-  .eteform-services-dd > .dropdown-menu-mega {
-    width: 100%;
-    max-width: none;
-    inset: auto;
-  }
-
-  .eteform-mega-foot {
-    justify-content: stretch;
-  }
-
-  .eteform-mega-foot-cta {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-}
-
 .eteform-mega-all {
   flex-shrink: 0;
   padding: 0.35rem 0.75rem;
@@ -616,6 +507,137 @@ html[dir="ltr"] .eteform-services-dd > .dropdown-menu-mega {
   padding: 0.35rem 0.5rem 0.65rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(201, 162, 39, 0.35) transparent;
+}
+
+/* Services mega — must follow .eteform-mega-body so 4-col overrides 3-col */
+.eteform-services-mega-body {
+  grid-template-columns: repeat(4, minmax(9.5rem, 1fr));
+  align-items: start;
+  gap: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 0.4rem 0.5rem 0.45rem;
+}
+
+.eteform-services-mega-body .eteform-mega-group {
+  padding: 0.4rem 0.55rem;
+  min-width: 0;
+  height: auto;
+}
+
+.eteform-services-mega-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.eteform-services-mega-links .dropdown-item {
+  padding: 0.32rem 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.eteform-services-mega-strong {
+  color: inherit;
+}
+
+.eteform-services-mega-foot {
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+}
+
+.eteform-services-dd > .dropdown-menu-mega {
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: min(42rem, calc(100vw - 2rem));
+  inset-inline: auto 0;
+  left: auto;
+  right: 0;
+}
+
+html[dir="ltr"] .eteform-services-dd > .dropdown-menu-mega {
+  inset-inline: 0 auto;
+  left: 0;
+  right: auto;
+}
+
+@media (min-width: 992px) {
+  /* Span under the nav so the panel stays on-screen and columns fill evenly */
+  .eteform-services-dd.dropdown-mega-item,
+  .eteform-services-dd {
+    position: static;
+  }
+
+  .eteform-services-dd > .dropdown-menu-mega {
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin-top: 0.35rem;
+  }
+}
+
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .eteform-services-mega-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(420px, 58vh);
+    overflow-y: auto;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:nth-child(n) {
+    grid-column: auto;
+    border-inline-start: 1px solid rgba(201, 162, 39, 0.1);
+    border-top: 0;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:nth-child(2n + 1) {
+    border-inline-start: 0;
+  }
+
+  .eteform-services-dd > .dropdown-menu-mega {
+    width: min(34rem, calc(100vw - 2rem));
+    max-width: min(34rem, calc(100vw - 2rem));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .eteform-services-mega-body {
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+    overflow: visible;
+    padding: 0.25rem 0.5rem 0.6rem;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(201, 162, 39, 0.1);
+    padding: 0.55rem 0.35rem;
+  }
+
+  .eteform-services-mega-body .eteform-mega-group:first-child {
+    border-top: 0;
+  }
+
+  .eteform-services-dd > .dropdown-menu-mega {
+    width: 100%;
+    max-width: none;
+    inset: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+  }
+
+  .eteform-mega-foot {
+    justify-content: stretch;
+  }
+
+  .eteform-mega-foot-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .eteform-mega-group {
@@ -1430,8 +1452,20 @@ html[dir="ltr"] .eteform-services-dd > .dropdown-menu-mega {
 }
 
 .marketing-shell .eteform-mega-head {
-  padding: 0.75rem 1rem;
-  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  gap: 0.65rem;
+}
+
+.marketing-shell .eteform-mega-sub {
+  margin-top: 0.15rem;
+  max-width: 36rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.marketing-shell .eteform-services-mega-foot {
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
 }
 
 .marketing-shell .eteform-mega-title {
