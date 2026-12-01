@@ -1,0 +1,6630 @@
+/**
+ * Marketing design system — light, high-trust UK company formation.
+ * Scoped to .marketing-shell so admin/dashboard stay dark.
+ */
+
+/* Page chrome: mint canvas (body/html often stay navy from globals) */
+html:has(.marketing-shell),
+body:has(.marketing-shell) {
+  background: var(--mkt-page, #f8f9fc) !important;
+  color: var(--mkt-body, #1e293b);
+}
+
+
+
+.marketing-shell {
+  /* Surfaces */
+  --mkt-page: #f8f9fc;
+  --mkt-muted: #f1f5f9;
+  --mkt-card: #ffffff;
+  --mkt-border: #e2e8f0;
+  --mkt-border-strong: #cbd5e1;
+
+  /* Ink */
+  --mkt-ink: #0f172a;
+  --mkt-body: #1e293b;
+  --mkt-secondary: #475569;
+  --mkt-muted-text: #64748b;
+
+  /* Navy bands (Mint charcoal → Eteform navy) */
+  --mkt-navy: #0a0e1a;
+  --mkt-navy-deep: #05070f;
+  --mkt-navy-mid: #0f172a;
+
+  /* Primary CTA = logo gold (not emerald) */
+  --mkt-gold: #c9a84c;
+  --mkt-gold-light: #e8d49a;
+  --mkt-gold-dark: #a8863a;
+  --mkt-gold-deeper: #8a6f2e;
+  /* WCAG AA normal text on --mkt-page / white (≥4.5:1) */
+  --mkt-gold-link: #7a6028;
+
+  /* Soft success tint (availability only — not primary CTA) */
+  --mkt-green: #c9a84c;
+  --mkt-green-dark: #a8863a;
+  --mkt-green-light: #e8d49a;
+  --mkt-ok: #059669;
+
+  /* Blue (sparse links) */
+  --mkt-blue: #1d4ed8;
+  --mkt-blue-light: #60a5fa;
+
+  /* Radius / shadow — Mint-like soft cards */
+  --mkt-radius: 12px;
+  --mkt-radius-sm: 10px;
+  --mkt-radius-lg: 16px;
+  --mkt-shadow: 0 1px 2px rgba(10, 14, 26, 0.06);
+  --mkt-shadow-lg: 0 12px 32px rgba(10, 14, 26, 0.1);
+
+  /* Remap legacy marketing tokens */
+  --eteform-navy: var(--mkt-navy);
+  --eteform-navy-light: #1a2235;
+  --eteform-gold: var(--mkt-gold);
+  --eteform-gold-light: var(--mkt-gold-light);
+  --eteform-green: var(--mkt-gold);
+  --eteform-green-light: var(--mkt-gold-light);
+  --eteform-blue: var(--mkt-blue);
+  --eteform-text: var(--mkt-ink);
+  --eteform-fg: var(--mkt-ink);
+  --eteform-heading: var(--mkt-ink);
+  --eteform-muted: var(--mkt-secondary);
+  --eteform-card: var(--mkt-card);
+  --eteform-border: var(--mkt-border);
+  --eteform-radius: var(--mkt-radius);
+  --eteform-radius-lg: var(--mkt-radius-lg);
+  --eteform-page: var(--mkt-page);
+  --eteform-bg: var(--mkt-page);
+  --eteform-surface: var(--mkt-muted);
+  --eteform-surface-soft: rgba(15, 23, 42, 0.04);
+  --eteform-band: var(--mkt-muted);
+  --eteform-gold-dark: var(--mkt-gold-dark);
+
+  /* Platform tokens were designed for dark admin UI — remap for mint pages
+     so wizard / order / forms stay WCAG-readable for users and crawlers. */
+  --text-primary: var(--mkt-ink);
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --primary-light: var(--mkt-gold-dark);
+  --bg-card: var(--mkt-card);
+  --bg-surface: var(--mkt-muted);
+  --border: var(--mkt-border);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mkt-page);
+  color: var(--mkt-body);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+html[dir="rtl"] .marketing-shell {
+  font-family: var(--font-plex-arabic), var(--font-arabic), system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+.marketing-shell h1,
+.marketing-shell h2,
+.marketing-shell h3,
+.marketing-shell h4,
+.marketing-shell .eteform-h2,
+.marketing-shell .eteform-about-title,
+.marketing-shell .eteform-contact-title,
+.marketing-shell .eteform-svc-title,
+.marketing-shell .eteform-act-title {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--mkt-ink);
+  font-weight: 800;
+}
+
+html[dir="rtl"] .marketing-shell h1,
+html[dir="rtl"] .marketing-shell h2,
+html[dir="rtl"] .marketing-shell h3,
+html[dir="rtl"] .marketing-shell h4,
+html[dir="rtl"] .marketing-shell .eteform-h2,
+html[dir="rtl"] .marketing-shell .eteform-about-title,
+html[dir="rtl"] .marketing-shell .eteform-contact-title,
+html[dir="rtl"] .marketing-shell .eteform-svc-title,
+html[dir="rtl"] .marketing-shell .eteform-act-title {
+  font-family: var(--font-plex-arabic), var(--font-arabic), system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* —— Buttons —— */
+.marketing-shell .btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--mkt-radius);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.marketing-shell .btn:hover {
+  transform: translateY(-1px);
+}
+
+.marketing-shell .btn-primary,
+.marketing-shell .btn-gold {
+  background: linear-gradient(
+    135deg,
+    var(--mkt-gold) 0%,
+    var(--mkt-gold-light) 100%
+  ) !important;
+  color: var(--mkt-navy) !important;
+  border: 0 !important;
+  box-shadow: none;
+}
+
+.marketing-shell .btn-primary:hover,
+.marketing-shell .btn-gold:hover {
+  background: var(--mkt-gold-dark) !important;
+  color: #fff !important;
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .btn-primary:focus-visible,
+.marketing-shell .btn-gold:focus-visible {
+  outline: 2px solid var(--mkt-gold-light);
+  outline-offset: 2px;
+}
+
+.marketing-shell .btn-ghost,
+.marketing-shell .btn-outline-gold {
+  background: #fff !important;
+  border: 1.5px solid var(--mkt-border-strong) !important;
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .btn-ghost:hover,
+.marketing-shell .btn-outline-gold:hover {
+  background: #fff !important;
+  border-color: var(--mkt-ink) !important;
+  color: var(--mkt-ink) !important;
+}
+
+/* Ghost on navy (hero) */
+.marketing-shell .eteform-hero .btn-outline-gold,
+.marketing-shell .eteform-hero .btn-ghost,
+.marketing-shell .eteform-final--navy .btn-outline-gold {
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  color: #fff !important;
+}
+
+.marketing-shell .eteform-hero .btn-outline-gold:hover,
+.marketing-shell .eteform-hero .btn-ghost:hover,
+.marketing-shell .eteform-final--navy .btn-outline-gold:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--mkt-gold) !important;
+  color: #fff !important;
+}
+
+.marketing-shell .link-gold {
+  color: var(--mkt-gold-link);
+}
+
+.marketing-shell .link-gold:hover {
+  color: var(--mkt-navy);
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-hero .link-gold {
+  color: var(--mkt-blue-light);
+}
+
+.marketing-shell .eteform-hero .link-gold:hover {
+  color: var(--mkt-gold);
+}
+
+/* —— Inputs —— */
+.marketing-shell .input {
+  min-height: 48px;
+  background: #fff;
+  border: 1px solid var(--mkt-border-strong);
+  color: var(--mkt-ink);
+  border-radius: var(--mkt-radius-sm);
+}
+
+.marketing-shell .input:focus {
+  border-color: var(--mkt-gold-dark);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.28);
+}
+
+.marketing-shell .input::placeholder {
+  color: var(--mkt-muted-text);
+}
+
+/* —— Cards / badges —— */
+.marketing-shell .card {
+  background: var(--mkt-card);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .badge-popular {
+  background: rgba(201, 168, 76, 0.14);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .badge-ok {
+  background: rgba(201, 168, 76, 0.14);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .badge-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--mkt-gold-deeper);
+}
+
+/* —— Page sections —— */
+.marketing-shell .eteform-page {
+  max-width: none;
+  width: 100%;
+  padding: 0 0 4.5rem;
+  color: var(--mkt-body);
+}
+
+.marketing-shell .eteform-page-body {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  padding-top: 2.5rem;
+}
+
+.marketing-shell .eteform-section {
+  padding-block: 3rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-section {
+    padding-block: 3.75rem;
+  }
+}
+
+.marketing-shell .eteform-section--muted {
+  background: var(--mkt-muted);
+  border-block: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-section-inner {
+  max-width: 70rem;
+  padding-inline: 1.5rem;
+}
+
+/* Room for the four UK package cards in one desktop row. */
+@media (min-width: 1100px) {
+  .marketing-shell
+    .eteform-section-inner:has(
+      .eteform-home-pkg-grid:not(.eteform-home-pkg-grid--two)
+    ) {
+    max-width: 84rem;
+  }
+}
+
+.marketing-shell .eteform-h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-lead {
+  margin-top: 1rem;
+  max-width: 40rem;
+  color: var(--mkt-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.marketing-shell .eteform-stat {
+  padding: 1rem 0.75rem;
+  border-radius: var(--mkt-radius);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.marketing-shell .eteform-stat .stat-value {
+  color: var(--mkt-green-light);
+}
+
+.marketing-shell .eteform-chip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem 1.15rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  color: var(--mkt-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: start;
+  box-shadow: var(--mkt-shadow);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-lead {
+  line-height: 1.9;
+}
+
+.marketing-shell .eteform-tag {
+  border-radius: 999px;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  color: var(--mkt-body);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-tag:hover {
+  border-color: var(--mkt-green-dark);
+  color: var(--mkt-green-dark);
+}
+
+.marketing-shell .eteform-service-tile {
+  padding: 0;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.marketing-shell .eteform-service-tile:hover {
+  border-color: var(--mkt-border-strong);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-service-tile-media {
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-service-tile-content {
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.marketing-shell .eteform-service-tile .price,
+.marketing-shell .eteform-service-tile [class*="gold"] {
+  color: var(--mkt-ink);
+}
+
+/* Homepage country sections — overview + disclaimer + tiles */
+.marketing-shell .eteform-home-country-head {
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.marketing-shell .eteform-home-country-flag {
+  width: 3.6rem;
+  height: 2.55rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-home-country-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--mkt-gold-dark);
+}
+
+.marketing-shell .eteform-home-country-copy .eteform-h2 {
+  margin: 0.2rem 0 0;
+}
+
+.marketing-shell .eteform-home-country-brief {
+  margin-bottom: 1.6rem;
+}
+
+.marketing-shell .eteform-home-country-overview {
+  background: var(--mkt-card);
+  border: 1px solid var(--mkt-border);
+  border-inline-start: 3px solid var(--mkt-gold);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-home-country-brief-kicker {
+  color: var(--mkt-gold-link);
+}
+
+.marketing-shell .eteform-home-country-overview-body {
+  color: var(--mkt-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-country-aside {
+  background:
+    linear-gradient(165deg, #fff 0%, rgba(201, 168, 76, 0.1) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-inline-start: 3px solid var(--mkt-gold);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-home-country-aside-heading {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-country-aside-item {
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-country-aside-icon {
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile {
+  border-inline-start: 3px solid var(--mkt-gold);
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile:hover {
+  border-inline-start-color: var(--mkt-gold-dark);
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile--popular {
+  border-color: rgba(201, 168, 76, 0.45);
+  background:
+    linear-gradient(180deg, rgba(201, 168, 76, 0.08) 0%, var(--mkt-card) 42%);
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-home-country-grid--2.eteform-services-grid,
+  .marketing-shell .eteform-home-country-grid--4.eteform-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-home-country-grid--2.eteform-services-grid,
+  .marketing-shell .eteform-home-country-grid--4.eteform-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.1rem;
+  }
+
+  .marketing-shell .eteform-home-country-grid--3.eteform-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-content {
+  height: 100%;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-meta {
+  min-height: 1.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-meta-spacer {
+  display: block;
+  height: 1.5rem;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-title {
+  margin-top: 0.1rem;
+  font-size: 1.05rem;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-body {
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.marketing-shell .eteform-service-tile-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--mkt-muted-text);
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-price {
+  color: var(--mkt-gold-deeper);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-foot {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.marketing-shell .eteform-home-country-grid--4 .eteform-service-tile-foot {
+  flex-wrap: nowrap;
+}
+
+.marketing-shell .eteform-home-country .eteform-service-tile-btn {
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* ── Homepage UK packages grid (4 formation tiers) ── */
+.marketing-shell .eteform-home-pkg {
+  margin-top: 0.35rem;
+}
+
+.marketing-shell .eteform-home-pkg-intro {
+  margin-bottom: 1.15rem;
+  max-width: 42rem;
+}
+
+.marketing-shell .eteform-home-pkg-intro-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-deeper, #a8863a);
+}
+
+.marketing-shell .eteform-home-pkg-intro-text {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mkt-muted-text, #5b6577);
+}
+
+.marketing-shell .eteform-home-pkg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-home-pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .marketing-shell .eteform-home-pkg-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-card {
+    padding: 1rem 0.95rem 1.1rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-name {
+    font-size: 1.02rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-audience,
+  .marketing-shell .eteform-home-pkg-desc {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .marketing-shell .eteform-home-pkg-price {
+    font-size: 1.4rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-price-note {
+    font-size: 0.72rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-features li {
+    font-size: 0.78rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-cta {
+    min-height: 40px;
+    font-size: 0.82rem;
+    padding-inline: 0.65rem;
+  }
+}
+
+/* Trademark (and other) two-up grids stay at two columns on desktop. */
+@media (min-width: 1100px) {
+  .marketing-shell .eteform-home-pkg-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+.marketing-shell .eteform-home-pkg-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--mkt-border, rgba(15, 23, 42, 0.1));
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, var(--mkt-card, #fff) 48%),
+    radial-gradient(120% 80% at 100% 0%, rgba(201, 168, 76, 0.07), transparent 55%);
+  box-shadow: 0 1px 2px rgba(10, 14, 26, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.marketing-shell .eteform-home-pkg-card:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  box-shadow: 0 14px 34px rgba(10, 14, 26, 0.08);
+  transform: translateY(-2px);
+}
+
+.marketing-shell .eteform-home-pkg-card--featured {
+  border-color: rgba(201, 168, 76, 0.55);
+  background:
+    linear-gradient(180deg, rgba(201, 168, 76, 0.12) 0%, var(--mkt-card, #fff) 38%),
+    radial-gradient(120% 90% at 0% 0%, rgba(19, 34, 56, 0.04), transparent 50%);
+  box-shadow: 0 10px 28px rgba(168, 134, 58, 0.12);
+}
+
+.marketing-shell .eteform-home-pkg-card-head {
+  margin-bottom: 0.85rem;
+}
+
+.marketing-shell .eteform-home-pkg-card-meta {
+  min-height: 1.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.marketing-shell .eteform-home-pkg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.16);
+  color: var(--mkt-gold-deeper, #8f6f28);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.marketing-shell .eteform-home-pkg-tier {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mkt-muted-text, #6b7280);
+}
+
+.marketing-shell .eteform-home-pkg-name {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--mkt-text, #0f172a);
+}
+
+.marketing-shell .eteform-home-pkg-audience {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--mkt-muted-text, #5b6577);
+}
+
+.marketing-shell .eteform-home-pkg-price-block {
+  margin: 0.15rem 0 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(19, 34, 56, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.marketing-shell .eteform-home-pkg-price {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mkt-gold-deeper, #a8863a);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketing-shell .eteform-home-pkg-price-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--mkt-muted-text, #64748b);
+}
+
+.marketing-shell .eteform-home-pkg-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--mkt-muted-text, #5b6577);
+}
+
+.marketing-shell .eteform-home-pkg-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+}
+
+.marketing-shell .eteform-home-pkg-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--mkt-text, #1e293b);
+}
+
+.marketing-shell .eteform-home-pkg-bank-note,
+.marketing-shell .eteform-pkg-bank-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--mkt-text, #1e293b);
+}
+
+.marketing-shell .eteform-pkg-bank-note {
+  max-width: 52rem;
+  text-align: start;
+}
+
+.marketing-shell .eteform-packages-table-bank {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--mkt-text, #1e293b);
+}
+
+.marketing-shell .eteform-home-pkg-check {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.08rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(34, 120, 80, 0.12);
+  color: #1f7a4d;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-pkg-actions {
+  margin-top: 1.1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-home-pkg-cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-pkg-more {
+  align-self: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mkt-gold-deeper, #a8863a);
+  text-underline-offset: 3px;
+}
+
+.marketing-shell .eteform-home-pkg-more:hover {
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-home-pkg-footer {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.marketing-shell .eteform-home-pkg-addons-link {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mkt-muted-text, #5b6577);
+  text-underline-offset: 3px;
+}
+
+.marketing-shell .eteform-home-pkg-addons-link:hover {
+  color: var(--mkt-gold-deeper, #a8863a);
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-home-pkg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--mkt-border);
+}
+
+/* ── Homepage USA FileForms state picker ── */
+.marketing-shell .eteform-home-usa {
+  margin-top: 0.35rem;
+}
+
+.marketing-shell .eteform-home-usa-intro {
+  max-width: 44rem;
+  margin-bottom: 1.1rem;
+}
+
+.marketing-shell .eteform-home-usa-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-deeper, #a8863a);
+}
+
+.marketing-shell .eteform-home-usa-lead {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mkt-muted-text, #5b6577);
+}
+
+.marketing-shell .eteform-home-usa-fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-home-usa-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mkt-text, #0f172a);
+}
+
+.marketing-shell .eteform-home-usa-segment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 40rem;
+}
+
+.marketing-shell .eteform-home-usa-segment-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-height: 4.25rem;
+  padding: 0.85rem 1rem;
+  text-align: start;
+  border-radius: 0.95rem;
+  border: 1px solid var(--mkt-border, rgba(15, 23, 42, 0.12));
+  background: linear-gradient(180deg, #fff 0%, #fbfaf7 100%);
+  color: var(--mkt-text, #0f172a);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.marketing-shell .eteform-home-usa-segment-btn strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-usa-segment-btn span {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--mkt-muted-text, #64748b);
+}
+
+.marketing-shell .eteform-home-usa-segment-btn.is-active {
+  border-color: rgba(201, 168, 76, 0.65);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.22);
+  background:
+    linear-gradient(165deg, rgba(201, 168, 76, 0.12) 0%, #fff 55%);
+}
+
+.marketing-shell .eteform-home-usa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.marketing-shell .eteform-home-usa-chip {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--mkt-border, rgba(15, 23, 42, 0.12));
+  background: #fff;
+  color: var(--mkt-text, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.marketing-shell .eteform-home-usa-chip.is-active {
+  border-color: rgba(201, 168, 76, 0.7);
+  background: rgba(201, 168, 76, 0.14);
+  color: var(--mkt-gold-deeper, #8f6f28);
+}
+
+.marketing-shell .eteform-home-usa-hint {
+  margin: 0.55rem 0 0;
+  max-width: 40rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--mkt-muted-text, #64748b);
+}
+
+.marketing-shell .eteform-home-usa-select-wrap {
+  position: relative;
+  max-width: 40rem;
+}
+
+.marketing-shell .eteform-home-usa-select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 2.75rem 0.75rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--mkt-border, rgba(15, 23, 42, 0.12));
+  background:
+    linear-gradient(180deg, #fff 0%, #fbfaf7 100%);
+  color: var(--mkt-text, #0f172a);
+  font-size: 0.95rem;
+  font-weight: 600;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--mkt-gold-deeper, #a8863a) 50%),
+    linear-gradient(135deg, var(--mkt-gold-deeper, #a8863a) 50%, transparent 50%),
+    linear-gradient(180deg, #fff 0%, #fbfaf7 100%);
+  background-position:
+    calc(100% - 1.35rem) calc(50% - 0.15rem),
+    calc(100% - 0.95rem) calc(50% - 0.15rem),
+    0 0;
+  background-size: 6px 6px, 6px 6px, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 1px 2px rgba(10, 14, 26, 0.04);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-usa-select {
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background-position:
+    1.35rem calc(50% - 0.15rem),
+    0.95rem calc(50% - 0.15rem),
+    0 0;
+}
+
+.marketing-shell .eteform-home-usa-select:focus {
+  outline: 2px solid rgba(201, 168, 76, 0.45);
+  outline-offset: 2px;
+  border-color: rgba(201, 168, 76, 0.55);
+}
+
+.marketing-shell .eteform-home-usa-detail {
+  margin-top: 1rem;
+  padding: 1.2rem 1.25rem 1.35rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background:
+    linear-gradient(165deg, rgba(201, 168, 76, 0.1) 0%, #fff 42%),
+    radial-gradient(120% 80% at 100% 0%, rgba(19, 34, 56, 0.04), transparent 55%);
+  box-shadow: 0 10px 28px rgba(10, 14, 26, 0.06);
+}
+
+.marketing-shell .eteform-home-usa-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.marketing-shell .eteform-home-usa-badge {
+  display: inline-flex;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.16);
+  color: var(--mkt-gold-deeper, #8f6f28);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-usa-detail-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.marketing-shell .eteform-home-usa-detail-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--mkt-muted-text, #5b6577);
+}
+
+.marketing-shell .eteform-home-usa-total {
+  min-width: 9.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  background: rgba(19, 34, 56, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-usa-total-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mkt-muted-text, #64748b);
+}
+
+.marketing-shell .eteform-home-usa-total-value {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-weight: 800;
+  color: var(--mkt-gold-deeper, #a8863a);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketing-shell .eteform-home-usa-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-home-usa-breakdown li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.marketing-shell .eteform-home-usa-breakdown-note {
+  display: block !important;
+  font-size: 0.78rem !important;
+  color: var(--mkt-muted-text, #64748b);
+}
+
+.marketing-shell .eteform-home-usa-includes {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.marketing-shell .eteform-home-usa-includes li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.marketing-shell .eteform-home-usa-check {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.08rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(34, 120, 80, 0.12);
+  color: #1f7a4d;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-usa-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.marketing-shell .eteform-home-usa-cta {
+  min-height: 46px;
+  justify-content: center;
+}
+
+.marketing-shell .eteform-home-usa-more {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mkt-gold-deeper, #a8863a);
+  text-underline-offset: 3px;
+}
+
+.marketing-shell .eteform-home-usa-more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .marketing-shell .eteform-home-usa-segment {
+    grid-template-columns: 1fr;
+  }
+
+  .marketing-shell .eteform-home-usa-detail {
+    padding: 1.05rem;
+  }
+
+  .marketing-shell .eteform-home-usa-total {
+    width: 100%;
+  }
+
+  .marketing-shell .eteform-home-usa-cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .marketing-shell .eteform-home-pkg-card {
+    padding: 1.05rem 1.05rem 1.15rem;
+  }
+
+  .marketing-shell .eteform-home-pkg-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .marketing-shell .eteform-home-pkg-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.marketing-shell .eteform-home-country-cta {
+  margin-top: 1.65rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-home-country-cta .btn {
+  min-width: 14rem;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-country-kicker,
+html[dir="rtl"] .marketing-shell .eteform-home-country-brief-kicker,
+html[dir="rtl"] .marketing-shell .eteform-home-country-aside-heading {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-feature {
+  padding: 1.5rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  border-inline-start: 3px solid var(--mkt-green);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-feature h3 {
+  color: var(--mkt-ink) !important;
+  font-size: 1.125rem;
+}
+
+/* Body checklist (not hero — hero ticks are white-on-photo) */
+.marketing-shell .eteform-body-checks {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 42rem;
+}
+
+.marketing-shell .eteform-body-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--mkt-ink);
+  font-size: 0.975rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.marketing-shell .eteform-body-checks__mark {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.12rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--mkt-green, #0f5c4c);
+  background: color-mix(in srgb, var(--mkt-green, #0f5c4c) 12%, #fff);
+  border: 1px solid color-mix(in srgb, var(--mkt-green, #0f5c4c) 35%, #fff);
+}
+
+/* —— Homepage formation paths hub —— */
+.marketing-shell .eteform-paths {
+  padding-block: 3rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-paths {
+    padding-block: 3.75rem;
+  }
+}
+
+.marketing-shell .eteform-paths-head {
+  margin-bottom: 1.75rem;
+}
+
+.marketing-shell .eteform-paths-lead {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+}
+
+.marketing-shell .eteform-paths-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.marketing-shell .eteform-paths-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-paths-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-path-card--featured {
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-color: var(--mkt-gold);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--mkt-gold);
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-path-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-path-card-top {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+  }
+}
+
+.marketing-shell .eteform-path-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-path-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.marketing-shell .eteform-path-card-flag {
+  flex-shrink: 0;
+  width: 28px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--mkt-border);
+}
+
+.marketing-shell .eteform-path-card--featured .eteform-path-card-flag {
+  width: 36px;
+}
+
+.marketing-shell .eteform-path-card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+  line-height: 1.3;
+}
+
+.marketing-shell .eteform-path-card--featured .eteform-path-card-title {
+  font-size: 1.35rem;
+}
+
+.marketing-shell .eteform-path-card-body {
+  margin: 0.45rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-path-card-price {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .marketing-shell .eteform-path-card-price {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-path-card-price {
+    margin-top: 0.15rem;
+    text-align: end;
+  }
+}
+
+.marketing-shell .eteform-path-card--featured .eteform-path-card-price {
+  font-size: 1.2rem;
+}
+
+.marketing-shell .eteform-path-card-cta {
+  align-self: flex-start;
+  min-height: 44px;
+  padding-inline: 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* —— Homepage activity hub (6 cards) —— */
+.marketing-shell .eteform-activity-hub {
+  padding-block: 3rem 3.5rem;
+}
+
+.marketing-shell .eteform-activity-hub-head {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.marketing-shell .eteform-activity-hub-lead {
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-top: 0.75rem;
+}
+
+.marketing-shell .eteform-activity-hub-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-activity-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-activity-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-activity-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  min-height: 100%;
+}
+
+.marketing-shell .eteform-activity-hub-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-activity-hub-card-body {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-activity-hub-card-price {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-activity-hub-card-link {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mkt-gold-link);
+  text-decoration: none;
+}
+
+.marketing-shell .eteform-activity-hub-card-link:hover {
+  color: var(--mkt-ink);
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-activity-hub-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.marketing-shell .eteform-consultation-hub-note {
+  margin: 1.25rem auto 0;
+  max-width: 42rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--mkt-secondary);
+  text-align: center;
+}
+
+/* Consultation hub — 4 cards in one row on desktop */
+.marketing-shell .eteform-consultation-hub-grid {
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-consultation-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-consultation-hub .eteform-consultation-hub-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-consultation-hub .eteform-activity-hub-card {
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-consultation-hub .eteform-activity-hub-card-title {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    min-height: 2.75rem;
+  }
+
+  .marketing-shell .eteform-consultation-hub .eteform-activity-hub-card-body {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .marketing-shell .eteform-consultation-hub .eteform-activity-hub-card-price {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    font-size: 1.05rem;
+  }
+
+  .marketing-shell .eteform-consultation-hub .eteform-activity-hub-card-link {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Home — banks & payments after formation */
+.marketing-shell .eteform-home-banks-head {
+  margin-bottom: 1.5rem;
+}
+
+.marketing-shell .eteform-home-banks-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-dark);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-banks-kicker,
+html[dir="rtl"] .marketing-shell .eteform-home-banks-checklist-title,
+html[dir="rtl"] .marketing-shell .eteform-home-banks-aside-heading {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-home-banks-head .eteform-h2 {
+  margin: 0.2rem 0 0;
+}
+
+.marketing-shell .eteform-home-banks-lead {
+  margin: 0.75rem 0 0;
+  max-width: 46rem;
+  color: var(--mkt-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-banks-guarantee {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a84c, #e8d49a);
+  color: #0a0e1a;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.marketing-shell .eteform-home-banks-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .marketing-shell .eteform-home-banks-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-home-banks-step {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .eteform-home-banks-step-n {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #0a0e1a;
+  color: #e8d49a;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-banks-step strong {
+  font-size: 0.98rem;
+}
+
+.marketing-shell .eteform-home-banks-step span:last-child {
+  color: var(--mkt-secondary);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.marketing-shell .eteform-home-banks-providers {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-banks-providers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.marketing-shell .eteform-home-banks-provider {
+  display: flex;
+  min-height: 100%;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  overflow: hidden;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.marketing-shell .eteform-home-banks-market-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 1.15rem 1.15rem 1.2rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketing-shell .eteform-home-banks-flag-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.marketing-shell .eteform-home-banks-flag {
+  display: block;
+  width: 4.5rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.marketing-shell .eteform-home-banks-provider:hover {
+  border-color: var(--mkt-border-strong);
+  border-inline-start-color: var(--mkt-gold-dark);
+  box-shadow: var(--mkt-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.marketing-shell .eteform-home-banks-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0.45rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--mkt-border);
+  background: #fff;
+}
+
+.marketing-shell .eteform-home-banks-logo-img {
+  display: block;
+  width: 1.85rem;
+  height: 1.85rem;
+  object-fit: contain;
+}
+
+.marketing-shell .eteform-home-banks-logo-fallback {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .eteform-home-banks-provider-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-home-banks-provider-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-banks-provider-desc {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-banks-brief {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+@media (min-width: 860px) {
+  .marketing-shell .eteform-home-banks-brief--split {
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.95fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-home-banks-checklist-wrap {
+  margin: 0;
+  max-width: none;
+  padding: 1.15rem 1.25rem 1.2rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  border-inline-start: 3px solid var(--mkt-gold);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  text-align: start;
+}
+
+.marketing-shell .eteform-home-banks-checklist-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-dark);
+  text-align: start;
+}
+
+.marketing-shell .eteform-home-banks-checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-banks-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.marketing-shell .eteform-home-banks-check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.12rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--mkt-gold-deeper);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-banks-aside {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.15rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-inline-start: 3px solid var(--mkt-gold);
+  background: linear-gradient(165deg, #fff 0%, rgba(201, 168, 76, 0.1) 100%);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-home-banks-aside-heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-banks-aside-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-banks-aside-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: 0.12rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.22);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .eteform-home-banks-cta {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--mkt-border);
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.marketing-shell .eteform-home-banks-markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-payments-guide-head {
+  text-align: center;
+}
+
+.marketing-shell .eteform-payments-guide-lead {
+  margin-inline: auto;
+  max-width: 44rem;
+}
+
+.marketing-shell .eteform-payments-guide-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-payments-guide-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-payments-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  min-height: 100%;
+}
+
+.marketing-shell .eteform-payments-guide-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-payments-guide-card-body {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-payments-guide-card-link {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mkt-gold-link);
+  text-decoration: none;
+}
+
+.marketing-shell .eteform-payments-guide-card-link:hover {
+  color: var(--mkt-ink);
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-payments-guide-note {
+  margin: 1.5rem auto 0;
+  max-width: 42rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--mkt-secondary);
+  text-align: center;
+}
+
+.marketing-shell .eteform-payments-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.marketing-shell .eteform-ltr-brand {
+  display: inline;
+  unicode-bidi: isolate;
+  direction: ltr;
+  white-space: nowrap;
+  font-weight: inherit;
+  letter-spacing: 0.02em;
+}
+
+/* Home — formation steps */
+.marketing-shell .eteform-home-steps-head {
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-steps-lead {
+  margin-inline: auto;
+  max-width: 42rem;
+}
+
+.marketing-shell .eteform-home-steps-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-home-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-home-steps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-home-steps .eteform-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 100%;
+  padding: 1.35rem 1.25rem;
+}
+
+.marketing-shell .eteform-home-steps .eteform-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-steps .eteform-step-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-steps .eteform-step-body {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-steps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Home — FAQ cards */
+.marketing-shell .eteform-home-faq-head {
+  text-align: center;
+}
+
+.marketing-shell .eteform-home-faq-lead {
+  margin-inline: auto;
+  max-width: 40rem;
+}
+
+.marketing-shell .eteform-home-faq-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-home-faq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  min-height: 100%;
+}
+
+.marketing-shell .eteform-home-faq-q {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-faq-a {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-faq-a a {
+  color: var(--mkt-gold-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marketing-shell .eteform-home-faq-a a:hover {
+  text-decoration: underline;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-faq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.marketing-shell .eteform-step {
+  padding: 1.5rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-step-num {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: rgba(201, 168, 76, 0.18);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .eteform-eco {
+  max-width: none;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-eco h2 {
+  color: var(--mkt-ink) !important;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+}
+
+/* —— Homepage proof / facts ticker (replaces empty eco band) —— */
+.marketing-shell .eteform-proof {
+  padding-block: 1.5rem 0.5rem;
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-proof-head {
+  text-align: center;
+  margin-bottom: 1.15rem;
+}
+
+.marketing-shell .eteform-proof-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--mkt-gold-link);
+}
+
+.marketing-shell .eteform-proof-title {
+  margin: 0.45rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 750;
+  line-height: 1.45;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-proof-ticker {
+  position: relative;
+  margin: 0.35rem auto 0;
+  max-width: 72rem;
+  width: calc(100% - 2rem);
+  padding-block: 0.9rem;
+  padding-inline: 0.25rem;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 26, 0.025) 0%,
+    rgba(201, 168, 76, 0.07) 50%,
+    rgba(10, 14, 26, 0.025) 100%
+  );
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-proof-ticker {
+    width: calc(100% - 3rem);
+  }
+}
+
+.marketing-shell .eteform-proof-viewport {
+  overflow: hidden;
+  width: 100%;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2rem,
+    #000 calc(100% - 2rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2rem,
+    #000 calc(100% - 2rem),
+    transparent 100%
+  );
+}
+
+.marketing-shell .eteform-proof-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  gap: 0.65rem;
+  direction: ltr;
+  flex-shrink: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: eteform-proof-scroll 42s linear infinite;
+}
+
+.marketing-shell .eteform-proof-ticker:hover .eteform-proof-track {
+  animation-play-state: paused;
+}
+
+.marketing-shell .eteform-proof-set {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  flex: 0 0 auto;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.1rem 0.65rem;
+  list-style: none;
+  width: max-content;
+}
+
+.marketing-shell .eteform-proof-item {
+  flex: 0 0 auto;
+}
+
+.marketing-shell .eteform-proof-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: min(28rem, 78vw);
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--mkt-border);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  color: inherit;
+  text-decoration: none;
+  white-space: normal;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+a.eteform-proof-chip:hover {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+}
+
+.marketing-shell .eteform-proof-dot {
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #c9a84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
+}
+
+.marketing-shell .eteform-proof-text {
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--mkt-ink);
+}
+
+/* Always scroll LTR visually; content chips keep locale dir */
+html[dir="rtl"] .marketing-shell .eteform-proof-track {
+  animation-name: eteform-proof-scroll;
+}
+
+@keyframes eteform-proof-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep a slow continuous scroll so the strip still feels alive;
+     users who need stillness can pause by hovering. */
+  .marketing-shell .eteform-proof-track {
+    animation: eteform-proof-scroll 90s linear infinite !important;
+  }
+}
+
+.marketing-shell .eteform-quote {
+  padding: 1.5rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  position: relative;
+}
+
+.marketing-shell .eteform-quote::before {
+  content: "“";
+  position: absolute;
+  top: 0.65rem;
+  inset-inline-start: 1rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--mkt-gold);
+  font-family: Georgia, serif;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-quote::before {
+  content: "”";
+}
+
+.marketing-shell .eteform-quote p {
+  padding-top: 0.75rem;
+}
+
+.marketing-shell .eteform-quote footer {
+  color: var(--mkt-gold-dark) !important;
+}
+
+/* Home — client notes */
+.marketing-shell .eteform-home-notes-head,
+.marketing-shell .eteform-home-faq-head {
+  margin-bottom: 1.5rem;
+}
+
+.marketing-shell .eteform-home-notes-kicker,
+.marketing-shell .eteform-home-faq-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-dark);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-notes-kicker,
+html[dir="rtl"] .marketing-shell .eteform-home-faq-kicker {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-home-notes-head .eteform-h2,
+.marketing-shell .eteform-home-faq-head .eteform-h2 {
+  margin: 0;
+}
+
+.marketing-shell .eteform-home-notes-head .eteform-h2::before,
+.marketing-shell .eteform-home-faq-head .eteform-h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  margin-bottom: 0.75rem;
+  border-radius: 99px;
+  background: var(--mkt-gold);
+}
+
+.marketing-shell .eteform-home-notes-lead,
+.marketing-shell .eteform-home-faq-lead {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--mkt-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-notes-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-notes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-home-note {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.25rem 1.3rem 1.2rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  border-inline-start: 3px solid var(--mkt-gold);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  min-height: 100%;
+}
+
+.marketing-shell .eteform-home-note-quote {
+  margin: 0;
+  flex: 1 1 auto;
+  color: var(--mkt-body);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-note-quote::before {
+  content: "“";
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--mkt-gold);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
+  content: "”";
+}
+
+.marketing-shell .eteform-home-note-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-home-note-name {
+  font-style: normal;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-home-note-place {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mkt-gold-dark);
+}
+
+/* Home — quick FAQ accordion */
+.marketing-shell .eteform-home-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.marketing-shell .eteform-home-faq-item {
+  margin: 0;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-home-faq-item[open] {
+  border-color: rgba(201, 168, 76, 0.45);
+  border-inline-start: 3px solid var(--mkt-gold);
+}
+
+.marketing-shell .eteform-home-faq-item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.2rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--mkt-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.marketing-shell .eteform-home-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.marketing-shell .eteform-home-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-top: 0.05rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.16);
+  color: var(--mkt-gold-deeper);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.marketing-shell .eteform-home-faq-item[open] summary::after {
+  content: "–";
+}
+
+.marketing-shell .eteform-home-faq-body {
+  padding: 0 1.2rem 1.15rem;
+  color: var(--mkt-secondary);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-faq-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--mkt-border);
+}
+
+/* Home — what we do / do not */
+.marketing-shell .eteform-home-scope-head {
+  margin-bottom: 1.5rem;
+}
+
+.marketing-shell .eteform-home-scope-head .eteform-h2 {
+  margin: 0;
+}
+
+.marketing-shell .eteform-home-scope-head .eteform-h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  margin-bottom: 0.75rem;
+  border-radius: 99px;
+  background: var(--mkt-gold);
+}
+
+.marketing-shell .eteform-home-scope-lead {
+  margin: 0.75rem 0 0;
+  max-width: 46rem;
+  color: var(--mkt-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-home-scope-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 860px) {
+  .marketing-shell .eteform-home-scope-grid--split {
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.95fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-home-scope-card,
+.marketing-shell .eteform-home-scope-aside {
+  margin: 0;
+  padding: 1.15rem 1.25rem 1.2rem;
+  border-radius: var(--mkt-radius-lg);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-home-scope-card {
+  border: 1px solid var(--mkt-border);
+  border-inline-start: 3px solid var(--mkt-gold);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .eteform-home-scope-aside {
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-inline-start: 3px solid var(--mkt-gold);
+  background: linear-gradient(165deg, #fff 0%, rgba(201, 168, 76, 0.1) 100%);
+}
+
+.marketing-shell .eteform-home-scope-kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-link);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-scope-kicker {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-home-scope-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.marketing-shell .eteform-home-scope-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-home-scope-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: 0.12rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-home-scope-mark--yes {
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--mkt-gold-deeper);
+}
+
+.marketing-shell .eteform-home-scope-mark--no {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--mkt-ink);
+}
+
+/* —— Home ACSP identity highlight —— */
+.marketing-shell .eteform-home-idv {
+  background:
+    radial-gradient(ellipse 60% 80% at 8% 0%, rgba(201, 168, 76, 0.12), transparent 50%),
+    linear-gradient(180deg, #f8f9fc 0%, #ffffff 100%);
+}
+
+.marketing-shell .eteform-home-idv-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-deeper, #a8863a);
+}
+
+.marketing-shell .eteform-home-idv-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-idv-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.marketing-shell .eteform-home-idv-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--eteform-border-strong, #e2e8f0);
+  background: #fff;
+}
+
+.marketing-shell .eteform-home-idv-list strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--mkt-ink, #0f172a);
+}
+
+.marketing-shell .eteform-home-idv-list span {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--eteform-muted, #64748b);
+}
+
+.marketing-shell .eteform-home-idv-note {
+  margin: 1.15rem 0 0;
+  max-width: 42rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--eteform-muted, #64748b);
+}
+
+.marketing-shell .eteform-home-idv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* —— Hero —— */
+.marketing-shell .eteform-hero {
+  position: relative;
+  /* Beat globals .eteform-hero { min-height: 103rem } CLS placeholder */
+  min-height: 580px !important;
+  background: #dbe3ee;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-hero {
+    min-height: 640px;
+  }
+}
+
+.marketing-shell .eteform-hero-bg {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 14, 26, 0.58) 0%,
+    rgba(10, 14, 26, 0.42) 38%,
+    rgba(10, 14, 26, 0.26) 62%,
+    rgba(10, 14, 26, 0.14) 100%
+  );
+}
+
+html[dir="rtl"] .marketing-shell .eteform-hero-bg {
+  background: linear-gradient(
+    255deg,
+    rgba(10, 14, 26, 0.58) 0%,
+    rgba(10, 14, 26, 0.42) 38%,
+    rgba(10, 14, 26, 0.26) 62%,
+    rgba(10, 14, 26, 0.14) 100%
+  );
+}
+
+.marketing-shell .eteform-hero-slide {
+  transition: opacity 1.2s ease-in-out;
+}
+
+.marketing-shell .eteform-hero-slideshow-dots button.is-active {
+  background: var(--mkt-gold);
+  border-color: var(--mkt-gold);
+}
+
+.marketing-shell .eteform-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.85),
+    0 2px 12px rgba(2, 6, 23, 0.65),
+    0 8px 32px rgba(2, 6, 23, 0.45);
+}
+
+.marketing-shell .eteform-hero .eteform-hero-lead {
+  color: #f8fafc;
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.85;
+  text-align: center;
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.8),
+    0 3px 16px rgba(2, 6, 23, 0.55);
+}
+
+.marketing-shell .eteform-hero .eteform-hero-lead .eteform-hero-line {
+  margin: 0;
+}
+
+.marketing-shell .eteform-hero .eteform-hero-lead .eteform-hero-line + .eteform-hero-line {
+  margin-top: 0.55rem;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-hero .eteform-hero-lead {
+  text-align: right;
+  max-width: 42rem;
+  line-height: 1.95;
+}
+
+.marketing-shell .eteform-hero .eteform-hero-lead:where(:not(:empty)) {
+  letter-spacing: 0;
+}
+
+.marketing-shell .eteform-hero-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  background: rgba(10, 14, 26, 0.72);
+  padding: 0.45rem 1.05rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
+  color: #f5e6b8;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.marketing-shell .eteform-hero-overline a {
+  color: inherit;
+}
+
+.marketing-shell .eteform-hero-overline a:hover {
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-hero-legal {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  color: #94a3b8;
+}
+
+.marketing-shell .eteform-hero-slideshow-dots {
+  bottom: 1.5rem;
+}
+
+.marketing-shell .eteform-hero-slideshow-dots button {
+  width: 8px;
+  height: 8px;
+  opacity: 0.55;
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.marketing-shell .eteform-hero-slideshow-dots button.is-active {
+  background: var(--mkt-gold);
+  border-color: var(--mkt-gold);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.marketing-shell .eteform-hero .eteform-stat {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 6, 23, 0.35);
+  backdrop-filter: blur(6px);
+  border-radius: var(--mkt-radius);
+  padding: 0.85rem 0.75rem;
+}
+
+.marketing-shell .eteform-hero .stat-value {
+  font-size: 1.15rem;
+  color: #f8fafc;
+}
+
+/* Company name search on light card */
+.marketing-shell .eteform-company-search {
+  text-align: start;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: #fff;
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--mkt-shadow-lg);
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-company-search-label,
+.marketing-shell .eteform-company-search-title {
+  color: var(--mkt-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.marketing-shell .eteform-company-search-title {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.marketing-shell .eteform-company-search-subtitle--hero,
+.marketing-shell .eteform-company-search-note,
+.marketing-shell .eteform-company-search-hint,
+.marketing-shell .eteform-company-search-trust {
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-company-search-hint {
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.marketing-shell .eteform-company-search-hint--hero {
+  margin-top: 0.45rem;
+  font-size: 0.8125rem;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-company-search-note {
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.marketing-shell .eteform-company-search-trust {
+  margin-top: 0.85rem;
+  justify-content: flex-start;
+  gap: 0.85rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--mkt-muted-text);
+}
+
+.marketing-shell .eteform-company-search__results {
+  background: #fff;
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-lg);
+  color: var(--mkt-ink);
+  text-align: start;
+}
+
+.marketing-shell .eteform-ch-available {
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #8a6f2e;
+}
+
+.marketing-shell .eteform-ch-taken,
+.marketing-shell .eteform-ch-error {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+
+/* Package comparison */
+.marketing-shell .eteform-pkg-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-pkg-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.marketing-shell .eteform-pkg-table--six {
+  min-width: 980px;
+  font-size: 0.82rem;
+}
+
+.marketing-shell .eteform-pkg-table--six .pkg-group {
+  margin-bottom: 0.2rem;
+}
+
+.marketing-shell .eteform-pkg-table--six th,
+.marketing-shell .eteform-pkg-table--six td {
+  padding: 0.75rem 0.55rem;
+}
+
+.marketing-shell .eteform-pkg-table thead {
+  background: var(--mkt-muted);
+}
+
+.marketing-shell .eteform-pkg-table th,
+.marketing-shell .eteform-pkg-table td {
+  padding: 1rem;
+  border-top: 1px solid var(--mkt-border);
+  color: var(--mkt-body);
+}
+
+.marketing-shell .eteform-pkg-table th {
+  font-weight: 700;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-pkg-table .pkg-price {
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-pkg-table .pkg-popular {
+  border-inline-start: 3px solid var(--mkt-green);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.marketing-shell .eteform-pkg-footnote {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--mkt-secondary);
+}
+
+/* Final CTA */
+.marketing-shell .eteform-final {
+  text-align: center;
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-final--navy {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(201, 168, 76, 0.16), transparent 55%),
+    linear-gradient(180deg, #0c1220 0%, var(--mkt-navy) 48%, #05070f 100%);
+  color: #fff;
+  border-block: 0;
+  padding-block: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-final--navy {
+    padding-block: 4rem;
+  }
+}
+
+.marketing-shell .eteform-final-panel {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 1.85rem 1.5rem 1.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-final-panel {
+    padding: 2.25rem 2.15rem 2rem;
+  }
+}
+
+.marketing-shell .eteform-final-head h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.marketing-shell .eteform-final-head h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  margin: 0 auto 0.85rem;
+  border-radius: 99px;
+  background: var(--mkt-gold);
+}
+
+.marketing-shell .eteform-final-lead {
+  margin: 0.85rem auto 0;
+  max-width: 36rem;
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.marketing-shell .eteform-final-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-final-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.marketing-shell .eteform-final--navy h2 {
+  color: #fff;
+}
+
+.marketing-shell .eteform-final--navy .eteform-lead {
+  color: #cbd5e1;
+}
+
+.marketing-shell .eteform-final-primary {
+  min-width: 12.5rem;
+}
+
+.marketing-shell .eteform-final-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.marketing-shell .eteform-final-note {
+  display: inline-block;
+  margin: 1.35rem auto 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background: rgba(201, 168, 76, 0.1);
+  color: #e8d49a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* FAQ on light */
+.marketing-shell .eteform-faq-list {
+  border-block: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-faq-list article {
+  border-color: var(--mkt-border);
+}
+
+.marketing-shell .eteform-faq-list h3 {
+  color: var(--mkt-ink) !important;
+  font-size: 1.125rem;
+}
+
+/* Prose / guide on light */
+.marketing-shell .prose-guide {
+  color: var(--mkt-body);
+}
+
+.marketing-shell .prose-guide h2,
+.marketing-shell .prose-guide h3 {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .prose-guide p,
+.marketing-shell .prose-guide ul,
+.marketing-shell .prose-guide ol {
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .prose-guide a {
+  color: var(--mkt-blue);
+}
+
+/* Hero planes / about / contact / service heroes — light variants */
+.marketing-shell .hero-plane {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+    linear-gradient(160deg, #fff 0%, var(--mkt-muted) 100%);
+}
+
+
+/* ── Site footer (mint navy + gold) ─────────────────────────────── */
+.marketing-shell .site-footer {
+  unicode-bidi: isolate;
+  background: var(--mkt-navy);
+  border-top: 1px solid rgba(201, 168, 76, 0.22);
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-inner {
+  max-width: 80rem;
+  padding-inline: clamp(1.25rem, 3.2vw, 2.25rem);
+}
+
+/* Beat deferred footer grid — equal columns:
+   brand | formation | services | docs | account */
+.marketing-shell .site-footer-main {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  grid-template-areas: none !important;
+  gap: 1.6rem 1.25rem !important;
+  padding-block: 2.1rem 1.35rem;
+  align-items: start;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .site-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.75rem 1.5rem !important;
+  }
+
+  .marketing-shell .site-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .site-footer-main {
+    grid-template-columns:
+      minmax(13rem, 1.1fr)
+      repeat(4, minmax(0, 1fr)) !important;
+    gap: 1.75rem 1.35rem !important;
+  }
+
+  .marketing-shell .site-footer-brand {
+    grid-column: auto;
+  }
+}
+
+.marketing-shell .site-footer-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.marketing-shell .site-footer-col--stack {
+  gap: 2rem;
+}
+
+.marketing-shell .site-footer-explore-subheading {
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--mkt-gold) !important;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+}
+
+.marketing-shell .site-footer-explore-group {
+  min-width: 0;
+}
+
+.marketing-shell .site-footer-links--explore {
+  margin-top: 0.35rem;
+  gap: 0.28rem;
+}
+
+.marketing-shell .site-footer-links a {
+  min-height: 0 !important;
+  padding-block: 0.18rem !important;
+  display: inline-block;
+  line-height: 1.55;
+}
+
+.marketing-shell .site-footer-brand {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .site-footer-brand {
+    max-width: 18rem;
+  }
+}
+
+.marketing-shell .site-footer-blurb {
+  margin: 0.5rem 0 0;
+  max-width: 24rem;
+  color: #94a3b8 !important;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.marketing-shell .site-footer-heading {
+  color: var(--mkt-gold) !important;
+  border-bottom-color: rgba(201, 168, 76, 0.28);
+}
+
+.marketing-shell .site-footer-links a {
+  color: #cbd5e1 !important;
+}
+
+.marketing-shell .site-footer-links a:hover {
+  color: var(--mkt-gold-light) !important;
+}
+
+.marketing-shell .site-footer-flag {
+  border-color: rgba(58, 77, 104, 0.95);
+  background: rgba(21, 34, 56, 0.55);
+}
+
+.marketing-shell .site-footer-entity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.marketing-shell .site-footer-entity-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  margin: 0;
+}
+
+.marketing-shell .site-footer-entity-name dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e2e8f0;
+}
+
+.marketing-shell .site-footer-entity-ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+}
+
+.marketing-shell .site-footer-entity-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.marketing-shell .site-footer-entity dt {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mkt-gold);
+}
+
+.marketing-shell .site-footer-entity dd {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #e2e8f0;
+}
+
+.marketing-shell .site-footer-entity a {
+  color: #e2e8f0 !important;
+  text-decoration: none;
+}
+
+.marketing-shell .site-footer-entity a:hover {
+  color: var(--mkt-gold-light) !important;
+}
+
+.marketing-shell .site-footer-heading--visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.marketing-shell .site-footer-contact {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.marketing-shell .site-footer-address,
+.marketing-shell .site-footer-contact-line {
+  margin: 0;
+  color: #9aa6b8 !important;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-style: normal;
+}
+
+.marketing-shell .site-footer-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
+.marketing-shell .site-footer-contact-sep {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.marketing-shell .site-offices--footer {
+  gap: 0.5rem;
+  max-width: none;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .site-offices--footer {
+    max-width: 17.5rem;
+  }
+}
+
+.marketing-shell .site-offices-footer-title {
+  color: #cbd5e1;
+  letter-spacing: 0.05em;
+}
+
+.marketing-shell .site-offices-select {
+  border-color: rgba(148, 163, 184, 0.28);
+  background-color: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+}
+
+.marketing-shell .site-offices-select:focus {
+  outline-color: rgba(201, 168, 76, 0.5);
+  border-color: rgba(201, 168, 76, 0.55);
+}
+
+.marketing-shell .site-office-facts--footer-panel dt {
+  color: #64748b;
+}
+
+.marketing-shell .site-office-facts--footer-panel dd {
+  color: #94a3b8;
+}
+
+.marketing-shell .site-office-facts--footer-panel a {
+  color: #e2e8f0;
+}
+
+.marketing-shell .site-office-facts--footer-panel a:hover {
+  color: var(--mkt-gold) !important;
+}
+
+.marketing-shell .site-footer-tools {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.marketing-shell .site-footer-tools-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.1rem;
+  padding-block: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+.marketing-shell .site-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0;
+}
+
+.marketing-shell .eteform-geo-hub {
+  padding-block: 2.5rem 3rem;
+}
+
+.marketing-shell .eteform-geo-hub-lead {
+  max-width: 38rem;
+  margin-top: 0.65rem;
+}
+
+.marketing-shell .eteform-geo-hub-grid {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-geo-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-geo-hub-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-geo-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  color: var(--mkt-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--mkt-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.marketing-shell .eteform-geo-hub-link:hover {
+  border-color: var(--mkt-gold);
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-geo-hub-flag {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--mkt-border);
+}
+
+.marketing-shell .site-footer-brand-row {
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.marketing-shell .site-footer-logo {
+  width: min(232px, 100%);
+}
+
+@media (min-width: 960px) {
+  .marketing-shell .site-footer-logo {
+    width: min(260px, 100%);
+  }
+
+  .marketing-shell .site-footer-brand-row {
+    grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 1.75fr);
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+
+  /* Contact + 3 link columns — equal rhythm */
+  .marketing-shell .site-footer-menus {
+    grid-template-columns: minmax(14rem, 1.15fr) repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.75rem;
+  }
+}
+
+.marketing-shell .site-footer-badges {
+  gap: 0.65rem;
+}
+
+.marketing-shell .site-footer-badge-link {
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.45);
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.marketing-shell a.site-footer-badge-link:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.marketing-shell .site-footer-badge-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.4rem;
+  color: var(--mkt-gold);
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+.marketing-shell .site-footer-badge-copy strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f1f5f9;
+}
+
+.marketing-shell .site-footer-badge-copy span {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-menus {
+  gap: 1.5rem 1.25rem;
+}
+
+.marketing-shell .site-footer-col {
+  gap: 0.05rem;
+}
+
+.marketing-shell .site-footer-heading {
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--mkt-gold);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+}
+
+.marketing-shell .site-footer-col--contact .site-footer-heading {
+  margin-bottom: 0.65rem;
+}
+
+.marketing-shell .site-footer-links {
+  gap: 0.35rem;
+}
+
+.marketing-shell .site-footer-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.marketing-shell .site-footer-links a:hover {
+  color: var(--mkt-gold-light) !important;
+}
+
+.marketing-shell .site-footer-contact {
+  gap: 0.25rem;
+}
+
+.marketing-shell .site-footer-contact-company {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f1f5f9;
+}
+
+.marketing-shell .site-footer-contact-list {
+  gap: 0.7rem;
+}
+
+.marketing-shell .site-footer-contact-item {
+  gap: 0.65rem;
+}
+
+.marketing-shell .site-footer-contact-icon {
+  width: 1.2rem;
+  margin-top: 0.15rem;
+  color: var(--mkt-gold);
+}
+
+.marketing-shell .site-footer-contact-text {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-contact-address {
+  gap: 0.2rem;
+  max-width: 17rem;
+}
+
+.marketing-shell .site-footer-contact-support {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-contact a,
+.marketing-shell .site-footer-contact-text a {
+  color: #e2e8f0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.marketing-shell .site-footer-contact a:hover,
+.marketing-shell .site-footer-contact-text a:hover {
+  color: var(--mkt-gold) !important;
+}
+
+.marketing-shell .site-footer-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--mkt-navy-mid);
+}
+
+.marketing-shell .site-footer-bar .eteform-duns-inline {
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-bar .eteform-duns-inline-label {
+  opacity: 1;
+  color: inherit;
+}
+
+.marketing-shell .site-footer-bar .eteform-duns-inline-value {
+  color: #e2e8f0;
+}
+
+.marketing-shell .site-footer-bar .eteform-duns-inline-sep {
+  color: #64748b;
+  opacity: 0.75;
+}
+
+.marketing-shell .site-footer-bar-inner {
+  gap: 0.7rem;
+  padding-block: 0.9rem 1.05rem;
+  width: 100%;
+}
+
+.marketing-shell .site-footer-copy {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer-copy span:first-child {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.marketing-shell .site-footer-sep {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.marketing-shell .site-footer-bar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.marketing-shell .site-footer-bar-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.marketing-shell .site-footer-bar-legal a,
+.marketing-shell .site-footer-google-review {
+  min-height: 0;
+  padding-block: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: color 0.15s ease;
+}
+
+.marketing-shell .site-footer-bar-legal a:hover,
+.marketing-shell .site-footer-google-review:hover {
+  color: var(--mkt-gold) !important;
+}
+
+.marketing-shell .site-footer-social {
+  gap: 0.55rem;
+}
+
+.marketing-shell .site-footer-social-link {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 26, 0.45);
+  color: #e2e8f0;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.marketing-shell .site-footer-social-link--trustpilot,
+.marketing-shell .site-footer-social-link--label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.marketing-shell .site-footer-social-link--trustpilot svg {
+  color: var(--mkt-gold);
+}
+
+.marketing-shell .site-footer-social-link:hover {
+  color: var(--mkt-gold-light) !important;
+  border-color: rgba(201, 168, 76, 0.5);
+  background: rgba(201, 168, 76, 0.12);
+}
+
+.marketing-shell .footer-app-download {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.marketing-shell .footer-app-download--compact {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.marketing-shell .footer-app-download-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold);
+}
+
+.marketing-shell .footer-app-download-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.marketing-shell .footer-app-download--compact .footer-app-download-badges {
+  gap: 0.5rem;
+}
+
+.marketing-shell .footer-app-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 calc(50% - 0.4rem);
+  min-width: 9.5rem;
+  min-height: 3.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 26, 0.55);
+  color: #e2e8f0;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.marketing-shell .footer-app-download--compact .footer-app-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.7rem;
+  gap: 0.45rem;
+}
+
+.marketing-shell .footer-app-download--compact .footer-app-badge-kicker {
+  display: none;
+}
+
+.marketing-shell .footer-app-badge:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  background: rgba(201, 168, 76, 0.1);
+  color: #fff;
+}
+
+.marketing-shell .footer-app-badge-icon {
+  flex-shrink: 0;
+  color: var(--mkt-gold);
+}
+
+.marketing-shell .footer-app-badge-kicker {
+  display: block;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #94a3b8;
+}
+
+.marketing-shell .footer-app-badge-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f1f5f9;
+}
+
+.marketing-shell .site-footer a:focus-visible {
+  outline: 2px solid var(--mkt-gold);
+  outline-offset: 2px;
+}
+
+/* Kill legacy amber / blue / emerald leftovers inside marketing footer */
+.marketing-shell .site-footer .text-\[var\(--eteform-muted\)\] {
+  color: #94a3b8;
+}
+
+.marketing-shell .site-footer .font-bold,
+.marketing-shell .site-footer .text-\[var\(--eteform-gold\)\] {
+  color: var(--mkt-gold) !important;
+}
+
+.marketing-shell .cookie-bar {
+  background: rgba(15, 23, 42, 0.97);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.marketing-shell .cookie-bar a {
+  color: var(--mkt-gold);
+}
+
+/* About / contact / service page heroes → light with navy text */
+.marketing-shell .eteform-about-hero,
+.marketing-shell .eteform-contact-hero,
+.marketing-shell .eteform-svc-hero,
+.marketing-shell .eteform-act-hero,
+.marketing-shell .faq-explorer-hero {
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 0%, rgba(201, 168, 76, 0.1), transparent 55%),
+    linear-gradient(180deg, #fff, var(--mkt-muted));
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-about-kicker,
+.marketing-shell .eteform-contact-kicker,
+.marketing-shell .eteform-svc-kicker,
+.marketing-shell .eteform-act-kicker,
+.marketing-shell .eteform-activities-kicker {
+  color: var(--mkt-gold-dark);
+}
+
+.marketing-shell .eteform-about-hq-figure,
+.marketing-shell .eteform-contact-office-figure,
+.marketing-shell .eteform-svc-figure,
+.marketing-shell .eteform-act-figure,
+.marketing-shell .eteform-content-hero-media,
+.marketing-shell .eteform-content-figure {
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-lg);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .eteform-about-hq-caption,
+.marketing-shell .eteform-contact-office-caption,
+.marketing-shell .eteform-svc-caption,
+.marketing-shell .eteform-act-caption {
+  background: var(--mkt-muted);
+  border-top: 1px solid var(--mkt-border);
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-about-hq-caption strong,
+.marketing-shell .eteform-contact-office-caption strong,
+.marketing-shell .eteform-svc-caption strong,
+.marketing-shell .eteform-act-caption strong {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-about-hq-facts li,
+.marketing-shell .eteform-contact-office-facts li,
+.marketing-shell .eteform-about-stat,
+.marketing-shell .eteform-contact-fact,
+.marketing-shell .eteform-contact-channel,
+.marketing-shell .eteform-contact-links a,
+.marketing-shell .eteform-aside-panel,
+.marketing-shell .eteform-svc-aside,
+.marketing-shell .eteform-act-aside,
+.marketing-shell .eteform-svc-related-card,
+.marketing-shell .eteform-act-related-card,
+.marketing-shell .eteform-activities-item,
+.marketing-shell .eteform-contact-note,
+.marketing-shell .eteform-about-block--accent,
+.marketing-shell .eteform-svc-block--accent,
+.marketing-shell .eteform-activity-package,
+.marketing-shell .eteform-act-block--fit,
+.marketing-shell .eteform-act-block--nofit {
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-about-hq-aside h2,
+.marketing-shell .eteform-contact-office-aside h2,
+.marketing-shell .eteform-contact-section-head h2,
+.marketing-shell .eteform-about-block h2,
+.marketing-shell .eteform-contact-block h2,
+.marketing-shell .eteform-svc-block h2,
+.marketing-shell .eteform-act-block h2,
+.marketing-shell .eteform-act-block h3,
+.marketing-shell .eteform-svc-aside h2,
+.marketing-shell .eteform-act-aside h2,
+.marketing-shell .eteform-activities-section-title,
+.marketing-shell .eteform-geo-answer h2 {
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .eteform-about-stat-value,
+.marketing-shell .eteform-contact-fact-value,
+.marketing-shell .eteform-svc-price strong,
+.marketing-shell .eteform-svc-aside-price strong,
+.marketing-shell .eteform-act-price strong,
+.marketing-shell .eteform-act-aside-price strong,
+.marketing-shell .eteform-act-pkg-price,
+.marketing-shell .eteform-activities-item-meta strong {
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .eteform-contact-channel:hover,
+.marketing-shell .eteform-contact-links a:hover,
+.marketing-shell .eteform-svc-related-card:hover,
+.marketing-shell .eteform-act-related-card:hover,
+.marketing-shell .eteform-activities-item:hover {
+  border-color: var(--mkt-border-strong);
+  background: var(--mkt-card);
+  transform: translateY(-2px);
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-contact-channel--accent {
+  border-color: rgba(201, 168, 76, 0.4);
+  background: linear-gradient(160deg, rgba(201, 168, 76, 0.1), #fff);
+}
+
+.marketing-shell .eteform-contact-channel strong,
+.marketing-shell .eteform-contact-links strong {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-about-list li::before,
+.marketing-shell .eteform-contact-list li::before,
+.marketing-shell .eteform-svc-list li::before,
+.marketing-shell .eteform-svc-aside-list li::before,
+.marketing-shell .eteform-act-list li::before,
+.marketing-shell .eteform-act-aside-list li::before {
+  color: var(--mkt-green-dark);
+}
+
+.marketing-shell .eteform-svc-crumb a,
+.marketing-shell .eteform-act-crumb a,
+.marketing-shell .eteform-activities-note a,
+.marketing-shell .eteform-act-related-all,
+.marketing-shell .eteform-activities-chips a {
+  color: var(--mkt-green-dark);
+}
+
+.marketing-shell .eteform-activities-chips {
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-muted);
+}
+
+.marketing-shell .eteform-activities-chips a {
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .eteform-activities-hero {
+  border-bottom: 1px solid var(--mkt-border);
+  background: radial-gradient(
+    ellipse 60% 80% at 100% 0%,
+    rgba(201, 168, 76, 0.1),
+    transparent 55%
+  );
+}
+
+.marketing-shell .faq-stat {
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .faq-stat-value {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .faq-filter-btn {
+  border: 1px solid var(--mkt-border);
+  color: var(--mkt-secondary);
+  background: var(--mkt-card);
+}
+
+.marketing-shell .faq-filter-btn.is-active {
+  border-color: var(--mkt-green);
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--mkt-green-dark);
+}
+
+/* Auth pages — navy aside for on-dark logo; light form panel on mint canvas */
+.marketing-shell .eteform-auth-page {
+  background: var(--mkt-page);
+  color: var(--mkt-body);
+}
+
+.marketing-shell .eteform-auth-aside {
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(201, 168, 76, 0.16), transparent 55%),
+    linear-gradient(165deg, #0f172a 0%, #0a0e1a 100%);
+  color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(10, 14, 26, 0.18);
+}
+
+.marketing-shell .eteform-auth-aside .eteform-auth-aside-title {
+  color: #f8fafc;
+}
+
+.marketing-shell .eteform-auth-aside-lead,
+.marketing-shell .eteform-auth-aside-footer {
+  color: #94a3b8;
+}
+
+.marketing-shell .eteform-auth-aside-eyebrow {
+  color: #c9a84c;
+}
+
+.marketing-shell .eteform-auth-aside-footer a {
+  color: #e8d49a;
+}
+
+.marketing-shell .eteform-auth-aside .eteform-auth-benefits li {
+  color: #e2e8f0;
+}
+
+.marketing-shell .eteform-auth-aside .eteform-auth-check {
+  background: rgba(201, 168, 76, 0.18);
+  color: #e8d49a;
+}
+
+.marketing-shell .eteform-auth-panel {
+  background: var(--mkt-card);
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-lg);
+  color: var(--mkt-body);
+}
+
+.marketing-shell .eteform-auth-title {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-auth-eyebrow {
+  color: var(--mkt-gold-dark);
+  border-color: rgba(201, 168, 76, 0.35);
+  background: rgba(201, 168, 76, 0.12);
+}
+
+.marketing-shell .eteform-auth-links a,
+.marketing-shell .eteform-auth-links .link-gold {
+  color: var(--mkt-gold-dark) !important;
+}
+
+.marketing-shell .eteform-auth-alert--error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.marketing-shell .eteform-auth-alert--ok {
+  background: #fffbeb;
+  border-color: rgba(201, 168, 76, 0.4);
+  color: #92400e;
+}
+
+.marketing-shell a[href^="tel:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* Shared ContentHero — same light band as about/contact/service.
+   Reset globals/deferred `.eteform-page-hero { max-width: 42rem }` so the
+   band is full-bleed; copy stays on `.eteform-page-hero-inner` (72rem). */
+.marketing-shell .eteform-page-hero {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  margin-bottom: 0;
+  min-height: 0;
+  contain: none;
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 0%, rgba(201, 168, 76, 0.1), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
+  border-bottom: 1px solid var(--mkt-border);
+  padding: 3.5rem 0 3rem;
+}
+
+.marketing-shell .eteform-page-hero-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.marketing-shell .eteform-page-kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-dark);
+}
+
+.marketing-shell .eteform-page-title {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  color: var(--mkt-ink);
+  line-height: 1.2;
+}
+
+.marketing-shell .eteform-page-lead {
+  margin: 1rem 0 0;
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mkt-secondary);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-page-kicker {
+  letter-spacing: 0;
+}
+
+.marketing-shell .eteform-packages-page .card.is-featured {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.marketing-shell .eteform-packages-page .card .text-\[var\(--eteform-green\)\] {
+  color: #a8863a !important;
+}
+
+/* Packages comparison table — navy / gold, sticky feature column */
+.marketing-shell .eteform-packages-intro-copy {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 550;
+  line-height: 1.85;
+  color: var(--mkt-secondary, #475569);
+}
+
+.marketing-shell .eteform-packages-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--mkt-border, #e2e8f0);
+  border-radius: 1rem;
+  background: var(--mkt-card, #ffffff);
+  box-shadow: var(--mkt-shadow, 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.07));
+}
+
+.marketing-shell .eteform-packages-table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.marketing-shell .eteform-packages-table th,
+.marketing-shell .eteform-packages-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  vertical-align: middle;
+  color: #1e293b;
+}
+
+.marketing-shell .eteform-packages-table thead th[id] {
+  scroll-margin-top: 6rem;
+}
+
+.marketing-shell .eteform-packages-table thead th {
+  background: #0f172a;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-packages-table-feature {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  min-width: 11.5rem;
+  max-width: 14.5rem;
+  text-align: start !important;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 650;
+  box-shadow: 4px 0 10px rgba(15, 23, 42, 0.06);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-packages-table-feature {
+  box-shadow: -4px 0 10px rgba(15, 23, 42, 0.06);
+}
+
+.marketing-shell .eteform-packages-table thead .eteform-packages-table-feature {
+  background: #0f172a;
+  color: #f1f5f9;
+  z-index: 3;
+}
+
+.marketing-shell .eteform-packages-table-name {
+  display: block;
+  margin-inline: auto;
+  line-height: 1.35;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: #f1f5f9;
+}
+
+.marketing-shell .eteform-packages-table-price {
+  display: block;
+  margin-top: 0.35rem;
+  color: #e8d49a;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-packages-table-badge {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #c9a84c;
+}
+
+.marketing-shell .eteform-packages-table th.is-featured,
+.marketing-shell .eteform-packages-table td.is-featured {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.marketing-shell .eteform-packages-table thead th.is-featured {
+  background: #1e293b;
+  box-shadow: inset 0 -3px 0 #c9a84c;
+}
+
+.marketing-shell .eteform-packages-table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+.marketing-shell .eteform-packages-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+.marketing-shell .eteform-packages-table tbody tr:nth-child(odd) .eteform-packages-table-feature {
+  background: #ffffff;
+}
+.marketing-shell .eteform-packages-table tbody tr:nth-child(even) .eteform-packages-table-feature {
+  background: #f8fafc;
+}
+.marketing-shell .eteform-packages-table tbody tr:nth-child(odd) td.is-featured {
+  background: rgba(201, 168, 76, 0.08);
+}
+.marketing-shell .eteform-packages-table tbody tr:nth-child(even) td.is-featured {
+  background: rgba(201, 168, 76, 0.14);
+}
+
+.marketing-shell .eteform-packages-table-yes {
+  color: #a8863a;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.marketing-shell .eteform-packages-table-no {
+  color: var(--mkt-secondary, #64748b);
+  opacity: 0.7;
+}
+
+.marketing-shell .eteform-packages-table-ch td {
+  font-size: 0.8125rem;
+  color: var(--mkt-secondary, #64748b);
+}
+
+.marketing-shell .eteform-packages-table-cta td,
+.marketing-shell .eteform-packages-table-cta th {
+  border-bottom: none;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.marketing-shell .eteform-packages-table-btn {
+  display: inline-flex;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  min-height: 2.5rem;
+}
+
+.marketing-shell .prose-guide h2,
+.marketing-shell .prose-guide h3 {
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .faq-cat-title,
+.marketing-shell [class*="faq"] .text-\[var\(--eteform-gold-light\)\],
+.marketing-shell .eteform-page .text-\[var\(--eteform-gold-light\)\] {
+  color: var(--mkt-ink);
+}
+
+/* Money/content pages: dark navy leftover cards → light mint */
+.marketing-shell .eteform-page [class*="bg-[rgba(19,34,56"] {
+  background: var(--mkt-card) !important;
+  color: var(--mkt-ink) !important;
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-page a[class*="bg-[rgba(19,34,56"] {
+  color: var(--mkt-ink) !important;
+}
+
+/* Fallback 70rem rail when .eteform-page-body is missing */
+.marketing-shell .eteform-page:not(:has(.eteform-page-body)) > *:not(.eteform-page-hero):not(script) {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.marketing-shell .eteform-guide-card,
+.marketing-shell .eteform-store-card {
+  background: var(--mkt-card);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius);
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-guide-media,
+.marketing-shell .eteform-store-media {
+  background: var(--mkt-muted);
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-section--navy {
+  background: linear-gradient(160deg, var(--mkt-navy) 0%, var(--mkt-navy-deep) 100%);
+  color: #e2e8f0;
+}
+
+.marketing-shell .eteform-section--navy h2,
+.marketing-shell .eteform-section--navy .eteform-h2 {
+  color: #fff;
+}
+
+.marketing-shell .eteform-section--navy p {
+  color: #cbd5e1;
+}
+
+.marketing-shell .eteform-section--navy .btn-gold {
+  background: linear-gradient(
+    135deg,
+    var(--mkt-gold) 0%,
+    var(--mkt-gold-light) 100%
+  ) !important;
+  border-color: transparent !important;
+  color: var(--mkt-navy) !important;
+}
+
+.marketing-shell .eteform-section--navy .btn-gold:hover {
+  background: var(--mkt-gold-dark) !important;
+  color: #fff !important;
+}
+
+.marketing-shell .eteform-section--navy .btn-outline-gold {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.marketing-shell .eteform-section--navy.home-from-country .home-from-country-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--mkt-gold);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.marketing-shell .home-from-country .eteform-h2 {
+  margin-bottom: 0.5rem;
+}
+
+.marketing-shell .home-from-country-search {
+  position: relative;
+  max-width: 28rem;
+  margin: 1.25rem 0 0;
+}
+
+.marketing-shell .home-from-country-search input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+}
+
+.marketing-shell .home-from-country-search input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.marketing-shell .home-from-country-empty {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.marketing-shell .home-from-country-results {
+  position: absolute;
+  z-index: 30;
+  inset-inline: 0;
+  top: calc(100% + 0.35rem);
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0.75rem;
+  background: var(--mkt-navy-deep);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.marketing-shell .home-from-country-results a {
+  display: block;
+  border-radius: 0.5rem;
+  color: #fff;
+  padding: 0.65rem 0.75rem;
+  text-decoration: none;
+}
+
+.marketing-shell .home-from-country-results a:hover,
+.marketing-shell .home-from-country-results a.is-active,
+.marketing-shell .home-from-country-results a:focus-visible,
+.marketing-shell .home-from-country-results button:hover,
+.marketing-shell .home-from-country-results button.is-active,
+.marketing-shell .home-from-country-results button:focus-visible {
+  background: rgba(201, 168, 76, 0.18);
+  color: #fff;
+}
+
+.marketing-shell .home-from-country-results button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  border-radius: 0.5rem;
+  color: #fff;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+}
+
+.marketing-shell .home-from-country .home-country-docs-wrap {
+  margin-top: 1.25rem;
+  color: #fff;
+}
+
+.marketing-shell .home-from-country .home-country-docs-wrap label {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 24rem;
+  font-weight: 600;
+}
+
+.marketing-shell .home-from-country .home-country-docs-wrap select {
+  color: #0f172a;
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.marketing-shell .home-from-country .home-country-docs h3,
+.marketing-shell .home-from-country .home-country-docs p {
+  color: #fff;
+}
+
+.marketing-shell .home-country-docs h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.marketing-shell .home-country-docs ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.marketing-shell .home-country-docs-wrap .btn {
+  margin-top: 1rem;
+}
+
+/* Soft light polish for wizard chrome inside marketing (no form logic) */
+.marketing-shell .eteform-wizard-shell,
+.marketing-shell .eteform-wizard,
+.marketing-shell .eteform-wizard-page {
+  color: var(--mkt-body);
+}
+
+.marketing-shell .eteform-wizard-page-title {
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .eteform-wizard-page-lead,
+.marketing-shell .eteform-wizard-note,
+.marketing-shell .eteform-wizard-name-hint {
+  color: var(--mkt-secondary) !important;
+}
+
+.marketing-shell .eteform-wizard-step-title,
+.marketing-shell .eteform-wizard h2,
+.marketing-shell .eteform-wizard h3,
+.marketing-shell .eteform-wizard-card h2,
+.marketing-shell .eteform-wizard-card h3 {
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .eteform-wizard-card.card {
+  background: #ffffff !important;
+  border: 1px solid var(--mkt-border) !important;
+  color: var(--mkt-body) !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.marketing-shell .eteform-wizard-progress-label {
+  color: var(--mkt-secondary) !important;
+  opacity: 1;
+}
+
+.marketing-shell .eteform-wizard-progress-item.is-active .eteform-wizard-progress-label,
+.marketing-shell .eteform-wizard-progress-item.active .eteform-wizard-progress-label {
+  color: var(--mkt-gold-link) !important;
+}
+
+/* Order page already has ContentHero — hide duplicate wizard page title */
+.marketing-shell .eteform-page-body .eteform-wizard-hero {
+  display: none;
+}
+
+/* Step 8 — payment / review (light mint + gold) */
+.marketing-shell .eteform-wizard-payment-section,
+.marketing-shell .eteform-wizard-review-summary {
+  background: var(--mkt-muted) !important;
+  border-color: var(--mkt-border) !important;
+}
+
+.marketing-shell .eteform-kyc-notice {
+  background: rgba(201, 168, 76, 0.08) !important;
+  border-color: rgba(201, 168, 76, 0.28) !important;
+  color: var(--mkt-secondary) !important;
+}
+
+.marketing-shell .eteform-wizard-payment-notice {
+  color: var(--mkt-muted-text) !important;
+}
+
+.marketing-shell .eteform-wizard-review-dl dt {
+  color: var(--mkt-gold-dark) !important;
+}
+
+.marketing-shell .eteform-wizard-review-dl dd,
+.marketing-shell .eteform-wizard-payment-name,
+.marketing-shell .eteform-wizard-payment-cost-list {
+  color: var(--mkt-body) !important;
+}
+
+.marketing-shell .eteform-wizard-payment-lead,
+.marketing-shell .eteform-wizard-payment-checklist {
+  color: var(--mkt-secondary) !important;
+}
+
+/* —— Mint-style navy sticky header —— */
+.marketing-shell .header {
+  background: #0a0e1a !important;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 1px 0 rgba(10, 14, 26, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.marketing-shell .nav-link {
+  color: rgba(241, 245, 249, 0.88) !important;
+  min-height: 40px;
+}
+
+.marketing-shell .nav-link:hover,
+.marketing-shell .nav-link.active {
+  color: #e8d49a !important;
+}
+
+.marketing-shell .navbar-toggler {
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #c9a84c;
+  border-radius: 10px;
+}
+
+.marketing-shell .eteform-nav-login {
+  color: rgba(241, 245, 249, 0.85) !important;
+}
+
+.marketing-shell .eteform-nav-cta {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8d49a 100%) !important;
+  color: #0a0e1a !important;
+  border: none !important;
+  border-radius: 12px;
+  min-height: 40px;
+  font-weight: 700;
+}
+
+@media (min-width: 1200px) {
+  .marketing-shell .eteform-nav-cta {
+    min-height: 0;
+  }
+}
+
+.marketing-shell .eteform-nav-cta:hover {
+  background: #a8863a !important;
+  color: #ffffff !important;
+}
+
+.marketing-shell .eteform-lang-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f1f5f9 !important;
+  border-radius: 8px;
+}
+
+.marketing-shell .eteform-lang-btn:hover {
+  color: #e8d49a !important;
+  border-color: #c9a84c !important;
+}
+
+.marketing-shell .eteform-lang-menu__panel {
+  background: #fff !important;
+  color: #0f172a !important;
+}
+
+.marketing-shell .eteform-lang-menu__panel a,
+.marketing-shell .eteform-lang-menu__label,
+.marketing-shell .eteform-lang-menu__empty,
+.marketing-shell .eteform-lang-menu__search input {
+  color: #0f172a;
+}
+
+.marketing-shell .eteform-lang-menu__label,
+.marketing-shell .eteform-lang-menu__empty {
+  color: #64748b;
+}
+
+.marketing-shell .eteform-lang-menu__panel a:hover,
+.marketing-shell .eteform-lang-menu__panel a:focus-visible {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.marketing-shell .eteform-lang-menu__panel a.is-current {
+  background: #f8f1dc !important;
+  color: #0f172a !important;
+}
+
+/* Desktop floating menus: white panel + dark text */
+@media (min-width: 992px) {
+  .marketing-shell .dropdown-menu {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    border-radius: 12px;
+    color: #1e293b;
+  }
+
+  .marketing-shell .dropdown-item {
+    color: #1e293b;
+  }
+
+  .marketing-shell .dropdown-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+/* Mobile accordion lives inside the dark sticky header — must stay light-on-dark */
+@media (max-width: 991.98px) {
+  .marketing-shell .header .dropdown-menu,
+  .marketing-shell .eteform-main-nav .dropdown-menu {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(201, 168, 76, 0.22) !important;
+    box-shadow: none !important;
+    color: #f1f5f9 !important;
+    border-radius: 10px;
+    margin: 0.2rem 0 0.45rem;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .marketing-shell .header .dropdown-item,
+  .marketing-shell .eteform-main-nav .dropdown-item {
+    color: #f1f5f9 !important;
+  }
+
+  .marketing-shell .header .dropdown-item:hover,
+  .marketing-shell .header .dropdown-item:active,
+  .marketing-shell .eteform-main-nav .dropdown-item:hover,
+  .marketing-shell .eteform-main-nav .dropdown-item:active {
+    background: rgba(201, 168, 76, 0.16) !important;
+    color: #fff !important;
+  }
+
+  .marketing-shell .header .eteform-cf-sub,
+  .marketing-shell .eteform-main-nav .eteform-cf-sub {
+    color: rgba(241, 245, 249, 0.7) !important;
+  }
+
+  .marketing-shell .header .eteform-activities-dd-label,
+  .marketing-shell .eteform-main-nav .eteform-activities-dd-label {
+    color: #e8d49a !important;
+  }
+
+  .marketing-shell .header .eteform-dropdown-heading,
+  .marketing-shell .eteform-main-nav .eteform-dropdown-heading {
+    color: #e8d49a !important;
+  }
+}
+
+.marketing-shell .eteform-acsp-banner {
+  background: #0a0e1a;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.28);
+  color: #94a3b8;
+}
+
+.marketing-shell .eteform-acsp-banner strong {
+  color: #fff;
+}
+
+.marketing-shell .eteform-acsp-check {
+  color: #c9a84c;
+}
+
+.marketing-shell .eteform-acsp-banner a {
+  color: #e8d49a;
+}
+
+/* —— Mint homepage hero (copy + search console) —— */
+.marketing-shell .eteform-hero--mint {
+  text-align: start;
+  min-height: 0;
+}
+
+.marketing-shell .eteform-hero--mint .eteform-hero-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem 3.5rem;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "copy"
+    "search"
+    "aside";
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-hero--mint .eteform-hero-inner {
+    padding-block: 4rem 4.5rem;
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-shell .eteform-hero--mint .eteform-hero-inner {
+    grid-template-columns: minmax(0, 1.12fr) minmax(22.5rem, 0.88fr);
+    grid-template-areas:
+      "copy search"
+      "aside search";
+    gap: 1.35rem 3rem;
+    align-items: start;
+    padding-block: 4.75rem 5.25rem;
+  }
+
+  .marketing-shell .eteform-hero--mint .eteform-hero-search {
+    align-self: center;
+  }
+}
+
+.marketing-shell .eteform-hero-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-hero-search {
+  grid-area: search;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-hero-aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-hero--mint h1 {
+  text-align: start;
+  margin: 1rem 0 0;
+  font-size: clamp(1.35rem, 1.7vw + 0.7rem, 2.2rem);
+  line-height: 1.28;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .marketing-shell .eteform-hero--mint h1 {
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+html[dir="rtl"] .marketing-shell .eteform-hero--mint h1 {
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.marketing-shell .eteform-hero--mint .eteform-hero-lead {
+  text-align: start;
+  margin: 0.9rem 0 0;
+  max-width: 36rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #f8fafc;
+  white-space: pre-line;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-hero--mint .eteform-hero-lead {
+  text-align: start;
+  line-height: 1.9;
+  max-width: 38rem;
+}
+
+.marketing-shell .eteform-hero-search-row {
+  margin-top: 0;
+  width: 100%;
+}
+
+.marketing-shell .eteform-hero-rating-line {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.65);
+}
+
+.marketing-shell .eteform-hero-rating-line strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-hero-rating-line .stars {
+  color: #e8d49a;
+  letter-spacing: 0.08em;
+}
+
+.marketing-shell .eteform-hero-search-pair {
+  display: contents;
+}
+
+.marketing-shell .eteform-hero-search {
+  min-width: 0;
+}
+
+.marketing-shell .eteform-hero-aside .eteform-hero-checks {
+  margin-top: 0;
+}
+
+.marketing-shell .eteform-hero-trust {
+  display: contents;
+}
+
+.marketing-shell .eteform-hero-checks {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 38rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+}
+
+.marketing-shell .eteform-hero-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.55);
+  white-space: normal;
+  text-align: start;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-hero-checks li {
+  line-height: 1.55;
+}
+
+.marketing-shell .eteform-hero-support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-hero-support-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.marketing-shell .eteform-hero-support select {
+  max-width: 16rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.marketing-shell .eteform-hero-checks .check {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.28);
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  color: #f5e6b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.marketing-shell .eteform-hero--mint .eteform-hero-search {
+  margin-top: 0;
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
+}
+
+.marketing-shell .eteform-hero--mint .eteform-company-search {
+  text-align: start;
+  min-height: 0;
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow:
+    0 18px 48px rgba(2, 6, 23, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  padding: 1.35rem 1.4rem 1.25rem;
+}
+
+.marketing-shell .eteform-hero-ctas {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.7rem 0.8rem;
+  align-self: stretch;
+}
+
+.marketing-shell .eteform-hero-rating {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.4rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  max-width: 38rem;
+  text-align: start;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.65);
+}
+
+.marketing-shell .eteform-hero-rating p {
+  margin: 0;
+}
+
+.marketing-shell .eteform-hero-rating strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-hero-rating .stars {
+  color: #e8d49a;
+  letter-spacing: 0.08em;
+}
+
+.marketing-shell .eteform-hero--mint .eteform-hero-legal {
+  margin-top: 0;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Comparison strip (Mint DIY vs us) */
+.marketing-shell .eteform-compare-mint {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .marketing-shell .eteform-compare-mint {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3rem;
+  }
+}
+
+.marketing-shell .eteform-compare-mint-title {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  color: var(--mkt-ink);
+  font-weight: 800;
+}
+
+/* Keep first sentence on one line (AR/EN); allow wrap only on tiny phones */
+.marketing-shell .eteform-compare-mint-title-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .marketing-shell .eteform-compare-mint-title-line {
+    white-space: normal;
+  }
+}
+
+.marketing-shell .eteform-compare-mint-title mark {
+  background: rgba(201, 168, 76, 0.28);
+  color: inherit;
+  padding: 0 0.2em;
+  border-radius: 4px;
+}
+
+.marketing-shell .eteform-compare-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .marketing-shell .eteform-compare-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.marketing-shell .eteform-compare-card {
+  background: #fff;
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  padding: 1.35rem 1.25rem;
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-compare-card--accent {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-compare-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.85rem;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-compare-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-compare-card li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-compare-card .ico {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-compare-card .ico-no {
+  color: #94a3b8;
+}
+
+.marketing-shell .eteform-compare-card .ico-yes {
+  color: #a8863a;
+}
+
+/* Company search Mint polish */
+.marketing-shell .eteform-company-search--hero {
+  padding: 1.35rem 1.4rem 1.25rem;
+  width: 100%;
+  min-height: 0;
+}
+
+.marketing-shell .eteform-hero .eteform-company-search__results {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  background: #fff;
+  box-shadow: none;
+}
+
+.marketing-shell .eteform-company-search-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background: rgba(201, 168, 76, 0.1);
+  color: #7a6230;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.marketing-shell .eteform-company-search-flag {
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.marketing-shell .eteform-company-search-form {
+  margin-top: 0.95rem;
+}
+
+.marketing-shell .eteform-company-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.marketing-shell .eteform-company-search-console {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3.5rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.85rem;
+  border-radius: 14px;
+  border: 1.5px solid #d7dee8;
+  background: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.marketing-shell .eteform-company-search-console:focus-within {
+  border-color: #a8863a;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgba(201, 168, 76, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.marketing-shell .eteform-company-search-ico {
+  display: inline-flex;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.marketing-shell .eteform-company-search-console .eteform-company-search-input-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.marketing-shell .eteform-company-search-console .eteform-company-search-input {
+  min-height: 2.6rem;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 0.45rem 2rem 0.45rem 0.15rem;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.marketing-shell .eteform-company-search-console .eteform-company-search-input:focus {
+  box-shadow: none !important;
+}
+
+.marketing-shell .eteform-company-search-console .eteform-company-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: auto;
+  min-width: 8.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.05rem;
+  border-radius: 11px;
+  font-size: 0.9rem;
+}
+
+.marketing-shell .eteform-company-search-spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: eteform-search-spin 0.7s linear infinite;
+}
+
+@keyframes eteform-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 540px) {
+  .marketing-shell .eteform-company-search-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.marketing-shell .eteform-company-search-input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.marketing-shell .eteform-company-search-input-wrap .eteform-company-search-input {
+  padding-inline-end: 2.25rem;
+}
+
+.marketing-shell .eteform-company-search-input-wrap .eteform-company-search-clear {
+  position: absolute;
+  inset-inline-end: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.85rem;
+  height: 1.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #64748b;
+}
+
+.marketing-shell .eteform-company-search-console .eteform-company-search-clear {
+  inset-inline-end: 0.15rem;
+}
+
+.marketing-shell .eteform-company-search-field {
+  flex: 1 1 14rem;
+  min-width: 0;
+  position: relative;
+}
+
+.marketing-shell .eteform-company-search-input {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  padding: 0.75rem 1rem;
+  font-size: 0.975rem;
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.marketing-shell .eteform-company-search-input::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 500;
+}
+
+.marketing-shell .eteform-company-search-input:focus {
+  outline: none;
+  border-color: #a8863a;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.25);
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.marketing-shell .eteform-company-search-btn {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 50px;
+}
+
+@media (min-width: 540px) {
+  .marketing-shell .eteform-company-search-btn {
+    width: auto;
+    min-width: 8.75rem;
+  }
+}
+
+.marketing-shell .eteform-company-search-trust {
+  margin-top: 0.95rem;
+  justify-content: flex-start;
+  gap: 0.55rem 0.75rem;
+}
+
+.marketing-shell .eteform-company-search-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-company-search-dot,
+.marketing-shell .eteform-company-search-pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #047857;
+}
+
+.marketing-shell .eteform-company-search-pulse {
+  background: #c9a84c;
+  box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.55);
+  animation: eteform-search-pulse 1.8s ease-out infinite;
+}
+
+@keyframes eteform-search-pulse {
+  70% {
+    box-shadow: 0 0 0 6px rgba(201, 168, 76, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0);
+  }
+}
+
+.marketing-shell .eteform-ch-available {
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #8a6f2e;
+}
+
+/* —— About page (Mint polish; scoped, additive) —— */
+.marketing-shell .eteform-about-hero {
+  background:
+    radial-gradient(
+      ellipse 65% 70% at 85% 0%,
+      rgba(201, 168, 76, 0.12),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff 0%, var(--mkt-page) 100%);
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-about-hero-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 4rem 1.5rem 3.25rem;
+}
+
+.marketing-shell .eteform-about-kicker {
+  color: var(--mkt-gold-dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-about-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-about-title {
+  margin-top: 0.85rem;
+  max-width: 28rem;
+  color: var(--mkt-ink);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.marketing-shell .eteform-about-lead {
+  margin-top: 1.15rem;
+  max-width: 40rem;
+  color: var(--mkt-body);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.marketing-shell .eteform-about-hero-actions {
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.marketing-shell .eteform-about-stats {
+  padding: 0 1.5rem 0.5rem;
+  margin-top: -1.25rem;
+}
+
+.marketing-shell .eteform-about-stats-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  gap: 1rem;
+}
+
+.marketing-shell .eteform-about-stat {
+  padding: 1.25rem 1.1rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  text-align: start;
+}
+
+.marketing-shell .eteform-about-stat-value {
+  color: var(--mkt-ink) !important;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.marketing-shell .eteform-about-stat-label {
+  margin-top: 0.45rem;
+  color: var(--mkt-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.marketing-shell .eteform-about-hq {
+  padding: 3.5rem 1.5rem 1.5rem;
+}
+
+.marketing-shell .eteform-about-hq-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  gap: 2.25rem;
+}
+
+.marketing-shell .eteform-about-hq-figure {
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow-lg);
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-about-hq-caption {
+  background: var(--mkt-muted);
+  border-top: 1px solid var(--mkt-border);
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-about-hq-caption strong {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-about-section-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mkt-gold-dark);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-about-section-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-about-hq-aside h2,
+.marketing-shell .eteform-about-block h2 {
+  color: var(--mkt-ink) !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.marketing-shell .eteform-about-hq-aside > p,
+.marketing-shell .eteform-about-block p {
+  color: var(--mkt-body);
+  line-height: 1.85;
+}
+
+.marketing-shell .eteform-about-hq-facts {
+  margin-top: 1.75rem;
+  gap: 0.85rem;
+}
+
+.marketing-shell .eteform-about-hq-facts li {
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  border-radius: var(--mkt-radius-sm);
+  padding: 0.95rem 1.05rem;
+}
+
+.marketing-shell .eteform-about-hq-facts span {
+  color: var(--mkt-muted-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.marketing-shell .eteform-about-hq-facts strong {
+  color: var(--mkt-ink);
+  font-size: 0.95rem;
+}
+
+.marketing-shell .eteform-about-hq-link {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-about-body {
+  padding: 2.5rem 0 5rem;
+  background: var(--mkt-page);
+}
+
+.marketing-shell .eteform-about-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0 1.5rem;
+}
+
+.marketing-shell .eteform-about-block {
+  margin-top: 3rem;
+  max-width: 44rem;
+}
+
+.marketing-shell .eteform-about-block--accent {
+  max-width: none;
+  margin-top: 3rem;
+  padding: 1.75rem 1.6rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  background: linear-gradient(
+    160deg,
+    rgba(201, 168, 76, 0.08),
+    var(--mkt-card) 55%
+  );
+  box-shadow: var(--mkt-shadow);
+}
+
+.marketing-shell .eteform-about-list {
+  margin-top: 1.15rem;
+  gap: 0.8rem;
+}
+
+.marketing-shell .eteform-about-list li {
+  color: var(--mkt-body);
+  line-height: 1.75;
+  padding-inline-start: 1.5rem;
+}
+
+.marketing-shell .eteform-about-list li::before {
+  color: var(--mkt-gold-dark);
+  font-weight: 800;
+}
+
+.marketing-shell .eteform-about-inline-cta {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
+}
+
+.marketing-shell .eteform-about-split {
+  margin-top: 1rem;
+  gap: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .marketing-shell .eteform-about-split {
+    gap: 2.5rem;
+  }
+
+  .marketing-shell .eteform-about-split .eteform-about-block {
+    max-width: none;
+    margin-top: 3rem;
+    padding: 1.75rem 1.6rem;
+    border: 1px solid var(--mkt-border);
+    border-radius: var(--mkt-radius-lg);
+    background: var(--mkt-card);
+    box-shadow: var(--mkt-shadow);
+  }
+}
+
+.marketing-shell .eteform-about-banner {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.85rem 1.75rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background:
+    radial-gradient(
+      ellipse 50% 80% at 100% 0%,
+      rgba(201, 168, 76, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(135deg, var(--mkt-navy) 0%, var(--mkt-navy-mid) 100%);
+  color: #e2e8f0;
+  box-shadow: var(--mkt-shadow-lg);
+}
+
+.marketing-shell .eteform-about-banner-copy {
+  flex: 1 1 18rem;
+  max-width: 40rem;
+}
+
+.marketing-shell .eteform-about-banner h2 {
+  margin: 0;
+  color: #fff !important;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.marketing-shell .eteform-about-banner p {
+  margin: 0.65rem 0 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.marketing-shell .eteform-about-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.marketing-shell .eteform-about-banner .btn-outline-gold {
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  color: #fff !important;
+}
+
+.marketing-shell .eteform-about-banner .btn-outline-gold:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--mkt-gold) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 640px) {
+  .marketing-shell .eteform-about-hero-inner {
+    padding: 3rem 1.25rem 2.5rem;
+  }
+
+  .marketing-shell .eteform-about-stats {
+    margin-top: 0;
+    padding-top: 1rem;
+  }
+
+  .marketing-shell .eteform-about-hq {
+    padding-top: 2.5rem;
+  }
+}
+
+/* —— Homepage markets / regions marquee —— */
+.marketing-shell .eteform-regions {
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-regions-copy {
+  text-align: center;
+}
+
+.marketing-shell .eteform-regions-copy .eteform-h2 {
+  margin-inline: auto;
+  max-width: 28rem;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-regions-intro {
+  margin-top: 0.35rem;
+  margin-inline: auto;
+  max-width: 44rem;
+  text-align: center;
+}
+
+.marketing-shell .eteform-regions-lead {
+  margin: 1.15rem auto 0;
+  max-width: 42rem;
+  color: var(--mkt-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.marketing-shell .eteform-regions-body {
+  margin: 1.05rem auto 0;
+  max-width: 42rem;
+  color: var(--mkt-secondary);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+html[dir="rtl"] .marketing-shell .eteform-regions-lead,
+html[dir="rtl"] .marketing-shell .eteform-regions-body {
+  line-height: 1.95;
+  font-weight: 500;
+}
+
+.marketing-shell .eteform-regions-marquee {
+  position: relative;
+  margin-top: 1.75rem;
+  padding-block: 1.15rem;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 26, 0.03) 0%,
+    rgba(201, 168, 76, 0.06) 50%,
+    rgba(10, 14, 26, 0.03) 100%
+  );
+  border-block: 1px solid var(--mkt-border);
+  /* Isolate from page RTL: wide overflow tracks otherwise park off-screen */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.marketing-shell .eteform-regions-viewport {
+  overflow: hidden;
+  width: 100%;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+}
+
+.marketing-shell .eteform-regions-fade {
+  display: none;
+}
+
+.marketing-shell .eteform-regions-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  gap: 0.75rem;
+  direction: ltr; /* keep loop math stable; chip text uses locale dir */
+  will-change: transform;
+  animation: eteform-regions-scroll 55s linear infinite;
+}
+
+.marketing-shell .eteform-regions-marquee:hover .eteform-regions-track {
+  animation-play-state: paused;
+}
+
+.marketing-shell .eteform-regions-set {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
+  list-style: none;
+}
+
+.marketing-shell .eteform-regions-item {
+  flex: 0 0 auto;
+}
+
+.marketing-shell .eteform-regions-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 10.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.marketing-shell .eteform-regions-chip:hover {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: var(--mkt-shadow-lg);
+  transform: translateY(-1px);
+}
+
+.marketing-shell .eteform-regions-chip:focus-visible {
+  outline: 2px solid var(--mkt-gold);
+  outline-offset: 2px;
+}
+
+.marketing-shell .eteform-regions-flag {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 1.5rem;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-muted);
+}
+
+.marketing-shell .eteform-regions-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  text-align: start;
+}
+
+.marketing-shell .eteform-regions-name {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--mkt-ink);
+  line-height: 1.35;
+}
+
+.marketing-shell .eteform-regions-caption {
+  font-size: 0.75rem;
+  color: var(--mkt-muted-text);
+  line-height: 1.35;
+}
+
+.marketing-shell .eteform-regions-note {
+  margin: 1.25rem auto 0;
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--mkt-secondary);
+  text-align: center;
+}
+
+/* Scroll opposite way for RTL pages; layout stays LTR so track stays on-screen */
+html[dir="rtl"] .marketing-shell .eteform-regions-track {
+  animation-name: eteform-regions-scroll-rtl;
+}
+
+@keyframes eteform-regions-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes eteform-regions-scroll-rtl {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .eteform-regions-viewport {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marketing-shell .eteform-regions-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 0.75rem;
+    padding-inline: 1.5rem;
+  }
+
+  .marketing-shell .eteform-regions-set:last-child {
+    display: none;
+  }
+
+  .marketing-shell .eteform-regions-set {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-inline: 0;
+    row-gap: 0.65rem;
+  }
+}
+
+/* Homepage — UAE free-zone partner logo marquee (single horizontal row) */
+.marketing-shell .eteform-fz-partners {
+  position: relative;
+  padding-block: 1.75rem 1.35rem;
+  background:
+    radial-gradient(ellipse 80% 120% at 50% 0%, rgba(201, 168, 76, 0.08), transparent 55%),
+    linear-gradient(180deg, #f7f8fa 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--mkt-border);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.marketing-shell .eteform-fz-partners-inner {
+  width: min(70rem, calc(100% - 2rem));
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 1.1rem;
+}
+
+.marketing-shell .eteform-fz-partners-kicker {
+  margin: 0;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-fz-partners-lead {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--mkt-secondary);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.marketing-shell .eteform-fz-partners-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-fz-partners-viewport {
+  overflow: hidden;
+  width: 100%;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2.5rem,
+    #000 calc(100% - 2.5rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2.5rem,
+    #000 calc(100% - 2.5rem),
+    transparent 100%
+  );
+}
+
+.marketing-shell .eteform-fz-partners-track {
+  display: flex;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  align-items: center;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  gap: 0;
+  direction: ltr;
+  flex-shrink: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  /* Match proof ticker: always scroll; reduced-motion only slows it */
+  animation: eteform-fz-partners-scroll 28s linear infinite !important;
+}
+
+.marketing-shell .eteform-fz-partners-marquee:hover .eteform-fz-partners-track {
+  animation-play-state: paused;
+}
+
+.marketing-shell .eteform-fz-partners-set {
+  display: flex;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  list-style: none;
+  width: max-content;
+}
+
+.marketing-shell .eteform-fz-partners-item {
+  flex: 0 0 auto;
+}
+
+.marketing-shell .eteform-fz-partners-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.75rem;
+  height: 4rem;
+  padding: 0.45rem 0.85rem;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.marketing-shell .eteform-fz-partners-logo img {
+  display: block;
+  width: auto;
+  max-width: 8.25rem;
+  max-height: 2.75rem;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  transition: opacity 0.25s ease;
+}
+
+.marketing-shell .eteform-fz-partners-logo:hover img {
+  opacity: 1;
+}
+
+.marketing-shell .eteform-fz-partners-logo:focus-visible {
+  outline: 2px solid var(--mkt-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes eteform-fz-partners-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep a slow continuous scroll (same pattern as .eteform-proof-track) */
+  .marketing-shell .eteform-fz-partners-track {
+    animation: eteform-fz-partners-scroll 70s linear infinite !important;
+  }
+}
+
+/* Homepage — official accreditations (اعتماد من) */
+.marketing-shell .eteform-accreditations {
+  padding-block: 1.85rem 1.65rem;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f4f6f8 55%, #ffffff 100%);
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.marketing-shell .eteform-accreditations-inner {
+  width: min(70rem, calc(100% - 2rem));
+  margin-inline: auto;
+  text-align: center;
+}
+
+.marketing-shell .eteform-accreditations-kicker {
+  margin: 0;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .eteform-accreditations-lead {
+  margin: 0.4rem auto 1.35rem;
+  max-width: 40rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--mkt-secondary);
+}
+
+.marketing-shell .eteform-accreditations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marketing-shell .eteform-accreditations-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 100%;
+  padding: 1rem 0.65rem 1.05rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.marketing-shell .eteform-accreditations-link:hover {
+  transform: translateY(-2px);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.marketing-shell .eteform-accreditations-link:focus-visible {
+  outline: 2px solid var(--mkt-gold);
+  outline-offset: 2px;
+}
+
+.marketing-shell .eteform-accreditations-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 4.25rem;
+}
+
+.marketing-shell .eteform-accreditations-logo-wrap img {
+  display: block;
+  width: auto;
+  max-width: 9.5rem;
+  max-height: 3.5rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.marketing-shell .eteform-accreditations-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mkt-ink);
+  line-height: 1.25;
+}
+
+.marketing-shell .eteform-accreditations-caption {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--mkt-secondary);
+  max-width: 12.5rem;
+}
+
+@media (max-width: 820px) {
+  .marketing-shell .eteform-accreditations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .marketing-shell .eteform-accreditations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Light heroes for glossary / PVO / credentials (avoid dark navy + shell dark ink clash) */
+.marketing-shell .glossary-hub-hero,
+.marketing-shell .glossary-term-hero,
+.marketing-shell .pvo-hero,
+.marketing-shell .eteform-cred-page-hero {
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 0%, rgba(201, 168, 76, 0.1), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, var(--mkt-muted) 100%);
+  border-bottom: 1px solid var(--mkt-border);
+  color: var(--mkt-body);
+}
+
+.marketing-shell .glossary-hub-title,
+.marketing-shell .glossary-term-title,
+.marketing-shell .pvo-hero-title,
+.marketing-shell .eteform-cred-page-hero .eteform-cred-title {
+  color: var(--mkt-ink);
+}
+
+.marketing-shell .glossary-hub-lead,
+.marketing-shell .glossary-term-lead,
+.marketing-shell .pvo-hero-lead,
+.marketing-shell .glossary-hub-trust {
+  color: var(--mkt-secondary);
+}
+
+/* Homepage consultation picker */
+.marketing-shell .eteform-home-consult {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.marketing-shell .eteform-home-consult-label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.marketing-shell .eteform-home-consult-select {
+  max-width: 42rem;
+}
+
+.marketing-shell .eteform-home-consult-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background: linear-gradient(165deg, rgba(201, 168, 76, 0.1), #fff 55%);
+}
+
+.marketing-shell .eteform-home-consult-card p {
+  margin: 0.35rem 0 0;
+  color: var(--mkt-secondary, #64748b);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-width: 42rem;
+}
+
+.marketing-shell .eteform-home-consult-deep {
+  font-size: 0.82rem !important;
+}
+
+.marketing-shell .eteform-home-consult-price {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 0.15rem;
+}
+
+.marketing-shell .eteform-home-consult-price span {
+  font-size: 0.78rem;
+  color: var(--mkt-secondary, #64748b);
+}
+
+.marketing-shell .eteform-home-consult-price strong {
+  font-size: 1.7rem;
+  color: #a8863a;
+  font-variant-numeric: tabular-nums;
+}
+
+.marketing-shell .eteform-home-consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.marketing-shell .eteform-home-consult-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-home-consult-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: start;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--mkt-border, #e2e8f0);
+  background: #fff;
+  cursor: pointer;
+  color: inherit;
+  font-size: 0.86rem;
+}
+
+.marketing-shell .eteform-home-consult-item.is-active {
+  border-color: rgba(201, 168, 76, 0.75);
+  background: rgba(201, 168, 76, 0.12);
+}
+
+.marketing-shell .eteform-home-consult-item strong {
+  font-variant-numeric: tabular-nums;
+  color: #a8863a;
+}
+
+@media (max-width: 639px) {
+  .marketing-shell .eteform-home-consult-price {
+    justify-items: start;
+  }
+}
+
+/* Homepage UK trademark section */
+.marketing-shell .eteform-home-tm-top {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .marketing-shell .eteform-home-tm-top {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.75rem;
+  }
+
+  .marketing-shell .eteform-home-tm .eteform-home-pkg-intro {
+    margin-bottom: 0;
+    max-width: none;
+  }
+}
+
+.marketing-shell .eteform-home-tm-points {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.marketing-shell .eteform-home-tm-points li {
+  position: relative;
+  padding-inline-start: 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--mkt-text, #1e293b);
+}
+
+.marketing-shell .eteform-home-tm-points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--mkt-gold-deeper, #a8863a);
+}
+
+.marketing-shell .eteform-home-tm-visual {
+  margin: 0;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--mkt-border, rgba(15, 23, 42, 0.1));
+  background: #0f172a;
+  box-shadow: 0 10px 28px rgba(10, 14, 26, 0.08);
+}
+
+.marketing-shell .eteform-home-tm-visual-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Homepage hero fee details — list under the lead, no repeated “from £450”. */
+.marketing-shell .eteform-hero .eteform-hero-price-strip {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  max-width: 38rem;
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  border-radius: 12px;
+  background: rgba(10, 14, 26, 0.42);
+  backdrop-filter: blur(8px);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #f8fafc;
+  text-align: start;
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.8),
+    0 3px 16px rgba(2, 6, 23, 0.55);
+}
+.marketing-shell .eteform-hero .eteform-hero-price-strip .eteform-hero-line {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 1.05rem;
+}
+.marketing-shell .eteform-hero .eteform-hero-price-strip .eteform-hero-line + .eteform-hero-line {
+  margin-top: 0.4rem;
+}
+.marketing-shell .eteform-hero .eteform-hero-price-strip .eteform-hero-line::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--eteform-gold, #c9a84c);
+}
+html[dir="rtl"] .marketing-shell .eteform-hero .eteform-hero-price-strip {
+  line-height: 1.85;
+  max-width: 40rem;
+}
+.marketing-shell .eteform-hero-copy .eteform-hero-ctas {
+  margin-top: 1rem;
+}
+.marketing-shell .eteform-hero-copy .eteform-hero-legal {
+  margin-top: 0.75rem;
+}
+
+/* Homepage hero polish (separate commit, droppable). */
+/* H1 must wrap — nowrap hid the end of the Arabic title under the search card. */
+.marketing-shell .eteform-hero--mint h1 {
+  text-wrap: balance;
+  white-space: normal;
+}
+.marketing-shell .eteform-hero--mint .eteform-hero-lead,
+.marketing-shell .eteform-hero .eteform-hero-price-strip {
+  text-wrap: pretty;
+}
+/* 2) Legibility over the photo: legal line and ticks get the same soft shadow as the lead. */
+.marketing-shell .eteform-hero--mint .eteform-hero-legal,
+.marketing-shell .eteform-hero--mint .eteform-hero-checks li {
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.8),
+    0 3px 16px rgba(2, 6, 23, 0.55);
+}
+/* 3) Slideshow dots: 24px tap area (WCAG 2.5.8) while the visible dot stays 8px. */
+.marketing-shell .eteform-hero-slideshow-dots {
+  gap: 1rem;
+}
+.marketing-shell .eteform-hero-slideshow-dots button {
+  position: relative;
+}
+.marketing-shell .eteform-hero-slideshow-dots button::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+}
+/* 4) Visible keyboard focus on hero CTAs and dots. */
+.marketing-shell .eteform-hero-ctas .btn:focus-visible,
+.marketing-shell .eteform-hero-slideshow-dots button:focus-visible {
+  outline: 2px solid var(--mkt-gold);
+  outline-offset: 3px;
+}
+/* 5) Respect reduced motion: no slide cross-fade (auto-advance is also off in JS). */
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .eteform-hero-slide,
+  .marketing-shell .eteform-hero-slideshow-dots button {
+    transition: none !important;
+  }
+}
+
+/* Head-term answer-first block under the home H1 (CW P1-A01/E01). Reuses the hero lead/legal values. */
+.marketing-shell .eteform-hero--mint .eteform-hero-answer {
+  text-align: start;
+  margin: 0.9rem 0 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #f8fafc;
+  text-wrap: pretty;
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.8),
+    0 3px 16px rgba(2, 6, 23, 0.55);
+}
+.marketing-shell .eteform-hero--mint .eteform-hero-answer strong {
+  font-weight: 700;
+}
+.marketing-shell .eteform-hero--mint .eteform-hero-answer-link {
+  text-align: start;
+  margin: 0.5rem 0 0.75rem;
+  max-width: 38rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  text-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.8),
+    0 3px 16px rgba(2, 6, 23, 0.55);
+}
+html[dir="rtl"] .marketing-shell .eteform-hero--mint .eteform-hero-answer,
+html[dir="rtl"] .marketing-shell .eteform-hero--mint .eteform-hero-answer-link {
+  line-height: 1.9;
+}
+
+.marketing-shell .eteform-section .eteform-hero-checks li {
+  color: var(--mkt-ink, #0f172a) !important;
+  text-shadow: none !important;
+}
+.marketing-shell .eteform-section .eteform-hero-checks .check {
+  color: var(--mkt-green, #0f5c4c) !important;
+  background: color-mix(in srgb, var(--mkt-green, #0f5c4c) 12%, #fff) !important;
+  border-color: color-mix(in srgb, var(--mkt-green, #0f5c4c) 35%, #fff) !important;
+}
