@@ -1,10 +1,42 @@
 /**
- * Uzbekistan company formation + IT Visa landing.
+ * Uzbekistan company formation + IT Visa landing — mobile-first responsive.
  */
 
 .uz-page {
   color: var(--mkt-body, #1e293b);
   background: var(--mkt-page, #f8f9fc);
+  overflow-x: clip;
+  max-width: 100%;
+  padding-bottom: 5.5rem; /* clear floating WhatsApp / chat on mobile */
+}
+
+@media (min-width: 900px) {
+  .uz-page {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Sticky header clearance for in-page anchors */
+.uz-page :is(
+  #uz-packages,
+  #uz-eligibility,
+  #uz-why-heading,
+  #uz-park-heading,
+  #uz-visa-heading,
+  #uz-pathways-heading,
+  #uz-act-heading,
+  #uz-svc-heading,
+  #uz-process-heading,
+  #uz-docs-heading,
+  #uz-faq-heading,
+  #uz-pkg-heading,
+  #uz-form-heading,
+  #founder,
+  #investor,
+  #professional,
+  [id^="pkg-"]
+) {
+  scroll-margin-top: 5.5rem;
 }
 
 .uz-hero {
@@ -12,20 +44,27 @@
   isolation: isolate;
   border-bottom: 1px solid var(--mkt-border, #e2e8f0);
   overflow: hidden;
-  min-height: min(78vh, 42rem);
+  min-height: auto;
   display: flex;
   align-items: flex-end;
+}
+
+@media (min-width: 768px) {
+  .uz-hero {
+    min-height: min(72vh, 40rem);
+  }
 }
 
 .uz-hero-media {
   position: absolute;
   inset: 0;
   z-index: 0;
+  min-height: 100%;
 }
 
 .uz-hero-img {
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 30%;
 }
 
 .uz-hero-scrim {
@@ -34,25 +73,48 @@
   background:
     linear-gradient(
       180deg,
-      rgba(15, 23, 42, 0.35) 0%,
-      rgba(15, 23, 42, 0.72) 55%,
-      rgba(15, 23, 42, 0.9) 100%
+      rgba(15, 23, 42, 0.55) 0%,
+      rgba(15, 23, 42, 0.78) 48%,
+      rgba(15, 23, 42, 0.94) 100%
     ),
     radial-gradient(
       ellipse 60% 50% at 80% 10%,
-      rgba(201, 168, 76, 0.25),
+      rgba(201, 168, 76, 0.22),
       transparent 60%
     );
 }
 
-.uz-hero-inner {
+.uz-hero-inner,
+.uz-section-inner {
   position: relative;
   z-index: 1;
   margin-inline: auto;
   width: 100%;
   max-width: 72rem;
-  padding: 3rem 1.5rem 3.25rem;
+  padding: 2rem 1.15rem 2.35rem;
+  box-sizing: border-box;
+}
+
+.uz-hero-inner {
   color: #f8fafc;
+  padding-top: 2.1rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .uz-hero-inner,
+  .uz-section-inner {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .uz-hero-inner {
+    padding: 3rem 1.75rem 3.25rem;
+  }
+  .uz-section-inner {
+    padding: 2.75rem 1.75rem 3.1rem;
+  }
 }
 
 .uz-crumb {
@@ -60,8 +122,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  margin: 0 0 1.2rem;
-  font-size: 0.8rem;
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
   color: rgba(248, 250, 252, 0.72);
 }
 
@@ -77,7 +139,7 @@
 
 .uz-kicker {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: #fbbf24;
@@ -88,37 +150,45 @@ html[dir="rtl"] .uz-kicker {
 }
 
 .uz-title {
-  margin: 0.75rem 0 0;
+  margin: 0.7rem 0 0;
   max-width: 40rem;
-  font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+  font-size: clamp(1.45rem, 6.2vw, 2.55rem);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.35;
+  color: #fff;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Beat .marketing-shell h1 { color: var(--mkt-ink) } on the dark hero */
+.marketing-shell .uz-hero h1.uz-title,
+.marketing-shell .uz-hero .uz-title {
   color: #fff;
 }
 
 .uz-lead {
-  margin: 1rem 0 0;
+  margin: 0.9rem 0 0;
   max-width: 42rem;
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 2.8vw, 1.05rem);
   line-height: 1.8;
-  color: rgba(248, 250, 252, 0.9);
+  color: rgba(248, 250, 252, 0.92);
 }
 
 .uz-points {
-  margin: 1.25rem 0 0;
+  margin: 1.15rem 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.5rem;
   max-width: 40rem;
 }
 
 .uz-points li {
   position: relative;
   padding-inline-start: 1.15rem;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.55;
-  color: rgba(248, 250, 252, 0.92);
+  color: rgba(248, 250, 252, 0.94);
 }
 
 .uz-points li::before {
@@ -133,18 +203,30 @@ html[dir="rtl"] .uz-kicker {
 }
 
 .uz-disclaimer {
-  margin: 1.15rem 0 0;
+  margin: 1.05rem 0 0;
   max-width: 42rem;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.65;
-  color: rgba(248, 250, 252, 0.7);
+  color: rgba(248, 250, 252, 0.72);
 }
 
 .uz-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.uz-hero-actions .btn {
+  flex: 1 1 10rem;
+  text-align: center;
+  justify-content: center;
+}
+
+@media (min-width: 520px) {
+  .uz-hero-actions .btn {
+    flex: 0 1 auto;
+  }
 }
 
 .uz-hero .btn-outline-gold {
@@ -174,33 +256,29 @@ html[dir="rtl"] .uz-kicker {
     #fff;
 }
 
-.uz-section-inner {
-  margin-inline: auto;
-  max-width: 72rem;
-  padding: 2.5rem 1.5rem 3rem;
-}
-
 .uz-section h2 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.25rem, 4.5vw, 1.85rem);
   font-weight: 800;
   color: var(--mkt-ink, #0f172a);
-  line-height: 1.3;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .uz-subheading,
 .uz-section h3,
 .uz-section h4 {
-  margin: 1.35rem 0 0;
-  font-size: 1.05rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.02rem;
   font-weight: 750;
   color: var(--mkt-ink, #0f172a);
+  line-height: 1.4;
 }
 
 .uz-section-lead {
-  margin: 0.85rem 0 0;
+  margin: 0.8rem 0 0;
   max-width: 46rem;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   line-height: 1.8;
   color: var(--mkt-muted-text, #475569);
 }
@@ -209,21 +287,29 @@ html[dir="rtl"] .uz-kicker {
 .uz-pathway-grid,
 .uz-pkg-grid {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 700px) {
   .uz-why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .uz-pathway-grid,
+  .uz-pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
   .uz-pathway-grid,
   .uz-pkg-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .uz-two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }
@@ -236,10 +322,11 @@ html[dir="rtl"] .uz-kicker {
 .uz-why-item,
 .uz-pathway,
 .uz-pkg {
-  padding: 1.15rem 1.2rem;
+  padding: 1.05rem 1.1rem;
   border: 1px solid var(--mkt-border, #e2e8f0);
   border-radius: 0;
   background: #fff;
+  min-width: 0;
 }
 
 .uz-section-alt .uz-why-item,
@@ -253,13 +340,14 @@ html[dir="rtl"] .uz-kicker {
 .uz-pkg h3 {
   margin: 0;
   font-size: 1.02rem;
+  overflow-wrap: anywhere;
 }
 
 .uz-why-item p,
 .uz-pathway p,
 .uz-pkg p {
   margin: 0.55rem 0 0;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.7;
   color: var(--mkt-muted-text, #475569);
 }
@@ -282,7 +370,8 @@ html[dir="rtl"] .uz-kicker {
   position: relative;
   padding-inline-start: 1.2rem;
   line-height: 1.6;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
 }
 
 .uz-check-list li::before {
@@ -298,28 +387,37 @@ html[dir="rtl"] .uz-kicker {
 .uz-pill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 1.25rem 0 0;
+  gap: 0.5rem;
+  margin: 1.15rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .uz-pill-list li {
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.7rem;
   border: 1px solid var(--mkt-border, #e2e8f0);
   background: #fff;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--mkt-ink, #0f172a);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .uz-steps {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 800px) {
+@media (min-width: 640px) {
+  .uz-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
   .uz-steps {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -329,6 +427,7 @@ html[dir="rtl"] .uz-kicker {
   padding: 1rem;
   border-top: 2px solid #c9a84c;
   background: #fff;
+  min-width: 0;
 }
 
 .uz-section-alt .uz-step {
@@ -382,8 +481,14 @@ html[dir="rtl"] .uz-kicker {
   font-weight: 800;
 }
 
+.uz-pkg .btn {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
 .uz-faq-list {
-  margin-top: 1.25rem;
+  margin-top: 1.15rem;
   display: grid;
   gap: 0.65rem;
 }
@@ -399,21 +504,23 @@ html[dir="rtl"] .uz-kicker {
   padding: 0.85rem 0;
   font-weight: 700;
   color: var(--mkt-ink, #0f172a);
+  overflow-wrap: anywhere;
 }
 
 .uz-faq p {
   margin: 0 0 0.95rem;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.75;
   color: var(--mkt-muted-text, #475569);
 }
 
 .uz-source,
 .uz-cross {
-  margin: 1.5rem 0 0;
-  font-size: 0.88rem;
+  margin: 1.35rem 0 0;
+  font-size: 0.86rem;
   line-height: 1.7;
   color: #64748b;
+  overflow-wrap: anywhere;
 }
 
 .uz-cross a {
@@ -422,24 +529,26 @@ html[dir="rtl"] .uz-kicker {
 }
 
 .uz-quote-note {
-  margin: 0.85rem 0 1.25rem;
-  font-size: 0.95rem;
+  margin: 0.85rem 0 1.2rem;
+  font-size: 0.94rem;
   line-height: 1.7;
   color: var(--mkt-muted-text, #475569);
 }
 
 .uz-form {
   max-width: 48rem;
+  width: 100%;
 }
 
 .uz-form-grid {
   display: grid;
   gap: 0.85rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 640px) {
   .uz-form-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .uz-field-span {
     grid-column: 1 / -1;
@@ -453,6 +562,7 @@ html[dir="rtl"] .uz-kicker {
   font-size: 0.85rem;
   font-weight: 650;
   color: var(--mkt-ink, #0f172a);
+  min-width: 0;
 }
 
 .uz-field input,
@@ -460,7 +570,11 @@ html[dir="rtl"] .uz-kicker {
 .uz-field textarea {
   font: inherit;
   font-weight: 500;
-  padding: 0.65rem 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.7rem 0.75rem;
   border: 1px solid var(--mkt-border, #e2e8f0);
   border-radius: 0;
   background: #fff;
@@ -474,12 +588,17 @@ html[dir="rtl"] .uz-kicker {
   outline-offset: 1px;
 }
 
+/* Visually hidden honeypot — do NOT use left:-9999 (causes page horizontal scroll) */
 .uz-hp {
   position: absolute;
-  left: -9999px;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .uz-consent {
@@ -487,13 +606,19 @@ html[dir="rtl"] .uz-kicker {
   gap: 0.55rem;
   align-items: flex-start;
   margin: 1rem 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.55;
   color: var(--mkt-muted-text, #475569);
 }
 
 .uz-consent input {
   margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.uz-form > .btn {
+  width: 100%;
+  max-width: 22rem;
 }
 
 .uz-form-error {
@@ -517,15 +642,44 @@ html[dir="rtl"] .uz-kicker {
 .uz-form-side-cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
 }
 
+.uz-form-side-cta .btn {
+  flex: 1 1 10rem;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Mobile: icon-only WhatsApp float so it does not cover form/CTAs */
 @media (max-width: 640px) {
-  .uz-hero {
-    min-height: auto;
+  body:has(.uz-page) .eteform-wa-float {
+    width: 3.5rem;
+    height: 3.5rem;
+    min-height: 3.5rem;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    bottom: 1rem;
   }
-  .uz-hero-inner {
-    padding-top: 2.25rem;
+
+  body:has(.uz-page) .eteform-wa-float-copy,
+  body:has(.uz-page) .eteform-wa-float-online {
+    display: none;
+  }
+
+  body:has(.uz-page) .eteform-wa-float svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .uz-page {
+    padding-bottom: 5.5rem;
+  }
+
+  .uz-hero-inner,
+  .uz-section-inner {
+    padding-inline: 1.25rem;
   }
 }
