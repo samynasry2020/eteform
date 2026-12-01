@@ -78,7 +78,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/glossary": "2026-07-15",
   "/document-legalisation": "2026-07-17",
   "/compare-packages": "2026-08-01",
-  "/uk-company-formation": "2026-11-12",
+  "/uk-company-formation": "2026-12-01",
   "/uk-company-formation-cost": "2026-10-15",
   "/uk-ltd-for-arabs": "2026-11-12",
   "/company-types": "2026-08-24",
