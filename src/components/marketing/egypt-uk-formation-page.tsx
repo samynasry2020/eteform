@@ -166,7 +166,7 @@ export function EgyptUkFormationPage({
               ))}
             </ul>
             <div className="ukf-hero-actions">
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {c.ctaPrimary}
               </Link>
               <Link href={L("/packages")} className="btn btn-outline-gold">
@@ -218,7 +218,7 @@ export function EgyptUkFormationPage({
                 {p}
               </p>
             ))}
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.introCta}
             </Link>
           </section>
@@ -345,7 +345,7 @@ export function EgyptUkFormationPage({
                 </div>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.ecommerceCta}
             </Link>
           </section>
@@ -363,7 +363,7 @@ export function EgyptUkFormationPage({
                 </div>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-outline-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-outline-gold ukf-inline-cta">
               {c.freelanceCta}
             </Link>
           </section>
@@ -381,7 +381,7 @@ export function EgyptUkFormationPage({
                 </div>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.techCta}
             </Link>
           </section>
@@ -453,7 +453,7 @@ export function EgyptUkFormationPage({
                 </div>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.eligibilityCta}
             </Link>
           </section>
@@ -526,7 +526,7 @@ export function EgyptUkFormationPage({
               ))}
             </div>
             <div className="ukf-hero-actions">
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {c.processCta}
               </Link>
               <Link
@@ -574,7 +574,7 @@ export function EgyptUkFormationPage({
                 </article>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.receiveCta}
             </Link>
           </section>
@@ -679,7 +679,7 @@ export function EgyptUkFormationPage({
             </div>
             <p className="ukf-section-lead">{c.compareClose}</p>
             <div className="ukf-hero-actions">
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {c.compareCta}
               </Link>
               <Link
@@ -708,7 +708,7 @@ export function EgyptUkFormationPage({
               <Link href={L("/about")} className="btn btn-outline-gold">
                 {c.whyCta}
               </Link>
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {c.whySecondaryCta}
               </Link>
             </div>
@@ -749,7 +749,7 @@ export function EgyptUkFormationPage({
                 </details>
               ))}
             </div>
-            <Link href={L("/order")} className="btn btn-gold ukf-inline-cta">
+            <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.faqCta}
             </Link>
           </section>
@@ -821,7 +821,7 @@ export function EgyptUkFormationPage({
             <p className="ukf-price-total">{c.finalPrice}</p>
             <p className="ukf-price-note">{c.finalPriceNote}</p>
             <div className="ukf-hero-actions">
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {c.ctaPrimary}
               </Link>
               <Link href={L("/packages")} className="btn btn-outline-gold">

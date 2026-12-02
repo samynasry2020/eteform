@@ -412,8 +412,8 @@ export default async function GuideArticlePage({
           <Link href={L("/uae")} className="link-gold underline">
             {isEn ? "From the UAE" : "من الإمارات"}
           </Link>
-          <Link href={L("/order")} className="link-gold underline">
-            {isEn ? "Start order" : "ابدأ الطلب"}
+          <Link href={L("/uk-company-formation")} className="link-gold underline">
+            {isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية"}
           </Link>
         </div>
       </section>
