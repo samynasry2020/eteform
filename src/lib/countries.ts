@@ -396,19 +396,19 @@ export const countries: CountryPage[] = [
       "Service fees from £450 GBP + identity check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) required + £100 Companies House as a separate invoice line. We do not bury the government fee inside an “all-in” figure. Tables on [/en/packages](/en/packages); filing path on [/en/uk-company-formation](/en/uk-company-formation).",
   }),
   countryPage("egypt", "مصر", "Egypt", {
-    title: "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
-    titleEn: "UK Company Formation from Egypt | ETEFORM",
+    title: "من مصر: تأسيس شركة بريطانية عن بعد | ETEFORM",
+    titleEn: "From Egypt: UK company formation remotely | ETEFORM",
     h1: "تأسيس شركة بريطانية من مصر دون سفر",
     h1En: "UK Company Formation from Egypt — No Travel Required",
     price: "من £550 (باقة البداية + £100)",
     priceEn: "From £550 (Starter + £100 Companies House)",
     lead: "أسّس شركتك البريطانية من مصر دون سفر، مع عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية.",
     metaDescription:
-      "أسّس شركتك البريطانية من مصر دون سفر، مع عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
+      "من مصر دون سفر: عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
     leadEn:
       "Register a UK limited company from Egypt without travelling. London registered office, official documents, Arabic support and formation packages from £550.",
     keywords:
-      "تأسيس شركة بريطانية من مصر، تأسيس شركة في بريطانيا للمصريين، فتح شركة بريطانية من مصر، تأسيس شركة بريطانية دون سفر، تأسيس شركة بريطانية بالجواز المصري",
+      "تأسيس شركة بريطانية من مصر، تأسيس شركة في بريطانيا للمصريين، فتح شركة بريطانية من مصر، تأسيس شركة بريطانية من مصر دون سفر، تأسيس شركة بريطانية بالجواز المصري",
     keywordsEn:
       "UK company formation from Egypt, UK company formation for Egyptians, Register a UK company from Egypt, UK Ltd registration from Egypt",
     why: "المصريون يختارون UK Ltd حين يريدون فاتورة باسم شركة يثق بها عميل أوروبي أو منصة دفع — لا حين يريدون استبدال السجل التجاري المصري لكل نشاط محلي. الحالات الشائعة: مطوّر أو مصمم على Upwork يفوتر باليورو؛ متجر Shopify يحتاج مسار دفع لا يدعم مصر مباشرة؛ صانع محتوى يحتاج كياناً لرعايات دولية؛ وكالة صغيرة تتعاقد مع عملاء في الخليج وأوروبا. المسؤولية المحدودة وCRN العلني على Companies House يعطيان إطاراً أوضح من الحساب الشخصي وحده.",
