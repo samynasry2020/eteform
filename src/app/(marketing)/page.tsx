@@ -5,6 +5,7 @@ import {
   JsonLdScript,
   faqJsonLd,
   serviceJsonLd,
+  webpageJsonLd,
 } from "@/components/seo/json-ld";
 import { CompanyNameSearch } from "@/components/marketing/company-name-search";
 import { HeroSlideshow } from "@/components/marketing/hero-slideshow";
@@ -16,13 +17,29 @@ import { HomeTrustScope } from "@/components/marketing/home-trust-scope";
 import { HomeIdvHighlight } from "@/components/marketing/home-idv-highlight";
 import { HomeFromCountry } from "@/components/marketing/home-from-country";
 import { AccreditationsStrip } from "@/components/marketing/accreditations-strip";
+import {
+  HomeAccountingTaxSection,
+  HomeBusinessAccountsSection,
+  HomeCorporateServicesSection,
+  HomeIncorporationDocumentsSection,
+  HomeIndustrySection,
+  HomeInternationalSection,
+  HomeKnowledgeCenterSection,
+  HomeLondonAddressSection,
+  HomeNonResidentSection,
+  HomePostIncorporationSection,
+  HomeRequiredDocumentsSection,
+  HomeRequirementsSection,
+  HomeReviewsSection,
+  HomeWhyEteformSection,
+} from "@/components/marketing/home-commercial/sections";
 import { getHomeContent } from "@/lib/content";
 import { getHomeCountrySections } from "@/lib/home-country-services";
 import { getRequestLocale, getUiLang, withLocalePrefix } from "@/lib/i18n";
 import { getShellCopy } from "@/lib/ui-lang";
 import { linkifyMarkdownAndPaths } from "@/lib/linkify-internal-paths";
 import { pageSocialMeta } from "@/lib/seo";
-import { getHomeFinalCopy } from "@/lib/home-final-copy";
+import { getHomeFinalCopy, HOME_CONTENT_UPDATED } from "@/lib/home-final-copy";
 import { whatsappHref } from "@/lib/site";
 import { organizationRef } from "@/components/seo/json-ld";
 import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
@@ -144,13 +161,28 @@ export default async function HomePage({ searchParams }: PageProps) {
   const homeUrl = isEn ? "https://eteform.com/en" : "https://eteform.com/";
   // Head-term CW copy (P1-A01/E01, P1-A02/E02).
   const heroAnswer = HEAD_TERM_HERO_ANSWER[isEn ? "en" : "ar"];
-  const headTermSections = HEAD_TERM_HOME_SECTIONS[isEn ? "en" : "ar"];
+  // Non-resident head-term folded into HomeNonResidentSection to avoid duplication.
+  const headTermSections = HEAD_TERM_HOME_SECTIONS[isEn ? "en" : "ar"].filter(
+    (s) => s.id !== "home-nonresident",
+  );
 
   return (
     <main>
       <HomeCanonicalLinks locale={locale === "en" ? "en" : "ar"} />
       <JsonLdScript
         data={[
+          webpageJsonLd({
+            url: isEn ? "/en" : "/",
+            name: f.seoTitle || c.h1,
+            description: f.metaDescription,
+            dateModified: HOME_CONTENT_UPDATED,
+            locale: isEn ? "en" : "ar",
+            speakableCssSelectors: [
+              ".eteform-hero-answer",
+              ".eteform-home-faq-q",
+              ".eteform-home-faq-a",
+            ],
+          }),
           ...countrySections.slice(0, 5).map((section) =>
             serviceJsonLd({
               name: section.title,
@@ -323,29 +355,11 @@ export default async function HomePage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <HomeNonResidentSection locale={locale} />
+
       <HomeFromCountry locale={locale} uiLang={uiLang} />
 
-      <section
-        className="eteform-section"
-        aria-labelledby="home-trademark-heading"
-        data-nosnippet=""
-      >
-        <div className="eteform-section-inner eteform-home-prose">
-          <h2 id="home-trademark-heading" className="eteform-h2">
-            {isEn ? "Register a UK trademark" : "سجّل علامتك التجارية في بريطانيا"}
-          </h2>
-          <p className="eteform-lead eteform-home-prose-lead">
-            {isEn
-              ? "Protect your brand name or logo with UKIPO filing support. Service fees and office fees stay on separate lines."
-              : "احمِ اسم علامتك التجارية أو شعارك من خلال خدمات إعداد وتقديم طلبات التسجيل لدى UKIPO. رسوم الخدمة ورسوم المكتب كل واحدة في بندها."}
-          </p>
-          <div className="eteform-home-steps-actions">
-            <Link href={L("/uk-trademark-application")} className="btn btn-outline-gold">
-              {isEn ? "UK trademark registration" : "تسجيل علامة تجارية في بريطانيا"}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HomeIndustrySection locale={locale} />
 
       <section className="eteform-section eteform-section--muted">
         <div className="eteform-section-inner">
@@ -428,6 +442,10 @@ export default async function HomePage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <HomeRequirementsSection locale={locale} />
+
+      <HomeRequiredDocumentsSection locale={locale} />
+
       {headTermSections.map((s) => (
         <section key={s.id} id={s.id} className={s.className} aria-labelledby={s.headingId}>
           <div className="eteform-section-inner eteform-home-prose">
@@ -443,39 +461,25 @@ export default async function HomePage({ searchParams }: PageProps) {
 
       <HomeStepsSection locale={locale} />
 
-      <section
-        id="uk-incorporation-service"
-        className="eteform-section"
-        aria-labelledby="uk-incorporation-service-heading"
-      >
-        <div className="eteform-section-inner eteform-home-prose">
-          <header>
-            <h2 id="uk-incorporation-service-heading" className="eteform-h2">
-              {isEn ? (
-                "Why form your UK company with ETEFORM?"
-              ) : (
-                <>
-                  لماذا تؤسس شركتك البريطانية مع{" "}
-                  <bdi dir="ltr">ETEFORM</bdi>؟
-                </>
-              )}
-            </h2>
-          </header>
-          <p className="eteform-lead eteform-home-prose-lead">
-            {isEn
-              ? "ETEFORM brings together company formation, identity verification, addresses and ongoing administration so international founders can choose what they need from one team — with support in Arabic and English."
-              : "في ETEFORM نجمع بين خدمات تأسيس الشركات والتحقق من الهوية والعناوين وإدارة الأعمال، لتتمكن من اختيار ما يناسب مشروعك من خلال نقطة تواصل واحدة، مع دعم بالعربية والإنجليزية."}
-          </p>
-          <div className="eteform-home-steps-actions">
-            <Link href={L("/about")} className="btn btn-outline-gold">
-              {isEn ? "About ETEFORM" : "تعرّف على ETEFORM"}
-            </Link>
-            <Link href={L("/packages")} className="btn btn-gold">
-              {isEn ? "Compare UK packages" : "قارن باقات UK"}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HomeIncorporationDocumentsSection locale={locale} />
+
+      <HomeLondonAddressSection locale={locale} />
+
+      <HomeBusinessAccountsSection locale={locale} />
+
+      <HomePostIncorporationSection locale={locale} />
+
+      <HomeAccountingTaxSection locale={locale} />
+
+      <HomeCorporateServicesSection locale={locale} />
+
+      <HomeWhyEteformSection locale={locale} />
+
+      <HomeInternationalSection locale={locale} />
+
+      <HomeReviewsSection locale={locale} />
+
+      <HomeKnowledgeCenterSection locale={locale} />
 
       <HomeFaqAccordion locale={locale} />
 
