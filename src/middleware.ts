@@ -674,6 +674,7 @@ const KNOWN_FILE_PATHS = new Set([
   "/llms.txt",
   "/llms-full.txt",
   "/robots.txt",
+  "/ads.txt",
   "/sitemap.xml",
   "/sitemaps/pages.xml",
   "/sitemaps/catalog.xml",
@@ -1653,6 +1654,7 @@ export async function middleware(request: NextRequest) {
   // /en/llms.txt must rewrite to /llms.txt (same curated body, AR+EN identity lines).
   if (
     bare === "/robots.txt" ||
+    bare === "/ads.txt" ||
     bare === "/sitemap.xml" ||
     bare.startsWith("/sitemaps/") ||
     bare === "/llms.txt" ||
