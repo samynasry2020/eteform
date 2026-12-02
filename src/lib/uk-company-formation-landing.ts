@@ -1,7 +1,7 @@
 import type { SiteLocale } from "@/lib/locale";
 
 export const UK_COMPANY_FORMATION_PATH = "/uk-company-formation";
-export const UK_FORMATION_LAST_REVIEWED = "2026-12-01";
+export const UK_FORMATION_LAST_REVIEWED = "2026-12-02";
 
 export type UkCard = { title: string; body: string; href?: string };
 export type UkFaq = { q: string; a: string };
@@ -673,51 +673,51 @@ const CONTENT_AR: UkLandingContent = {
   faqs: [
     {
       q: "هل يمكن للأجانب تأسيس شركة في بريطانيا؟",
-      a: "نعم، يمكن للأجانب تأسيس شركة بريطانية محدودة بالأسهم وامتلاكها بالكامل دون اشتراط الإقامة، مع استيفاء المتطلبات القانونية والتحقق من الهوية.",
+      a: "نعم. يمكن لغير البريطانيين تأسيس شركة خاصة محدودة بالأسهم (Private Limited Company) وامتلاكها بالكامل دون اشتراط الجنسية أو الإقامة في المملكة المتحدة، بشرط استيفاء متطلبات التسجيل والتحقق من الهوية للمديرين والأشخاص ذوي السيطرة الكبيرة. ETEFORM بصفتها ACSP مسجّلة تساعد المؤسسين من الخارج على تجهيز الملف وتقديمه إلكترونياً إلى Companies House مع دعم بالعربية والإنجليزية.",
     },
     {
       q: "هل أحتاج إلى السفر؟",
-      a: "لا يشترط السفر. يمكن استكمال التأسيس والتحقق إلكترونياً عندما تسمح المستندات وطريقة التحقق.",
+      a: "لا يشترط السفر إلى بريطانيا لتسجيل الشركة في الحالات المعتادة. يمكن استكمال التأسيس والتحقق من الهوية عن بُعد عندما تسمح المستندات وطريقة التحقق المعتمدة، ثم استلام مستندات التأسيس الرسمية إلكترونياً. قد تختلف المتطلبات حسب جنسية المؤسس ونوع الوثيقة.",
     },
     {
       q: "ما التكلفة مع ETEFORM؟",
-      a: "تبدأ أتعاب الخدمة من £450 بالإضافة إلى £100 رسوم التسجيل الحكومية. يختلف الإجمالي حسب الباقة والتحقق والخدمات الإضافية.",
+      a: "تبدأ أتعاب خدمة التأسيس من £450 بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، فيبدأ الإجمالي الأساسي المؤهل من £550. يختلف السعر النهائي حسب الباقة (Starter/Founder/Business/Premium) واحتياجات التحقق من الهوية والخدمات الاختيارية مثل العنوان المسجّل أو خدمات ما بعد التأسيس. نعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب.",
     },
     {
       q: "كم يستغرق التسجيل؟",
-      a: "عادةً خلال 24 ساعة من تقديم الملف المكتمل لدى Companies House، وقد تختلف المدة عند الحاجة لمراجعات إضافية.",
+      a: "عادةً تعالج Companies House الطلبات الإلكترونية المكتملة خلال حوالي 24 ساعة من التقديم. المدة الإجمالية من بدء الطلب حتى التسجيل تعتمد على جاهزية الاسم والبيانات والمستندات وإتمام التحقق من الهوية؛ وقد تطول عند الحاجة لمراجعات إضافية أو وثائق بديلة.",
     },
     {
       q: "هل يمكن التأسيس بشخص واحد؟",
-      a: "نعم، يمكن أن يكون الشخص المدير والمساهم الوحيد.",
+      a: "نعم. يمكن لشخص واحد أن يكون المدير والمساهم الوحيد في الشركة الخاصة المحدودة بالأسهم، مع استيفاء متطلبات التحقق من الهوية والإفصاح عن الأشخاص ذوي السيطرة الكبيرة عند انطباقها.",
     },
     {
       q: "هل أحتاج شريكاً بريطانياً؟",
-      a: "لا. يمكن امتلاك الشركة بنسبة 100% دون مساهم بريطاني.",
+      a: "لا. لا يشترط وجود شريك أو مساهم بريطاني لتأسيس شركة خاصة محدودة بالأسهم. يمكن امتلاك الشركة بنسبة 100% من قبل مؤسس أجنبي غير مقيم، مع الالتزام بقواعد الإفصاح والتحقق المطبقة.",
     },
     {
       q: "هل أحتاج رأس مال كبير؟",
-      a: "لا يوجد حد أدنى كبير لرأس المال في الشركة الخاصة المحدودة بالأسهم.",
+      a: "لا يوجد حد أدنى قانوني كبير لرأس المال في الشركة الخاصة المحدودة بالأسهم. كثير من المؤسسين يبدأون بأسهم ذات قيمة اسمية منخفضة، مع مراعاة الهيكل المناسب لنشاطهم ومتطلبات البنوك أو المنصات لاحقاً.",
     },
     {
       q: "هل أحتاج عنواناً بريطانياً؟",
-      a: "نعم. العنوان المسجّل إلزامي. وتشمل باقات ETEFORM عنواناً في لندن وفق شروط الخدمة.",
+      a: "نعم. العنوان المسجّل في المملكة المتحدة إلزامي لكل شركة بريطانية. باقات ETEFORM تشمل عنواناً مسجّلاً في لندن وفق شروط الخدمة، وهو عنوان للسجل والمراسلات الرسمية وليس بالضرورة مقراً تشغيلياً للنشاط.",
     },
     {
       q: "ما هو Companies House؟",
-      a: "السجل الرسمي للشركات في المملكة المتحدة.",
+      a: "Companies House هو السجل الرسمي للشركات في المملكة المتحدة. منه تُسجَّل الشركات الجديدة، وتُحدَّث بياناتها العامة، وتُقدَّم الإقرارات الدورية مثل بيان التأكيد والحسابات. رقم الشركة (CRN) يصدر عنه بعد قبول ملف التأسيس.",
     },
     {
       q: "ما الفرق بين CRN وUTR؟",
-      a: "CRN رقم التسجيل لدى Companies House، وUTR الرقم الضريبي من HMRC.",
+      a: "CRN هو رقم تسجيل الشركة لدى Companies House ويظهر في المستندات الرسمية والسجل العام. UTR هو المرجع الضريبي الفريد الذي تصدره HMRC لأغراض الضرائب. كلاهما مهم بعد التأسيس، لكنهما من جهتين مختلفتين ولأغراض مختلفة.",
     },
     {
       q: "ما هو PSC؟",
-      a: "الشخص ذو السيطرة الكبيرة، مثل من يملك أكثر من 25% من الأسهم أو حقوق التصويت أو صلاحيات سيطرة أخرى.",
+      a: "PSC هو الشخص ذو السيطرة الكبيرة (Person with Significant Control)، مثل من يملك أكثر من 25% من الأسهم أو حقوق التصويت أو يمارس سيطرة فعلية أخرى على الشركة. يجب الإفصاح عن PSC وفق قواعد Companies House، وغالباً ما يرتبط ذلك بمتطلبات التحقق من الهوية.",
     },
     {
       q: "هل التحقق من الهوية إلزامي؟",
-      a: "نعم للمديرين والأشخاص ذوي السيطرة الكبيرة وفق القواعد والمواعيد المطبقة على أدوارهم.",
+      a: "نعم للمديرين والأشخاص ذوي السيطرة الكبيرة وفق القواعد والمواعيد المطبقة على أدوارهم. ETEFORM كـ ACSP تساعد على مسار التحقق المناسب، بما في ذلك الحالات التي يكون فيها جواز السفر بشريحة أو بدونها وفق الخيارات المتاحة ومتطلبات الامتثال.",
     },
     {
       q: "هل يمكن بجواز بلا شريحة؟",
@@ -1360,51 +1360,51 @@ const CONTENT_EN: UkLandingContent = {
   faqs: [
     {
       q: "Can foreigners form a UK company?",
-      a: "Yes. Foreigners can form and fully own a UK private limited company without UK residency, subject to legal and identity-verification requirements.",
+      a: "Yes. Non-UK nationals can form and fully own a UK private limited company without British citizenship or UK residency, provided Companies House registration and identity-verification requirements are met for directors and people with significant control. As a registered ACSP, ETEFORM helps overseas founders prepare and file electronically, with support in Arabic and English.",
     },
     {
       q: "Do I need to travel?",
-      a: "No. Formation and verification can be completed online when documents and the verification method allow.",
+      a: "No. In typical cases you do not need to travel to the UK to register. Formation and identity verification can be completed remotely when documents and the verification method allow, and official formation documents are delivered electronically. Exact requirements can vary by nationality and document type.",
     },
     {
       q: "How much does it cost with ETEFORM?",
-      a: "Service fees start from £450, plus £100 Companies House fee. Totals vary by package, verification and extras.",
+      a: "Service fees start from £450, plus the £100 Companies House registration fee, so an eligible base total starts from £550. Final pricing depends on the package (Starter, Founder, Business or Premium), identity-verification needs and optional extras. We show government fees separately from service fees before you order.",
     },
     {
       q: "How long does registration take?",
-      a: "Companies House usually registers a complete electronic application within 24 hours; timing can vary with further review.",
+      a: "Companies House usually processes complete electronic applications within about 24 hours of filing. End-to-end timing from order to registration depends on name readiness, data completeness, documents and identity verification, and can take longer if further review or alternative documents are needed.",
     },
     {
       q: "Can one person incorporate?",
-      a: "Yes. The same person can be sole director and shareholder.",
+      a: "Yes. One person can be the sole director and sole shareholder of a private company limited by shares, subject to identity verification and PSC disclosure rules where they apply.",
     },
     {
       q: "Do I need a British partner?",
-      a: "No. 100% foreign ownership is possible.",
+      a: "No. A British partner or shareholder is not required. A non-resident founder can own 100% of a private limited company while meeting disclosure and verification rules.",
     },
     {
       q: "Do I need large capital?",
-      a: "There is no large legal minimum share capital for a private company limited by shares.",
+      a: "There is no large legal minimum share capital for a private company limited by shares. Many founders start with a low nominal share value, then adjust structure later for banking or marketplace requirements.",
     },
     {
       q: "Do I need a UK address?",
-      a: "Yes. A registered office is required. ETEFORM packages include a London registered office under package terms.",
+      a: "Yes. Every UK company must have a registered office in the United Kingdom. ETEFORM packages include a London registered office under package terms. It is an official address for the register and formal correspondence, not necessarily your day-to-day trading premises.",
     },
     {
       q: "What is Companies House?",
-      a: "The official UK company register.",
+      a: "Companies House is the official UK company register. New companies are incorporated there, public company details are updated there, and periodic filings such as the confirmation statement and accounts are submitted there. Your company number (CRN) is issued after the incorporation filing is accepted.",
     },
     {
       q: "CRN vs UTR?",
-      a: "CRN is the Companies House number; UTR is the HMRC tax reference.",
+      a: "CRN is the Companies House company registration number shown on official documents and the public register. UTR is the unique taxpayer reference issued by HMRC for tax. Both matter after formation, but they come from different authorities for different purposes.",
     },
     {
       q: "What is a PSC?",
-      a: "A person with significant control, such as someone with more than 25% of shares or voting rights.",
+      a: "A PSC is a person with significant control — for example someone who owns more than 25% of shares or voting rights, or otherwise exercises significant control over the company. PSC details must be disclosed under Companies House rules and often tie into identity-verification requirements.",
     },
     {
       q: "Is identity verification mandatory?",
-      a: "Yes for directors and PSCs under the rules and deadlines for their roles.",
+      a: "Yes for directors and people with significant control under the rules and timelines that apply to their roles. As an ACSP, ETEFORM helps with the appropriate verification path, including chip and non-chip passport options where available and compliant.",
     },
     {
       q: "Non-chip passport?",

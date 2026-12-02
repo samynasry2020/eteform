@@ -2566,6 +2566,12 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
   border-inline-start: 3px solid var(--mkt-gold);
 }
 
+.marketing-shell .eteform-home-faq-reviewed {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--mkt-muted, #64748b);
+}
+
 .marketing-shell .eteform-home-faq-item summary {
   display: flex;
   align-items: flex-start;
@@ -2578,6 +2584,14 @@ html[dir="rtl"] .marketing-shell .eteform-home-note-quote::before {
   color: var(--mkt-ink);
   cursor: pointer;
   list-style: none;
+}
+
+.marketing-shell .eteform-home-faq-item summary .eteform-home-faq-q {
+  flex: 1;
+  margin: 0;
+  font: inherit;
+  font-weight: 800;
+  color: inherit;
 }
 
 .marketing-shell .eteform-home-faq-item summary::-webkit-details-marker {
@@ -6827,4 +6841,256 @@ html[dir="rtl"] .marketing-shell .eteform-hero--mint .eteform-hero-answer-link {
   color: var(--mkt-green, #0f5c4c) !important;
   background: color-mix(in srgb, var(--mkt-green, #0f5c4c) 12%, #fff) !important;
   border-color: color-mix(in srgb, var(--mkt-green, #0f5c4c) 35%, #fff) !important;
+}
+
+/* Homepage commercial content sections (2026-12-01) */
+.marketing-shell .eteform-home-eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mkt-gold, #b8860b);
+}
+
+html[dir="rtl"] .marketing-shell .eteform-home-eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.marketing-shell .eteform-home-card-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .marketing-shell .eteform-home-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .marketing-shell .eteform-home-card-grid--jurisdictions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .marketing-shell .eteform-home-card-grid--docs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-home-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  text-align: start;
+  height: 100%;
+}
+
+.marketing-shell .eteform-home-link-card h3 {
+  margin: 0;
+  color: var(--mkt-ink) !important;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.marketing-shell .eteform-home-link-card > p {
+  margin: 0;
+  color: var(--mkt-body, #1e293b);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.marketing-shell .eteform-home-card-enlabel {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.marketing-shell .eteform-home-card-subtitle {
+  margin: 0;
+  font-weight: 700;
+  color: var(--mkt-ink, #0f172a);
+}
+
+.marketing-shell .eteform-home-card-cta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 700;
+  color: var(--mkt-green, #0f5c4c);
+  text-decoration: none;
+}
+
+.marketing-shell .eteform-home-card-cta:hover,
+.marketing-shell .eteform-home-card-cta:focus-visible {
+  text-decoration: underline;
+}
+
+.marketing-shell .eteform-home-bullet-list {
+  margin: 0.35rem 0 0;
+  padding-inline-start: 1.15rem;
+  color: var(--mkt-body, #1e293b);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.marketing-shell .eteform-home-section-note {
+  margin: 1.5rem auto 0;
+  max-width: 46rem;
+  text-align: start;
+  color: var(--mkt-body, #1e293b);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.marketing-shell .eteform-home-section-note--warn {
+  padding: 0.9rem 1rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid color-mix(in srgb, var(--mkt-gold, #b8860b) 35%, #fff);
+  background: color-mix(in srgb, var(--mkt-gold, #b8860b) 8%, #fff);
+}
+
+.marketing-shell .eteform-home-doc-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .marketing-shell .eteform-home-doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .marketing-shell .eteform-home-doc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.marketing-shell .eteform-home-doc-card {
+  padding: 1.25rem;
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-card);
+  box-shadow: var(--mkt-shadow);
+  text-align: start;
+}
+
+.marketing-shell .eteform-home-doc-card h3 {
+  margin: 0.85rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--mkt-ink) !important;
+}
+
+.marketing-shell .eteform-home-doc-card > p {
+  margin: 0.45rem 0 0;
+  color: var(--mkt-body, #1e293b);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.marketing-shell .eteform-home-doc-preview {
+  position: relative;
+  height: 5.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid #d6dde8;
+  background:
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  overflow: hidden;
+}
+
+.marketing-shell .eteform-home-doc-preview::after {
+  content: "SAMPLE ILLUSTRATION";
+  position: absolute;
+  inset-inline-end: 0.55rem;
+  bottom: 0.4rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.marketing-shell .eteform-home-doc-preview-seal {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: 0.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--mkt-gold, #b8860b) 55%, #fff);
+  background: color-mix(in srgb, var(--mkt-gold, #b8860b) 18%, #fff);
+}
+
+.marketing-shell .eteform-home-doc-preview-lines {
+  position: absolute;
+  inset-inline-start: 3rem;
+  top: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  width: min(70%, 10rem);
+}
+
+.marketing-shell .eteform-home-doc-preview-lines span {
+  display: block;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.marketing-shell .eteform-home-doc-preview-lines span:nth-child(2) {
+  width: 85%;
+}
+
+.marketing-shell .eteform-home-doc-preview-lines span:nth-child(3) {
+  width: 70%;
+}
+
+.marketing-shell .eteform-home-review-score {
+  margin: 0.75rem auto 0;
+  max-width: 46rem;
+  font-size: 0.95rem;
+  color: var(--mkt-body, #1e293b);
+}
+
+.marketing-shell .eteform-home-review-author {
+  margin: 0;
+  font-weight: 800;
+  color: var(--mkt-ink, #0f172a);
+}
+
+.marketing-shell .eteform-home-review-rating {
+  margin: 0;
+  color: var(--mkt-gold, #b8860b);
+  letter-spacing: 0.08em;
+}
+
+.marketing-shell .eteform-section--navy.home-from-country .eteform-home-country-leads {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 46rem;
+}
+
+.marketing-shell .eteform-section--navy.home-from-country .eteform-home-country-leads p {
+  margin: 0 0 0.65rem;
+  color: inherit;
+  line-height: 1.7;
+}
+
+.marketing-shell .eteform-section--navy.home-from-country .eteform-home-country-support {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
