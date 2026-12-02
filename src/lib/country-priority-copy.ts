@@ -78,13 +78,14 @@ export type PriorityCountryCopy = {
 export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCopy> = {
   egypt: {
     // Commercial rewrite 2026-12-01 — UK company formation from Egypt (not Egyptian domestic formation).
-    titleAr: "تأسيس شركة بريطانية من مصر عن بعد",
-    titleEn: "UK Company Formation from Egypt",
+    // SERP title leads with «من مصر:» so the bare head term stays on / and /uk-company-formation.
+    titleAr: "من مصر: تأسيس شركة بريطانية عن بعد",
+    titleEn: "From Egypt: UK company formation remotely",
     // Prefer "من مصر:" so leadWithCountry() does not rewrite the commercial H1 shape.
     h1Ar: "من مصر: تأسيس شركة بريطانية دون سفر",
     h1En: "UK Company Formation from Egypt — No Travel Required",
-    metaAr: "أسّس شركتك البريطانية من مصر دون سفر، مع عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
-    metaEn: "Register a UK limited company from Egypt without travelling. London registered office, official documents, Arabic support and formation packages from £550.",
+    metaAr: "من مصر دون سفر: عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
+    metaEn: "From Egypt without travelling: London registered office, official documents, Arabic support and formation packages from £550.",
     leadAr: "امتلك شركتك في بريطانيا وابدأ أعمالك العالمية وأنت في مصر.",
     leadEn: "Register your UK limited company from Egypt with a London registered office, official documents, and support in Arabic and English.",
     introAr: ["امتلك شركتك في بريطانيا وابدأ أعمالك العالمية وأنت في مصر. تساعدك ETEFORM على تأسيس شركة بريطانية Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن ومستندات تأسيس رسمية ودعم باللغة العربية.", "تأسيس شركتك يبدأ من £550 للحالة الأساسية المؤهلة، شاملاً أتعاب باقة البداية £450 ورسوم التسجيل الحكومية £100.", "ETEFORM.COM LTD شركة مسجّلة لدى Companies House منذ عام 2015 برقم 09613257.", "[أسّس شركتك البريطانية الآن](/order) · [قارن باقات التأسيس](/packages)"],
@@ -216,12 +217,12 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
   uae: {
     contentUpdated: "2026-11-14",
     // Item G (9 Nov 2026): built only from drafts/uae/page-*.final.md + meta.final.md.
-    titleAr: "تأسيس شركة بريطانية من الإمارات ودبي عن بُعد",
-    titleEn: "UK Ltd Company Formation from Dubai & the UAE",
+    titleAr: "من الإمارات ودبي: تأسيس شركة بريطانية عن بُعد",
+    titleEn: "From Dubai & the UAE: UK Ltd company formation",
     h1Ar: "تأسيس شركة بريطانية من الإمارات",
     h1En: "How to open a UK company from the UAE",
-    metaAr: "تأسيس شركة بريطانية من الإمارات عن بُعد: الباقات من £450 مع عنوان مسجّل في لندن للسنة الأولى، وتحقق هوية مدير واحد بجواز ذي شريحة مشمول، ورسم Companies House £100 منفصل.",
-    metaEn: "How to open a UK company from the UAE remotely: packages from £450, a £30 identity check with a chip passport, and a separate £100 Companies House fee. London registered office included.",
+    metaAr: "من الإمارات عن بُعد: الباقات من £450 مع عنوان مسجّل في لندن للسنة الأولى، وتحقق هوية مدير واحد بجواز ذي شريحة مشمول، ورسم Companies House £100 منفصل.",
+    metaEn: "From the UAE remotely: packages from £450, a £30 identity check with a chip passport, and a separate £100 Companies House fee. London registered office included.",
     leadAr: "تأسيس شركة بريطانية محدودة (UK Ltd) للمقيمين في دبي وأبوظبي والشارقة وسائر الإمارات.",
     leadEn: "UK Ltd formation for residents of Dubai, Abu Dhabi, Sharjah and the other emirates.",
     introAr: ["Eteform.com Ltd مزوّد خدمات مؤسسية مسجّل (ACSP)، ويخضع لإشراف HMRC في مكافحة غسل الأموال (رقم التسجيل XTML00000224050). شركة بريطانية مسجّلة برقم 09613257 منذ عام 2015.", "نعم، إذا كنت تعيش في دبي أو أبوظبي أو أي إمارة أخرى، يمكنك تأسيس شركة بريطانية محدودة عن بُعد، أياً كانت جنسيتك ودون أن تسافر إلى بريطانيا. يتحقق كل مدير ومالك من هويته عبر الإنترنت، ونقدّم نحن طلب التأسيس إلى Companies House، والعنوان المسجّل في لندن مشمول في السنة الأولى. وبعد اكتمال الملف الشركة عادةً تُسجّل خلال 24 ساعة حسب GOV.UK، وهي مدة معتادة وليست ضماناً. تفاصيل الرسوم في [صفحة التكلفة](/uk-company-formation-cost).", "[ابدأ تأسيس شركتك من £450](/order) · [اسألنا على واتساب](https://wa.me/447418316616)"],
