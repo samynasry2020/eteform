@@ -79,13 +79,13 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
   egypt: {
     // Commercial rewrite 2026-12-01 — UK company formation from Egypt (not Egyptian domestic formation).
     // SERP title leads with «من مصر:» so the bare head term stays on / and /uk-company-formation.
-    titleAr: "من مصر: تأسيس شركة بريطانية عن بعد",
-    titleEn: "From Egypt: UK company formation remotely",
+    titleAr: "من مصر: تأسيس شركة بريطانية عن بعد من £550",
+    titleEn: "From Egypt: UK company formation from £550",
     // Prefer "من مصر:" so leadWithCountry() does not rewrite the commercial H1 shape.
     h1Ar: "من مصر: تأسيس شركة بريطانية دون سفر",
     h1En: "UK Company Formation from Egypt — No Travel Required",
-    metaAr: "من مصر دون سفر: عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
-    metaEn: "From Egypt without travelling: London registered office, official documents, Arabic support and formation packages from £550.",
+    metaAr: "من مصر دون سفر: عنوان لندن ومستندات رسمية ودعم بالعربية. الإجمالي من £550 للحالة الأساسية — ابدأ التأسيس الإلكتروني الآن.",
+    metaEn: "From Egypt without travel: London registered office, official documents and Arabic support. Formation totals from £550 for the eligible base case — start online.",
     leadAr: "امتلك شركتك في بريطانيا وابدأ أعمالك العالمية وأنت في مصر.",
     leadEn: "Register your UK limited company from Egypt with a London registered office, official documents, and support in Arabic and English.",
     introAr: ["امتلك شركتك في بريطانيا وابدأ أعمالك العالمية وأنت في مصر. تساعدك ETEFORM على تأسيس شركة بريطانية Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن ومستندات تأسيس رسمية ودعم باللغة العربية.", "تأسيس شركتك يبدأ من £550 للحالة الأساسية المؤهلة، شاملاً أتعاب باقة البداية £450 ورسوم التسجيل الحكومية £100.", "ETEFORM.COM LTD شركة مسجّلة لدى Companies House منذ عام 2015 برقم 09613257.", "[أسّس شركتك البريطانية الآن](/uk-company-formation) · [قارن باقات التأسيس](/packages)"],
@@ -165,12 +165,12 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
 
   saudi: {
     // Egypt/Saudi exact copy (10 Nov 2026): built only from drafts/egypt-saudi/page-saudi-*.final.md + meta.final.md + wa-links.json.
-    titleAr: "من السعودية: تأسيس شركة بريطانية عن بُعد — المستندات والخطوات",
-    titleEn: "From Saudi Arabia: open a UK company remotely — documents and steps",
+    titleAr: "من السعودية: تأسيس شركة بريطانية عن بعد من £450",
+    titleEn: "From Saudi: UK company formation from £450",
     h1Ar: "من السعودية: تأسيس شركة بريطانية عن بُعد",
     h1En: "From Saudi Arabia: open a UK company remotely",
-    metaAr: "من السعودية عن بُعد: جواز، إثبات عنوان في المملكة، تحقق هوية ACSP، وعنوان مسجّل في لندن. الباقات من £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100 منفصل.",
-    metaEn: "From Saudi Arabia remotely: passport, Kingdom proof of address, ACSP identity check, London registered office. Packages from £450 (identity verification for one director with a chip passport included), £100 Companies House fee separate.",
+    metaAr: "من السعودية دون سفر: جواز وإثبات عنوان وتحقق ACSP وعنوان لندن. من £450 (تحقق مدير واحد بجواز ذي شريحة مشمول) + £100 Companies House — ابدأ الآن.",
+    metaEn: "From Saudi without travel: passport, Kingdom address proof, ACSP ID check, London office. From £450 (one chip-passport director ID included) + £100 Companies House — start online.",
     leadAr: "تأسيس شركة بريطانية محدودة (UK Ltd) للمواطنين والمقيمين في الرياض وجدة والدمام وسائر مناطق المملكة.",
     leadEn: "UK Ltd formation for Saudi nationals and residents in Riyadh, Jeddah, Dammam and across the Kingdom.",
     introAr: ["نعم، يمكنك تأسيس شركة في بريطانيا من السعودية عن بُعد، دون أن تسافر إلى بريطانيا. يتحقق كل مدير ومالك من هويته عبر الإنترنت، ونقدّم نحن طلب التأسيس إلى Companies House. ولا بد لكل شركة بريطانية من عنوان مسجّل داخل بريطانيا، والعنوان المسجّل في لندن مشمول في السنة الأولى.", "إذا كنت مؤسساً وحيداً بجواز إلكتروني بشريحة على باقة البداية، فالرسوم: الباقة £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100. ويستغرق التحقق بجواز فيه شريحة عادةً نحو ساعة، وبعد اكتمال الملف الشركة عادةً تُسجّل خلال 24 ساعة حسب GOV.UK. وهذه مدد معتادة وليست ضماناً.", "إيتيفورم (Eteform.com Ltd) مزوّد خدمات مؤسسية مسجّل (ACSP)، ويخضع لإشراف HMRC في مكافحة غسل الأموال (رقم التسجيل XTML00000224050). رقم الشركة لدى Companies House هو 09613257، وهي مسجّلة منذ عام 2015.", "[ابدأ تأسيس شركتك من £450](/uk-company-formation) · [اسألنا على واتساب](/api/track/wa?msg=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C+%D8%A3%D8%B1%D9%8A%D8%AF+%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A9+%D9%88%D8%A3%D9%86%D8%A7+%D9%81%D9%8A+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.%0A%D9%86%D8%B4%D8%A7%D8%B7+%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D9%86+%D9%88%D8%A7%D9%84%D9%85%D9%84%D8%A7%D9%83%3A%0A%D9%85%D8%AA%D9%89+%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC+%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A&locale=ar&src=saudi&utm_source=whatsapp&utm_medium=site_cta&utm_campaign=saudi)"],
