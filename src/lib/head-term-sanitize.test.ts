@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   isFormationHeadTermOwnerPath,
+  preferGeoLeadArTitle,
   sanitizeOwnedFormationHeadDescription,
   sanitizeOwnedFormationHeadTitle,
 } from "./head-term-sanitize";
@@ -9,10 +10,12 @@ import { getHomeFinalCopy } from "./home-final-copy";
 import { activities } from "./activities";
 import { countries } from "./countries";
 import { ensureMetaDescription } from "./seo";
+import { normalizeLanguageQuery } from "./locale";
 
 test("homepage owns the bare commercial head term", () => {
   assert.equal(isFormationHeadTermOwnerPath("/"), true);
   assert.equal(isFormationHeadTermOwnerPath("/en"), true);
+  assert.equal(isFormationHeadTermOwnerPath("/uk-company-formation"), true);
   assert.equal(isFormationHeadTermOwnerPath("/egypt"), false);
   assert.equal(isFormationHeadTermOwnerPath("/activity/amazon-ecommerce"), false);
 
@@ -23,6 +26,15 @@ test("homepage owns the bare commercial head term", () => {
   assert.equal(
     sanitizeOwnedFormationHeadTitle(ar.seoTitle, "/", "ar"),
     ar.seoTitle,
+  );
+});
+
+test("formation landing keeps non-resident commercial title", () => {
+  const title =
+    "تأسيس شركة في بريطانيا لغير المقيمين من £450 | ETEFORM";
+  assert.equal(
+    sanitizeOwnedFormationHeadTitle(title, "/uk-company-formation", "ar"),
+    title,
   );
 });
 
@@ -63,14 +75,26 @@ test("country titles stay geo-led and sanitizer keeps من-prefix or من-suffix
   }
 });
 
-test("egypt UK-from-Egypt commercial title keeps the geo head term", () => {
+test("egypt SERP title is rewritten to lead with من مصر", () => {
+  assert.equal(
+    preferGeoLeadArTitle("تأسيس شركة بريطانية من مصر عن بعد | ETEFORM"),
+    "من مصر: تأسيس شركة بريطانية — عن بعد | ETEFORM",
+  );
   assert.equal(
     sanitizeOwnedFormationHeadTitle(
       "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
       "/egypt",
       "ar",
     ),
-    "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
+    "من مصر: تأسيس شركة بريطانية — عن بعد | ETEFORM",
+  );
+  assert.equal(
+    sanitizeOwnedFormationHeadTitle(
+      "من مصر: تأسيس شركة بريطانية عن بعد | ETEFORM",
+      "/egypt",
+      "ar",
+    ),
+    "من مصر: تأسيس شركة بريطانية عن بعد | ETEFORM",
   );
   assert.equal(
     sanitizeOwnedFormationHeadTitle(
@@ -114,4 +138,14 @@ test("non-owner descriptions drop bare head stuffing", () => {
     "ar",
   );
   assert.equal(out.includes("تأسيس شركة في بريطانيا"), false);
+});
+
+test("language query aliases normalize arabic and english", () => {
+  assert.equal(normalizeLanguageQuery("arabic"), "ar");
+  assert.equal(normalizeLanguageQuery("ARABIC"), "ar");
+  assert.equal(normalizeLanguageQuery("english"), "en");
+  assert.equal(normalizeLanguageQuery("ar"), "ar");
+  assert.equal(normalizeLanguageQuery("en"), "en");
+  assert.equal(normalizeLanguageQuery("francais"), null);
+  assert.equal(normalizeLanguageQuery(""), null);
 });

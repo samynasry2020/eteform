@@ -1,0 +1,2 @@
+# eteform.com — no third-party ad inventory declared.
+# Present so crawlers receive 200 instead of a soft HTML 404/502.
