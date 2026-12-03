@@ -14,6 +14,8 @@ import { brandTermsFromSettings } from "./settings";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 
+const RUNNING_STALE_MS = 15 * 60 * 1000;
+
 async function persistGrowthRollup() {
   const settings = await getOrCreateGrowthSettings();
   const brandTerms = brandTermsFromSettings(settings);
@@ -66,17 +68,69 @@ async function persistGrowthRollup() {
   return rollup;
 }
 
+function gscFailedFromStats(stats: Record<string, unknown>): string | null {
+  const rollup = stats.rollup as { gscOk?: boolean; gscError?: string } | undefined;
+  if (rollup && rollup.gscOk === false) {
+    return rollup.gscError || "GSC rollup failed";
+  }
+  const opps = stats.opportunities as
+    | { gscOk?: boolean; gscError?: string }
+    | undefined;
+  if (opps && opps.gscOk === false) {
+    return opps.gscError || "GSC opportunities pull failed";
+  }
+  return null;
+}
+
+async function acquireSyncLock(kind: string) {
+  const staleBefore = new Date(Date.now() - RUNNING_STALE_MS);
+  await prisma.seoGrowthSyncRun.updateMany({
+    where: { status: "RUNNING", startedAt: { lt: staleBefore } },
+    data: {
+      status: "ERROR",
+      finishedAt: new Date(),
+      error: "Stale RUNNING timed out after 15m",
+    },
+  });
+  const active = await prisma.seoGrowthSyncRun.findFirst({
+    where: {
+      status: "RUNNING",
+      startedAt: { gte: staleBefore },
+    },
+    orderBy: { startedAt: "desc" },
+  });
+  if (active) {
+    return {
+      blocked: true as const,
+      runId: active.id,
+      error: `Sync already running (${active.kind} since ${active.startedAt.toISOString()})`,
+    };
+  }
+  const run = await prisma.seoGrowthSyncRun.create({
+    data: { kind, status: "RUNNING" },
+  });
+  return { blocked: false as const, run };
+}
+
 export async function runGrowthSync(
   kind: "full" | "gsc" | "opportunities" | "audit" = "full",
 ) {
   await getOrCreateGrowthSettings();
-  const run = await prisma.seoGrowthSyncRun.create({
-    data: { kind, status: "RUNNING" },
-  });
+  const lock = await acquireSyncLock(kind);
+  if (lock.blocked) {
+    return {
+      ok: false as const,
+      runId: lock.runId,
+      error: lock.error,
+      stats: {} as Record<string, unknown>,
+    };
+  }
+  const run = lock.run;
 
   const stats: Record<string, unknown> = {};
   try {
-    if (kind === "full" || kind === "gsc") {
+    if (kind === "full") {
+      // Heavy keyword-engine collect — admin tools / full cron only.
       try {
         stats.gsc = await pullGscData();
       } catch (error) {
@@ -86,7 +140,6 @@ export async function runGrowthSync(
         };
       }
       try {
-        // Cap GA4 wait so a hung Analytics client cannot block the GSC wizard.
         stats.ga4 = await Promise.race([
           pullGa4Data(),
           new Promise<{ status: "ERROR"; reason: string }>((resolve) =>
@@ -106,6 +159,9 @@ export async function runGrowthSync(
           reason: error instanceof Error ? error.message : String(error),
         };
       }
+      stats.rollup = await persistGrowthRollup();
+    } else if (kind === "gsc") {
+      // Wizard / recommended path: live GSC+GA4 rollup only (no collect engine).
       stats.rollup = await persistGrowthRollup();
     }
 
@@ -131,6 +187,23 @@ export async function runGrowthSync(
 
     if (kind === "full") {
       stats.alerts = await evaluateAlerts();
+    }
+
+    const gscError =
+      kind === "gsc" || kind === "full" || kind === "opportunities"
+        ? gscFailedFromStats(stats)
+        : null;
+    if (gscError) {
+      await prisma.seoGrowthSyncRun.update({
+        where: { id: run.id },
+        data: {
+          status: "ERROR",
+          finishedAt: new Date(),
+          error: gscError,
+          statsJson: stats,
+        },
+      });
+      return { ok: false as const, runId: run.id, error: gscError, stats };
     }
 
     await prisma.seoGrowthSyncRun.update({

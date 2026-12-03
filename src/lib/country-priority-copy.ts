@@ -424,7 +424,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "صفحات للقراءة بعدها",
-      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [الالتزامات السنوية](/annual-compliance) · [تحقق الهوية](/identity-verification) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [/qatar](/qatar)",
+      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [الالتزامات السنوية](/annual-compliance) · [تحقق الهوية](/identity-verification) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [/qatar](/qatar) · [مصر](/egypt)",
     },
     {
       title: "أرسل لنا نشاطك ودول عملائك — ونقول لك بصراحة هل الشركة البريطانية مناسبة لك.",
@@ -478,7 +478,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Pages to read next",
-      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [annual compliance](/en/annual-compliance) · [identity verification](/en/identity-verification) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [/en/qatar](/en/qatar)",
+      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [annual compliance](/en/annual-compliance) · [identity verification](/en/identity-verification) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [/en/qatar](/en/qatar) · [Egypt](/en/egypt)",
     },
     {
       title: "Send us your activity and your clients' countries — we'll tell you whether a UK company fits.",
@@ -594,7 +594,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "صفحات للقراءة بعدها",
-      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تحقق الهوية](/identity-verification) · [الترجمة المعتمدة](/certified-translation) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [/kuwait](/kuwait)",
+      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تحقق الهوية](/identity-verification) · [الترجمة المعتمدة](/certified-translation) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [/kuwait](/kuwait) · [مصر](/egypt)",
     },
     {
       title: "أرسل لنا توزيع الملكية المخطط — ونحدد لك من يحتاج التحقق قبل الدفع.",
@@ -648,7 +648,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Pages to read next",
-      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [identity verification](/en/identity-verification) · [certified translation](/en/certified-translation) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [what is an ACSP](/en/acsp) · [/en/kuwait](/en/kuwait)",
+      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [identity verification](/en/identity-verification) · [certified translation](/en/certified-translation) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [what is an ACSP](/en/acsp) · [/en/kuwait](/en/kuwait) · [Egypt](/en/egypt)",
     },
     {
       title: "Share your planned ownership split — we'll map who needs to verify before you pay.",
@@ -763,7 +763,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "صفحات للقراءة بعدها",
-      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [توثيق المستندات](/document-legalisation) · [تحقق الهوية](/identity-verification) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [/saudi](/saudi)",
+      body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [توثيق المستندات](/document-legalisation) · [تحقق الهوية](/identity-verification) · [تكلفة التأسيس](/uk-company-formation-cost) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [/saudi](/saudi) · [مصر](/egypt)",
     },
     {
       title: "عندك سجل تجاري بحريني؟ احكِ لنا كيف تريد أن ترتبط به الشركة البريطانية.",
@@ -816,7 +816,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Pages to read next",
-      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [document legalisation](/en/document-legalisation) · [identity verification](/en/identity-verification) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [what is an ACSP](/en/acsp) · [/en/saudi](/en/saudi)",
+      body: "[Homepage — start formation](/en) · [packages](/en/packages) · [document legalisation](/en/document-legalisation) · [identity verification](/en/identity-verification) · [formation cost](/en/uk-company-formation-cost) · [registration steps](/en/uk-company-formation) · [what is an ACSP](/en/acsp) · [/en/saudi](/en/saudi) · [Egypt](/en/egypt)",
     },
     {
       title: "Already have a Bahraini CR? Tell us how the UK company should relate to it.",
@@ -927,7 +927,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "صفحات للقراءة بعدها",
-        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تكلفة التأسيس](/uk-company-formation-cost) · [تحقق الهوية](/identity-verification) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [الحسابات البنكية](/uk-banking) · [الإمارات](/uae)",
+        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تكلفة التأسيس](/uk-company-formation-cost) · [تحقق الهوية](/identity-verification) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [الحسابات البنكية](/uk-banking) · [الإمارات](/uae) · [مصر](/egypt)",
       },
       {
         title: "صف نشاطك ودولة العميل قبل الدفع",
@@ -976,7 +976,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Pages to read next",
-        body: "[Home — start formation](/) · [Packages](/packages) · [formation cost](/uk-company-formation-cost) · [identity verification](/identity-verification) · [registration steps](/uk-company-formation) · [What is ACSP](/acsp) · [UK banking](/uk-banking) · [UAE](/uae)",
+        body: "[Home — start formation](/) · [Packages](/packages) · [formation cost](/uk-company-formation-cost) · [identity verification](/identity-verification) · [registration steps](/uk-company-formation) · [What is ACSP](/acsp) · [UK banking](/uk-banking) · [UAE](/uae) · [Egypt](/egypt)",
       },
       {
         title: "Describe the work and the client's country before you pay",
