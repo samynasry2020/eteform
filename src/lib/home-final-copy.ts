@@ -80,7 +80,7 @@ export type HomeFinalCopy = {
 };
 
 /** ISO date (YYYY-MM-DD) of the last real homepage content change (copy or hero); drives sitemap <lastmod>. */
-export const HOME_CONTENT_UPDATED = "2026-12-01";
+export const HOME_CONTENT_UPDATED = "2026-12-02";
 
 export const HOME_FINAL_EN: HomeFinalCopy = {
   "badge": "UK company formation & international business services",
@@ -440,31 +440,31 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "faqs": [
     {
       "question": "Can foreigners form a company in the UK?",
-      "answer": "Yes. Foreign nationals can form a UK private limited company without British citizenship or UK residency, provided registration and identity requirements are met."
+      "answer": "Yes. Foreign nationals can form a UK private limited company without British citizenship or UK residency, provided Companies House registration and identity-verification requirements are met for directors and people with significant control. ETEFORM is a registered ACSP and helps overseas founders file electronically with Arabic and English support."
     },
     {
       "question": "Can non-residents form a UK company?",
-      "answer": "Yes. Directors and shareholders do not have to live in the UK. You can form and manage the company from abroad under applicable legal and tax rules."
+      "answer": "Yes. Directors and shareholders do not have to live in the UK. You can form and manage the company from abroad under applicable legal and tax rules, while keeping a UK registered office and meeting ongoing Companies House and HMRC obligations."
     },
     {
       "question": "How much does UK company formation with ETEFORM cost?",
-      "answer": "Starter service fees start at £450, plus £100 Companies House registration, so the eligible base total starts at £550. The overall cost depends on the package, IDV needs and optional services."
+      "answer": "Starter service fees start at £450, plus £100 Companies House registration, so the eligible base total starts at £550. The overall cost depends on the package, identity-verification needs and optional services. Government fees are shown separately from service fees before you order."
     },
     {
       "question": "How long does UK company registration take?",
-      "answer": "Companies House usually processes complete electronic applications within 24 hours. End-to-end timing depends on document readiness and verification."
+      "answer": "Companies House usually processes complete electronic applications within 24 hours. End-to-end timing depends on name readiness, documents and identity verification, and can take longer if further review is needed."
     },
     {
       "question": "Can I form a UK company without travelling?",
-      "answer": "Yes. Travel is not required to register when remote identity and filing requirements can be completed."
+      "answer": "Yes. Travel is not required to register when remote identity verification and electronic filing requirements can be completed. Official formation documents are delivered digitally after Companies House accepts the filing."
     },
     {
       "question": "Can I own the UK company 100%?",
-      "answer": "Yes. A foreign founder can own the company entirely without a British shareholder."
+      "answer": "Yes. A foreign founder can own the company entirely without a British shareholder, subject to disclosure and identity-verification rules for directors and people with significant control."
     },
     {
       "question": "Do I need a British partner?",
-      "answer": "No. A British partner is not required to form a private limited company."
+      "answer": "No. A British partner is not required to form a private limited company. Non-resident founders can hold 100% ownership when legal and verification requirements are met."
     },
     {
       "question": "Can one person form a UK company?",
@@ -546,8 +546,8 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "finalNote": "Remote formation · London address · Arabic and English support",
   "finalPrimary": "Start your UK company formation now",
   "finalWhatsapp": "Talk to a business advisor",
-  "seoTitle": "UK Company Formation for International Entrepreneurs | ETEFORM",
-  "metaDescription": "Register your UK limited company from abroad with ETEFORM. London registered office, official incorporation documents and professional Arabic and English support."
+  "seoTitle": "UK Company Formation from £450 for International Founders | ETEFORM",
+  "metaDescription": "Form a UK Ltd from abroad from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start online without travel."
 };
 
 export const HOME_FINAL_AR: HomeFinalCopy = {
@@ -908,31 +908,31 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "faqs": [
     {
       "question": "هل يمكن للأجانب تأسيس شركة في بريطانيا؟",
-      "answer": "نعم، يمكن للأجانب تأسيس شركة بريطانية خاصة محدودة بالأسهم دون اشتراط الجنسية البريطانية أو الإقامة في المملكة المتحدة، بشرط استيفاء متطلبات التسجيل والهوية."
+      "answer": "نعم، يمكن للأجانب تأسيس شركة بريطانية خاصة محدودة بالأسهم دون اشتراط الجنسية البريطانية أو الإقامة في المملكة المتحدة، بشرط استيفاء متطلبات التسجيل والتحقق من الهوية للمديرين والأشخاص ذوي السيطرة الكبيرة. ETEFORM بصفتها ACSP مسجّلة تساعد المؤسسين من الخارج على التقديم الإلكتروني مع دعم بالعربية والإنجليزية."
     },
     {
       "question": "هل يمكن تأسيس شركة في بريطانيا لغير المقيمين؟",
-      "answer": "نعم، لا يُشترط أن يقيم المدير أو المساهم في بريطانيا. ويمكن تأسيس الشركة وإدارتها من الخارج وفق المتطلبات القانونية والضريبية المطبقة."
+      "answer": "نعم، لا يُشترط أن يقيم المدير أو المساهم في بريطانيا. ويمكن تأسيس الشركة وإدارتها من الخارج وفق المتطلبات القانونية والضريبية المطبقة، مع الإبقاء على عنوان مسجّل في المملكة المتحدة والالتزام بإقرارات Companies House وHMRC."
     },
     {
       "question": "كم تكلفة تأسيس شركة في بريطانيا مع ETEFORM؟",
-      "answer": "تبدأ أتعاب باقة البداية من £450، بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، ليبدأ الإجمالي الأساسي من £550 للحالة المؤهلة."
+      "answer": "تبدأ أتعاب باقة البداية من £450، بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، ليبدأ الإجمالي الأساسي من £550 للحالة المؤهلة. يختلف الإجمالي حسب الباقة واحتياجات التحقق والخدمات الاختيارية، ونعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب."
     },
     {
       "question": "كم يستغرق تأسيس شركة بريطانية؟",
-      "answer": "تعالج Companies House طلبات التسجيل الإلكتروني عادةً خلال 24 ساعة من تقديم الطلب المكتمل، وقد تختلف المدة الإجمالية بحسب جاهزية المستندات وإجراءات التحقق."
+      "answer": "تعالج Companies House طلبات التسجيل الإلكتروني عادةً خلال 24 ساعة من تقديم الطلب المكتمل، وقد تختلف المدة الإجمالية بحسب جاهزية الاسم والمستندات وإتمام التحقق من الهوية، وقد تطول عند الحاجة لمراجعات إضافية."
     },
     {
       "question": "هل يمكن تأسيس شركة بريطانية دون السفر؟",
-      "answer": "نعم، لا يشترط السفر إلى بريطانيا لتسجيل الشركة، ويمكن استكمال إجراءات التأسيس والتحقق عن بُعد عند استيفاء المتطلبات."
+      "answer": "نعم، لا يشترط السفر إلى بريطانيا لتسجيل الشركة، ويمكن استكمال إجراءات التأسيس والتحقق عن بُعد عند استيفاء المتطلبات، ثم استلام مستندات التأسيس الرسمية إلكترونياً بعد قبول الملف."
     },
     {
       "question": "هل يمكنني امتلاك الشركة البريطانية بنسبة 100%؟",
-      "answer": "نعم، يمكن للأجنبي امتلاك الشركة البريطانية بالكامل دون الحاجة إلى مساهم بريطاني أو شريك محلي."
+      "answer": "نعم، يمكن للأجنبي امتلاك الشركة البريطانية بالكامل دون الحاجة إلى مساهم بريطاني أو شريك محلي، مع الالتزام بقواعد الإفصاح والتحقق من الهوية عند انطباقها."
     },
     {
       "question": "هل أحتاج إلى شريك بريطاني؟",
-      "answer": "لا، لا يشترط وجود شريك بريطاني لتأسيس شركة خاصة محدودة بالأسهم."
+      "answer": "لا، لا يشترط وجود شريك بريطاني لتأسيس شركة خاصة محدودة بالأسهم. يمكن للمؤسس غير المقيم امتلاك الشركة بنسبة 100% عند استيفاء المتطلبات القانونية."
     },
     {
       "question": "هل يمكن تأسيس شركة بريطانية بشخص واحد؟",
@@ -1014,8 +1014,8 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "finalNote": "تأسيس عن بُعد · عنوان في لندن · دعم بالعربية والإنجليزية",
   "finalPrimary": "ابدأ تأسيس شركتك البريطانية الآن",
   "finalWhatsapp": "تحدث مع مستشار أعمال",
-  "seoTitle": "تأسيس شركة في بريطانيا عن بعد للأجانب | ETEFORM",
-  "metaDescription": "أسّس شركتك البريطانية من أي مكان دون سفر، مع عنوان مسجّل في لندن ودعم بالعربية والإنجليزية. باقات تبدأ من £450 + الرسوم الحكومية."
+  "seoTitle": "تأسيس شركة في بريطانيا عن بعد من £450 | ETEFORM",
+  "metaDescription": "أسّس شركة بريطانية عن بعد من £450 + £100 رسوم Companies House. عنوان مسجّل في لندن، مستندات رسمية، ودعم بالعربية — ابدأ إلكترونياً دون سفر."
 };
 
 export function getHomeFinalCopy(locale: string): HomeFinalCopy {

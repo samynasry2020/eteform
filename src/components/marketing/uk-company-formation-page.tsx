@@ -6,6 +6,7 @@ import {
   faqJsonLd,
   organizationRef,
   serviceJsonLd,
+  webpageJsonLd,
 } from "@/components/seo/json-ld";
 import { UkFormationReviews } from "@/components/marketing/uk-formation-reviews";
 import { versionedAsset } from "@/lib/asset-version";
@@ -65,6 +66,19 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
     <article className="eteform-page eteform-ukf ukf-commercial">
       <JsonLdScript
         data={[
+          webpageJsonLd({
+            url: L(path),
+            name: c.seoTitle,
+            description: c.seoDescription,
+            dateModified: UK_FORMATION_LAST_REVIEWED,
+            locale,
+            speakableCssSelectors: [
+              ".ukf-lead-strong",
+              ".ukf-faq-q",
+              ".ukf-faq-a",
+              ".ukf-price-total",
+            ],
+          }),
           breadcrumbJsonLd([
             { name: isEn ? "Home" : "الرئيسية", url: L("/") },
             {
@@ -531,12 +545,19 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
 
           <section className="ukf-section" aria-labelledby="ukf-faq">
             <h2 id="ukf-faq" className="ukf-section-title">{c.faqsHeading}</h2>
+            <p className="ukf-faq-reviewed">
+              {isEn
+                ? `Last reviewed: ${UK_FORMATION_LAST_REVIEWED}`
+                : `آخر مراجعة: ${UK_FORMATION_LAST_REVIEWED}`}
+            </p>
             <div className="ukf-faq-list">
               {c.faqs.map((faq) => (
                 <details key={faq.q} className="ukf-faq-item">
-                  <summary>{faq.q}</summary>
+                  <summary>
+                    <h3 className="ukf-faq-q">{faq.q}</h3>
+                  </summary>
                   <div className="ukf-faq-body">
-                    <p>{faq.a}</p>
+                    <p className="ukf-faq-a">{faq.a}</p>
                   </div>
                 </details>
               ))}

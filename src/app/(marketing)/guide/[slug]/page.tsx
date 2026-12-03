@@ -397,14 +397,14 @@ export default async function GuideArticlePage({
           <Link href={L("/packages")} className="link-gold underline">
             {isEn ? "Packages" : "الباقات"}
           </Link>
+          <Link href={L("/egypt")} className="link-gold underline">
+            {isEn ? "From Egypt" : "من مصر"}
+          </Link>
           <Link href={L("/services/uk")} className="link-gold underline">
             {isEn ? "Add-on services" : "خدمات إضافية"}
           </Link>
           <Link href={L("/uk-ltd-for-arabs")} className="link-gold underline">
             {isEn ? "Arabic-language support" : "دعم باللغة العربية"}
-          </Link>
-          <Link href={L("/egypt")} className="link-gold underline">
-            {isEn ? "From Egypt" : "من مصر"}
           </Link>
           <Link href={L("/saudi")} className="link-gold underline">
             {isEn ? "From Saudi Arabia" : "من السعودية"}
@@ -412,8 +412,8 @@ export default async function GuideArticlePage({
           <Link href={L("/uae")} className="link-gold underline">
             {isEn ? "From the UAE" : "من الإمارات"}
           </Link>
-          <Link href={L("/order")} className="link-gold underline">
-            {isEn ? "Start order" : "ابدأ الطلب"}
+          <Link href={L("/uk-company-formation")} className="link-gold underline">
+            {isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية"}
           </Link>
         </div>
       </section>

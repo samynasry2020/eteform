@@ -352,6 +352,12 @@
 }
 
 /* ----- FAQ accordion ----- */
+.eteform-ukf .ukf-faq-reviewed {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--ukf-muted);
+}
+
 .eteform-ukf .ukf-faq-list {
   display: flex;
   flex-direction: column;
@@ -373,6 +379,14 @@
   list-style: none;
 }
 
+.eteform-ukf .ukf-faq-item summary .ukf-faq-q {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+}
+
 .eteform-ukf .ukf-faq-item summary::-webkit-details-marker {
   display: none;
 }
@@ -382,6 +396,10 @@
   color: var(--ukf-muted);
   line-height: 1.8;
   font-size: 0.95rem;
+}
+
+.eteform-ukf .ukf-faq-a {
+  margin: 0;
 }
 
 /* ----- Final CTA ----- */
