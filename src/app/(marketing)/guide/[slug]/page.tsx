@@ -397,14 +397,14 @@ export default async function GuideArticlePage({
           <Link href={L("/packages")} className="link-gold underline">
             {isEn ? "Packages" : "الباقات"}
           </Link>
+          <Link href={L("/egypt")} className="link-gold underline">
+            {isEn ? "From Egypt" : "من مصر"}
+          </Link>
           <Link href={L("/services/uk")} className="link-gold underline">
             {isEn ? "Add-on services" : "خدمات إضافية"}
           </Link>
           <Link href={L("/uk-ltd-for-arabs")} className="link-gold underline">
             {isEn ? "Arabic-language support" : "دعم باللغة العربية"}
-          </Link>
-          <Link href={L("/egypt")} className="link-gold underline">
-            {isEn ? "From Egypt" : "من مصر"}
           </Link>
           <Link href={L("/saudi")} className="link-gold underline">
             {isEn ? "From Saudi Arabia" : "من السعودية"}

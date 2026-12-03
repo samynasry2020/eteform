@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requirePermission } from "@/server/auth/guards";
 import { StatCard } from "@/components/admin/stat-card";
 import {
@@ -23,8 +24,13 @@ function priorityBadge(p: string) {
   return colors[p] || colors.P3;
 }
 
-export default async function GrowthOpportunitiesPage() {
+export default async function GrowthOpportunitiesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sync?: string; msg?: string }>;
+}) {
   await requirePermission("seo");
+  const sp = await searchParams;
   const [opportunities, syncRuns] = await Promise.all([
     listOpportunities({ take: 80 }),
     latestSyncRuns(3),
@@ -40,11 +46,22 @@ export default async function GrowthOpportunitiesPage() {
     "use server";
     await requirePermission("seo");
     // Pull GSC first (rollup + live rows), then rebuild opportunities from it.
-    await runGrowthSync("gsc");
-    await runGrowthSync("opportunities");
+    const gsc = await runGrowthSync("gsc");
+    if (!gsc.ok) {
+      redirect(
+        `/admin/seo?sync=error&msg=${encodeURIComponent(gsc.error || "GSC sync failed")}`,
+      );
+    }
+    const opps = await runGrowthSync("opportunities");
     revalidatePath("/admin/seo");
     revalidatePath("/admin/seo/gsc");
     revalidatePath("/admin/seo/overview");
+    if (!opps.ok) {
+      redirect(
+        `/admin/seo?sync=error&msg=${encodeURIComponent(opps.error || "Opportunities sync failed")}`,
+      );
+    }
+    redirect("/admin/seo?sync=ok");
   }
 
   async function createTask(formData: FormData) {
@@ -95,6 +112,17 @@ export default async function GrowthOpportunitiesPage() {
           </Link>
         </div>
       </div>
+
+      {sp.sync === "ok" ? (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          تمت مزامنة GSC وبناء الفرص بنجاح.
+        </div>
+      ) : null}
+      {sp.sync === "error" ? (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+          فشلت المزامنة: {sp.msg || "خطأ غير معروف"}
+        </div>
+      ) : null}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {byPriority.map((b) => (
