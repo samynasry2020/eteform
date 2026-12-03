@@ -352,7 +352,7 @@ function ExtraServicePage({
             <Link href={L("/contact")} className="btn btn-outline-gold">
               {isEn ? "Contact us" : "تواصل معنا"}
             </Link>
-            <Link href={L("/order")} className="btn btn-outline-gold">
+            <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
               {isEn ? "Form a UK company" : "أسّس شركة UK"}
             </Link>
           </div>
@@ -587,8 +587,8 @@ function CountryServicePage({
       label: isEn ? "Full cost breakdown" : "جدول التكلفة الكامل",
     },
     {
-      href: L("/order"),
-      label: isEn ? "Start formation order" : "ابدأ طلب التأسيس",
+      href: L("/uk-company-formation"),
+      label: isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية",
     },
   ].filter(
     (item) =>
@@ -934,7 +934,7 @@ function CountryServicePage({
           <div className="eteform-svc-hero-actions">
             {country.slug === "egypt" || country.slug === "saudi" ? (
               <>
-                <Link href={L("/packages")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn
                     ? "Start your UK company formation"
                     : "ابدأ تأسيس شركتك البريطانية"}
@@ -958,7 +958,7 @@ function CountryServicePage({
               </>
             ) : (
               <>
-                <Link href={L("/order")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn ? "Start formation" : "ابدأ التأسيس"}
                 </Link>
                 <WhatsAppClickLink
@@ -1057,10 +1057,10 @@ function CountryServicePage({
               <strong>{country.price}</strong>
             </div>
             <Link
-              href={L("/order")}
+              href={L("/uk-company-formation")}
               className="btn btn-gold eteform-svc-aside-cta"
             >
-              {isEn ? "Start order" : "ابدأ الطلب"}
+              {isEn ? "Start formation" : "ابدأ التأسيس"}
             </Link>
           </aside>
         </div>
@@ -1259,23 +1259,15 @@ function CountryServicePage({
 
         <ContentCta
           locale={locale}
-          primaryHref={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? "/packages"
-              : "/order"
-          }
+          primaryHref="/uk-company-formation"
           primaryLabel={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? isEn
-                ? "Start your UK company formation"
-                : "ابدأ تأسيس شركتك البريطانية"
-              : isEn
-                ? "Start formation"
-                : "ابدأ التأسيس"
+            isEn
+              ? "Start your UK company formation"
+              : "ابدأ تأسيس شركتك البريطانية"
           }
-          secondaryHref="/uk-company-formation"
+          secondaryHref="/packages"
           secondaryLabel={
-            isEn ? "Read the formation guide" : "اقرأ دليل التأسيس"
+            isEn ? "Compare packages" : "قارن الباقات"
           }
           whatsappSrc={`/${country.slug}`}
           whatsappLabel={
