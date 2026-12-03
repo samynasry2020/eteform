@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requirePermission } from "@/server/auth/guards";
 import { StatCard } from "@/components/admin/stat-card";
 import { brandTermsFromSettings, getOrCreateGrowthSettings } from "@/server/services/seo-growth/settings";
@@ -14,7 +15,7 @@ import path from "path";
 export default async function SeoGscIntelligencePage({
   searchParams,
 }: {
-  searchParams: Promise<{ preset?: string }>;
+  searchParams: Promise<{ preset?: string; sync?: string; msg?: string }>;
 }) {
   await requirePermission("seo");
   const sp = await searchParams;
@@ -67,10 +68,16 @@ export default async function SeoGscIntelligencePage({
   async function syncGscOnly() {
     "use server";
     await requirePermission("seo");
-    await runGrowthSync("gsc");
+    const result = await runGrowthSync("gsc");
     revalidatePath("/admin/seo/gsc");
     revalidatePath("/admin/seo");
     revalidatePath("/admin/seo/overview");
+    if (!result.ok) {
+      redirect(
+        `/admin/seo/gsc?sync=error&msg=${encodeURIComponent(result.error || "GSC sync failed")}`,
+      );
+    }
+    redirect("/admin/seo/gsc?sync=ok");
   }
 
   if (!gsc.ok) {
@@ -129,6 +136,17 @@ export default async function SeoGscIntelligencePage({
           </button>
         </form>
       </div>
+
+      {sp.sync === "ok" ? (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          اكتملت مزامنة GSC.
+        </div>
+      ) : null}
+      {sp.sync === "error" ? (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+          فشلت المزامنة: {sp.msg || "خطأ غير معروف"}
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap gap-2 text-sm">
         {["weekly", "monthly", "90d"].map((p) => (
