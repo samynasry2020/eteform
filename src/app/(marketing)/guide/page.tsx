@@ -213,15 +213,13 @@ export default async function GuideIndexPage({
         }}
       />
       <p className="mt-4 flex flex-wrap gap-3">
-        <Link href={L("/")} className="btn btn-gold">
+        <Link href={L("/uk-company-formation")} className="btn btn-gold">
           {isEn
-            ? "Form a UK company from £450"
-            : "تسجيل شركة Ltd من £450"}
+            ? "Start UK company formation"
+            : "ابدأ تأسيس شركتك البريطانية"}
         </Link>
-        <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
-          {isEn
-            ? "Companies House registration steps"
-            : "خطوات التسجيل لدى Companies House"}
+        <Link href={L("/packages")} className="btn btn-outline-gold">
+          {isEn ? "Compare packages" : "قارن الباقات"}
         </Link>
       </p>
       <nav
