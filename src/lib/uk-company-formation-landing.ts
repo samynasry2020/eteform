@@ -126,7 +126,7 @@ export type UkLandingContent = {
 
 const CONTENT_AR: UkLandingContent = {
   seoTitle: "تأسيس شركة في بريطانيا لغير المقيمين من £450 | ETEFORM",
-  seoDescription: "أسّس شركة بريطانية من بلد إقامتك دون سفر. باقات تأسيس تشمل عنواناً مسجّلاً في لندن ومستندات الشركة الرسمية، مع دعم بالعربية والإنجليزية.",
+  seoDescription: "أسّس شركة بريطانية لغير المقيمين من £450 + £100 رسوم حكومية. عنوان لندن ومستندات رسمية ودعم بالعربية — ابدأ التأسيس عن بعد دون سفر.",
   keywords: [
     "تأسيس شركة في بريطانيا لغير المقيمين",
     "تأسيس شركة في بريطانيا للأجانب",
@@ -812,8 +812,8 @@ const CONTENT_AR: UkLandingContent = {
 };
 
 const CONTENT_EN: UkLandingContent = {
-  seoTitle: "UK Company Formation for Non-Residents | ETEFORM",
-  seoDescription: "Register a UK limited company from abroad with ETEFORM. London registered office, company formation documents and Arabic and English support.",
+  seoTitle: "UK Company Formation for Non-Residents from £450 | ETEFORM",
+  seoDescription: "Form a UK Ltd as a non-resident from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start remotely.",
   keywords: [
     "UK company formation for non-residents",
     "UK company formation for foreigners",
