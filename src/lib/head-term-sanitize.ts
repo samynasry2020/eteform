@@ -1,7 +1,10 @@
 /**
  * Strip bare commercial head terms from non-owner SERP fields.
- * Homepage (/) owns: «تأسيس شركة في بريطانيا» / «تأسيس شركة بريطانية» / "UK company formation".
- * Country pages may keep geo-qualified forms («من مصر: …» / «… من مصر» / "… from Egypt").
+ * Homepage (/) owns the bare head: «تأسيس شركة في بريطانيا» / «تأسيس شركة بريطانية» /
+ * "UK company formation".
+ * /uk-company-formation co-owns the non-resident commercial SERP (title may keep the head
+ * with «لغير المقيمين»).
+ * Country pages keep geo forms but must LEAD with «من …:» — not the bare head then «من».
  * Activity/service/guide/process pages must not open with the bare head term.
  */
 import type { SiteLocale } from "@/lib/locale";
@@ -14,7 +17,30 @@ const EN_HEAD = /uk company formation/i;
 /** Paths allowed to keep the bare commercial head term in title/H1/meta. */
 export function isFormationHeadTermOwnerPath(path: string): boolean {
   const clean = stripLocalePrefix((path || "/").split("?")[0] || "/") || "/";
-  return clean === "/";
+  if (clean === "/") return true;
+  // Money formation landing: keep non-resident commercial phrasing in SERP fields.
+  if (clean === "/uk-company-formation") return true;
+  return false;
+}
+
+/**
+ * «تأسيس شركة بريطانية من مصر عن بعد» → «من مصر: تأسيس شركة بريطانية — عن بعد»
+ * so geo URLs stop opening the same way as the homepage head term.
+ */
+export function preferGeoLeadArTitle(raw: string): string {
+  const value = (raw || "").replace(/\s+/g, " ").trim();
+  if (!value) return value;
+  for (const head of [AR_BR, AR_FI]) {
+    if (!value.startsWith(head)) continue;
+    const rest = value.slice(head.length).trim();
+    const from = /^من\s+(\S+)/.exec(rest);
+    if (!from) continue;
+    const place = from[1];
+    const after = rest.slice(from[0].length).trim().replace(/^[—–\-|:：]\s*/, "");
+    if (!after) return `من ${place}: ${head}`;
+    return `من ${place}: ${head} — ${after}`;
+  }
+  return value;
 }
 
 function isGeoQualifiedAr(value: string): boolean {
@@ -57,7 +83,10 @@ export function sanitizeOwnedFormationHeadTitle(
 
   // Arabic
   if (!raw.includes(AR_FI) && !raw.includes(AR_BR)) return raw;
-  // Country/GEO pages may open with the head term when already qualified («… من مصر»).
+  // Prefer «من [بلد]:» lead so GSC stops attributing the bare head query to geo URLs.
+  const geoLed = preferGeoLeadArTitle(raw);
+  if (geoLed !== raw) return geoLed;
+  // Already geo-led («من مصر: …») or mid-title «… من مصر» — keep.
   if (isGeoQualifiedAr(raw)) return raw;
 
   let out = raw;

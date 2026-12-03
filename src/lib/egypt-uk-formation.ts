@@ -165,14 +165,14 @@ export type EgyptUkFormationContent = {
 
 const AR: EgyptUkFormationContent = 
 {
-  seoTitle: "تأسيس شركة بريطانية من مصر عن بعد | ETEFORM",
-  seoDescription: "أسّس شركتك البريطانية من مصر دون سفر، مع عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
+  seoTitle: "من مصر: تأسيس شركة بريطانية عن بعد | ETEFORM",
+  seoDescription: "من مصر دون سفر: عنوان في لندن ومستندات رسمية ودعم بالعربية. باقات تبدأ من £550 للحالة الأساسية. ابدأ التأسيس الآن.",
   keywords: [
     "تأسيس شركة بريطانية من مصر",
     "تأسيس شركة في بريطانيا للمصريين",
     "فتح شركة بريطانية من مصر",
     "تكلفة تأسيس شركة بريطانية من مصر",
-    "تأسيس شركة بريطانية دون سفر",
+    "تأسيس شركة بريطانية من مصر دون سفر",
     "تأسيس شركة بريطانية بالجواز المصري"
   ],
   crumbHome: "الرئيسية",
@@ -998,8 +998,8 @@ const AR: EgyptUkFormationContent =
 };
 
 const EN: EgyptUkFormationContent = {
-  seoTitle: "UK Company Formation from Egypt | ETEFORM",
-  seoDescription: "Register a UK limited company from Egypt without travelling. London registered office, official documents, Arabic support and formation packages from £550.",
+  seoTitle: "From Egypt: UK company formation remotely | ETEFORM",
+  seoDescription: "From Egypt without travelling: London registered office, official documents, Arabic support and formation packages from £550.",
   keywords: [
     "UK company formation from Egypt",
     "UK company formation for Egyptians",

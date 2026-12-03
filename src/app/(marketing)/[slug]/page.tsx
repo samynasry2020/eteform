@@ -134,22 +134,32 @@ async function generateMetadataBase({
   if (country?.slug === "egypt") {
     const egyptCopy = getEgyptUkFormationContent(locale);
     const media = mediaForCountry("egypt", locale);
+    const egyptTitle = sanitizeOwnedFormationHeadTitle(
+      egyptCopy.seoTitle,
+      "/egypt",
+      locale,
+    );
+    const egyptDescription = sanitizeOwnedFormationHeadDescription(
+      egyptCopy.seoDescription,
+      "/egypt",
+      locale,
+    );
     const social = pageSocialMeta({
-      title: egyptCopy.seoTitle,
-      description: egyptCopy.seoDescription,
+      title: egyptTitle,
+      description: egyptDescription,
       url: "/egypt",
       locale,
       exactDescription: true,
       image: media.src,
     });
     return {
-      title: { absolute: egyptCopy.seoTitle },
-      description: egyptCopy.seoDescription,
+      title: { absolute: egyptTitle },
+      description: egyptDescription,
       keywords: egyptCopy.keywords,
       ...social,
       openGraph: {
         ...social.openGraph,
-        images: ogImages(egyptCopy.seoTitle, media.src),
+        images: ogImages(egyptTitle, media.src),
       },
       twitter: {
         ...social.twitter,
