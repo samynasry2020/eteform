@@ -58,12 +58,12 @@ async function generateMetadataPreCrawl8({
   const isEn = locale === "en";
   const description = ensureMetaDescription(
     isEn
-      ? "Compare UK Ltd packages from £450 with Eteform (ACSP). London registered office included. Companies House £100 shown separately before you pay; one director's ID check included."
-      : "قارن باقات شركة Ltd من £450 مع إيتيفورم (ACSP). عنوان لندن مسجّل مشمول. رسم Companies House £100 يظهر منفصلاً قبل الدفع، وتحقق هوية مدير واحد مشمول.", locale, { formation: true });
+      ? "Compare UK Ltd packages from £450 with Eteform (ACSP). London office included; £100 Companies House shown before you pay. Pick a tier and start online."
+      : "قارن باقات Ltd من £450 مع إيتيفورم (ACSP). عنوان لندن مشمول، و£100 Companies House يظهر قبل الدفع — اختر باقتك وابدأ إلكترونياً.", locale, { formation: true });
   return {
     title: isEn
-      ? "UK Ltd packages from £450 — compare tiers"
-      : "باقات شركة Ltd من £450 — مقارنة الأسعار",
+      ? "Compare UK Ltd packages from £450 — clear pricing"
+      : "قارن باقات Ltd من £450 — أسعار واضحة قبل الدفع",
     description,
     keywords: formationKeywords(
       locale,
@@ -85,8 +85,8 @@ async function generateMetadataPreCrawl8({
     ),
     ...pageSocialMeta({
       title: isEn
-        ? "UK Ltd packages from £450 — compare tiers"
-        : "باقات شركة Ltd من £450 — مقارنة الأسعار",
+        ? "Compare UK Ltd packages from £450 — clear pricing"
+        : "قارن باقات Ltd من £450 — أسعار واضحة قبل الدفع",
       description,
       url: "/packages",
       locale,

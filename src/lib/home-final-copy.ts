@@ -546,8 +546,8 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "finalNote": "Remote formation · London address · Arabic and English support",
   "finalPrimary": "Start your UK company formation now",
   "finalWhatsapp": "Talk to a business advisor",
-  "seoTitle": "UK Company Formation for International Entrepreneurs | ETEFORM",
-  "metaDescription": "Register your UK limited company from abroad with ETEFORM. London registered office, official incorporation documents and professional Arabic and English support."
+  "seoTitle": "UK Company Formation from £450 for International Founders | ETEFORM",
+  "metaDescription": "Form a UK Ltd from abroad from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start online without travel."
 };
 
 export const HOME_FINAL_AR: HomeFinalCopy = {
@@ -1014,8 +1014,8 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "finalNote": "تأسيس عن بُعد · عنوان في لندن · دعم بالعربية والإنجليزية",
   "finalPrimary": "ابدأ تأسيس شركتك البريطانية الآن",
   "finalWhatsapp": "تحدث مع مستشار أعمال",
-  "seoTitle": "تأسيس شركة في بريطانيا عن بعد للأجانب | ETEFORM",
-  "metaDescription": "أسّس شركتك البريطانية من أي مكان دون سفر، مع عنوان مسجّل في لندن ودعم بالعربية والإنجليزية. باقات تبدأ من £450 + الرسوم الحكومية."
+  "seoTitle": "تأسيس شركة في بريطانيا عن بعد من £450 | ETEFORM",
+  "metaDescription": "أسّس شركة بريطانية عن بعد من £450 + £100 رسوم Companies House. عنوان مسجّل في لندن، مستندات رسمية، ودعم بالعربية — ابدأ إلكترونياً دون سفر."
 };
 
 export function getHomeFinalCopy(locale: string): HomeFinalCopy {

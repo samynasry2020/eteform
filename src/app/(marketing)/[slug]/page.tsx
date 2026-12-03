@@ -352,7 +352,7 @@ function ExtraServicePage({
             <Link href={L("/contact")} className="btn btn-outline-gold">
               {isEn ? "Contact us" : "تواصل معنا"}
             </Link>
-            <Link href={L("/order")} className="btn btn-outline-gold">
+            <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
               {isEn ? "Form a UK company" : "أسّس شركة UK"}
             </Link>
           </div>
@@ -587,8 +587,8 @@ function CountryServicePage({
       label: isEn ? "Full cost breakdown" : "جدول التكلفة الكامل",
     },
     {
-      href: L("/order"),
-      label: isEn ? "Start formation order" : "ابدأ طلب التأسيس",
+      href: L("/uk-company-formation"),
+      label: isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية",
     },
   ].filter(
     (item) =>
@@ -640,6 +640,21 @@ function CountryServicePage({
       .filter(Boolean),
   ].slice(0, 6);
 
+  /** Corridor pages that should pass internal equity to the Egypt money URL. */
+  const egyptEquityNeighbors = new Set([
+    "jordan",
+    "sudan",
+    "libya",
+    "morocco",
+    "palestine",
+    "lebanon",
+  ]);
+  const egyptDeepLink = {
+    href: L("/egypt"),
+    label: isEn
+      ? "UK Ltd formation from Egypt"
+      : "تأسيس شركة بريطانية من مصر",
+  };
   const deepGuides =
     country.slug === "egypt"
       ? [
@@ -663,6 +678,7 @@ function CountryServicePage({
           },
         ]
       : [
+          ...(egyptEquityNeighbors.has(country.slug) ? [egyptDeepLink] : []),
           {
             href: isEn ? L("/uk-company-formation") : L("/"),
             label: isEn
@@ -681,7 +697,7 @@ function CountryServicePage({
               ? "UK company formation cost 2026"
               : "تكلفة تأسيس شركة في بريطانيا 2026",
           },
-        ];
+        ].slice(0, 3);
 
   const geo = countryGeoAnswer(country.name, country.price, isEn);
   const pageAnchors = COUNTRY_PAGE_ANCHORS.filter((id) => {
@@ -934,7 +950,7 @@ function CountryServicePage({
           <div className="eteform-svc-hero-actions">
             {country.slug === "egypt" || country.slug === "saudi" ? (
               <>
-                <Link href={L("/packages")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn
                     ? "Start your UK company formation"
                     : "ابدأ تأسيس شركتك البريطانية"}
@@ -958,7 +974,7 @@ function CountryServicePage({
               </>
             ) : (
               <>
-                <Link href={L("/order")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn ? "Start formation" : "ابدأ التأسيس"}
                 </Link>
                 <WhatsAppClickLink
@@ -1057,10 +1073,10 @@ function CountryServicePage({
               <strong>{country.price}</strong>
             </div>
             <Link
-              href={L("/order")}
+              href={L("/uk-company-formation")}
               className="btn btn-gold eteform-svc-aside-cta"
             >
-              {isEn ? "Start order" : "ابدأ الطلب"}
+              {isEn ? "Start formation" : "ابدأ التأسيس"}
             </Link>
           </aside>
         </div>
@@ -1259,23 +1275,15 @@ function CountryServicePage({
 
         <ContentCta
           locale={locale}
-          primaryHref={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? "/packages"
-              : "/order"
-          }
+          primaryHref="/uk-company-formation"
           primaryLabel={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? isEn
-                ? "Start your UK company formation"
-                : "ابدأ تأسيس شركتك البريطانية"
-              : isEn
-                ? "Start formation"
-                : "ابدأ التأسيس"
+            isEn
+              ? "Start your UK company formation"
+              : "ابدأ تأسيس شركتك البريطانية"
           }
-          secondaryHref="/uk-company-formation"
+          secondaryHref="/packages"
           secondaryLabel={
-            isEn ? "Read the formation guide" : "اقرأ دليل التأسيس"
+            isEn ? "Compare packages" : "قارن الباقات"
           }
           whatsappSrc={`/${country.slug}`}
           whatsappLabel={
