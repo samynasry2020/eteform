@@ -425,6 +425,9 @@ export function pageSocialMeta(input: {
     locale,
   );
   const localizedPath = withLocalePrefix(input.url, locale);
+  const ogPath = input.query
+    ? `${localizedPath}?${input.query}`
+    : localizedPath;
   const image = input.image || siteConfig.ogImage;
   // OG/Twitter keep a readable brand suffix (not run through title template).
   const socialTitle = /Eteform/i.test(safeTitle)
@@ -436,7 +439,8 @@ export function pageSocialMeta(input: {
       type: input.ogType || "website",
       title: socialTitle,
       description,
-      url: absoluteUrl(localizedPath),
+      // Keep og:url aligned with canonical when query is meaningful (e.g. /guide?page=2).
+      url: absoluteUrl(ogPath),
       locale: ogLocale(locale),
       siteName: siteConfig.name,
       images: [
