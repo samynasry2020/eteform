@@ -104,22 +104,29 @@ async function generateMetadataPreCrawl8({
 
 /**
  * SEO #5: Next.js metadata always strips the trailing slash from a root URL
- * (https://eteform.com/ -> https://eteform.com), so the homepage canonical and
- * hreflang links are rendered as <link> tags (React hoists them into <head>)
- * instead of through `alternates`.
+ * (https://eteform.com/ -> https://eteform.com), so the homepage canonical,
+ * hreflang, and og:url are rendered as <link>/<meta> tags (React hoists them
+ * into <head>) instead of through `alternates` / openGraph.url.
  */
 function homeSocialMetaWithoutAlternates(
   title: string,
   description: string,
   locale: "ar" | "en",
 ): Metadata {
-  const { alternates: _alternates, ...rest } = pageSocialMeta({
+  const { alternates: _alternates, openGraph, ...rest } = pageSocialMeta({
     title,
     description,
     url: "/",
     locale,
   });
   void _alternates;
+  // Drop openGraph.url — Next strips the homepage trailing slash and that
+  // mismatches the manual canonical. HomeCanonicalLinks emits og:url.
+  if (openGraph && typeof openGraph === "object") {
+    const { url: _ogUrl, ...ogRest } = openGraph as Record<string, unknown>;
+    void _ogUrl;
+    return { ...rest, openGraph: ogRest as Metadata["openGraph"] };
+  }
   return rest;
 }
 
@@ -127,12 +134,11 @@ const HOME_AR_URL = "https://eteform.com/";
 const HOME_EN_URL = "https://eteform.com/en";
 
 function HomeCanonicalLinks({ locale }: { locale: "ar" | "en" }) {
+  const url = locale === "en" ? HOME_EN_URL : HOME_AR_URL;
   return (
     <>
-      <link
-        rel="canonical"
-        href={locale === "en" ? HOME_EN_URL : HOME_AR_URL}
-      />
+      <link rel="canonical" href={url} />
+      <meta property="og:url" content={url} />
       <link rel="alternate" hrefLang="ar" href={HOME_AR_URL} />
       <link rel="alternate" hrefLang="en" href={HOME_EN_URL} />
       <link rel="alternate" hrefLang="x-default" href={HOME_AR_URL} />
