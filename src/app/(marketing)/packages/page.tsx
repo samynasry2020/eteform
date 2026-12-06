@@ -11,6 +11,7 @@ import {
   professionalServiceJsonLd,
   speakableJsonLd,
 } from "@/components/seo/json-ld";
+import { BusinessBankingCompact } from "@/components/marketing/business-banking/section";
 import { ContentHero, PageFaqs } from "@/components/site/content-page";
 import { PackageGrid } from "@/components/site/package-grid";
 import { PackagePathChooser } from "@/components/site/package-path-chooser";
@@ -303,6 +304,15 @@ export default async function PackagesPage({ searchParams }: PageProps) {
             <Link href={L("/services/uk")} className="link-gold underline">
               {isEn ? "UK services" : "الخدمات البريطانية"}
             </Link>
+            {" · "}
+            <Link
+              href={L("/guide/cheapest-company-formation-europe-2026")}
+              className="link-gold underline"
+            >
+              {isEn
+                ? "Cheapest formation in Europe guide"
+                : "دليل أرخص تأسيس شركة في أوروبا"}
+            </Link>
           </p>
         </section>
       ) : null}
@@ -361,6 +371,10 @@ export default async function PackagesPage({ searchParams }: PageProps) {
           </div>
         </div>
       </section>
+
+      <div className="eteform-pkg-section">
+        <BusinessBankingCompact locale={locale} />
+      </div>
 
       <PageFaqs
         title={isEn ? "FAQ" : "أسئلة شائعة"}
