@@ -80,7 +80,7 @@ export type HomeFinalCopy = {
 };
 
 /** ISO date (YYYY-MM-DD) of the last real homepage content change (copy or hero); drives sitemap <lastmod>. */
-export const HOME_CONTENT_UPDATED = "2026-12-02";
+export const HOME_CONTENT_UPDATED = "2026-12-07";
 
 export const HOME_FINAL_EN: HomeFinalCopy = {
   "badge": "UK company formation & international business services",
@@ -552,7 +552,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
 
 export const HOME_FINAL_AR: HomeFinalCopy = {
   "badge": "تأسيس الشركات البريطانية وخدمات الأعمال الدولية",
-  "h1": "تأسيس شركة في بريطانيا عن بُعد من أي مكان في العالم",
+  "h1": "تأسيس شركة بريطانية عن بُعد من أي مكان في العالم",
   "lead": "امتلك شركتك البريطانية وابدأ أعمالك العالمية دون الحاجة إلى السفر أو الإقامة في المملكة المتحدة.\nتساعدك ETEFORM على تأسيس شركة Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن، ومستندات تأسيس رسمية، وخدمات متكاملة تناسب احتياجات رواد الأعمال والمستثمرين وأصحاب المشاريع الرقمية.\nسواء كنت تبدأ مشروعك الأول، أو تدير متجراً إلكترونياً، أو تخطط لتوسيع أعمالك خارج حدود بلدك، يمكنك تأسيس شركتك البريطانية وإدارة أعمالك من مكان إقامتك، مع دعم احترافي باللغة العربية والإنجليزية.",
   "heroPriceStrip": "باقات تأسيس الشركات تبدأ من £450\nأتعاب الخدمة، بالإضافة إلى £100 رسوم التسجيل الحكومية.",
   "heroTrustLine": "شركة بريطانية مسجّلة منذ 2015 | إجراءات إلكترونية | أسعار واضحة",
@@ -1014,7 +1014,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "finalNote": "تأسيس عن بُعد · عنوان في لندن · دعم بالعربية والإنجليزية",
   "finalPrimary": "ابدأ تأسيس شركتك البريطانية الآن",
   "finalWhatsapp": "تحدث مع مستشار أعمال",
-  "seoTitle": "تأسيس شركة في بريطانيا عن بعد من £450 | ETEFORM",
+  "seoTitle": "تأسيس شركة بريطانية عن بعد من £450 | ETEFORM",
   "metaDescription": "أسّس شركة بريطانية عن بعد من £450 + £100 رسوم Companies House. عنوان مسجّل في لندن، مستندات رسمية، ودعم بالعربية — ابدأ إلكترونياً دون سفر."
 };
 

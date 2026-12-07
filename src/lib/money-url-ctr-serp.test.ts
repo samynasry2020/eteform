@@ -8,16 +8,18 @@ import { sanitizeOwnedFormationHeadTitle } from "./head-term-sanitize";
 
 test("money URL AR titles keep ownership rules and surface price for CTR", () => {
   const home = getHomeFinalCopy("ar");
-  assert.match(home.seoTitle, /تأسيس شركة في بريطانيا/);
+  // Homepage owns the bare commercial head («بريطانية» matches GSC head query spelling).
+  assert.match(home.seoTitle, /تأسيس شركة بريطانية/);
   assert.match(home.seoTitle, /£450/);
   assert.equal(
     sanitizeOwnedFormationHeadTitle(home.seoTitle, "/", "ar"),
     home.seoTitle,
   );
 
+  // Process landing stays non-commercial so it does not steal the head SERP from /.
   const formation = getUkCompanyFormationLanding("ar");
-  assert.match(formation.seoTitle, /لغير المقيمين/);
-  assert.match(formation.seoTitle, /£450/);
+  assert.match(formation.seoTitle, /Companies House/);
+  assert.doesNotMatch(formation.seoTitle, /^تأسيس شركة بريطانية/);
   assert.equal(
     sanitizeOwnedFormationHeadTitle(
       formation.seoTitle,
@@ -44,8 +46,8 @@ test("money URL EN titles include from-price CTR hooks", () => {
   assert.match(home.seoTitle, /£450/);
 
   const formation = getUkCompanyFormationLanding("en");
-  assert.match(formation.seoTitle, /Non-Residents/i);
-  assert.match(formation.seoTitle, /£450/);
+  assert.match(formation.seoTitle, /Companies House/i);
+  assert.doesNotMatch(formation.seoTitle, /^UK company formation/i);
 
   const egypt = getEgyptUkFormationContent("en");
   assert.match(egypt.seoTitle, /From Egypt/i);
