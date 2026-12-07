@@ -5,7 +5,7 @@ export const homeContent = {
   brandKicker: "Eteform.com Ltd",
   registered: "مسجّلون لدى Companies House",
   // Head commercial intent owns on `/` (see home-final-copy + seo-keyword-url-map).
-  seoTitle: "تأسيس شركة في بريطانيا عن بُعد من £450 | Eteform",
+  seoTitle: "تأسيس شركة بريطانية عن بُعد من £450 | Eteform",
   h1: "تأسيس شركة في بريطانيا عن بُعد من £450",
   h1Sub:
     "Eteform.com Ltd شركة بريطانية مسجّلة منذ 2015 (09613257)، وهي مسجّلة حالياً كوكيل ACSP.",
@@ -491,6 +491,7 @@ export const footerExploreAr = [
     links: [
       { href: "/stripe-path", label: "مسار سترايب للعرب" },
       { href: "/amazon-seller", label: "باقة بائع Amazon" },
+      { href: "/business-banking", label: "الحسابات المصرفية للشركات" },
       { href: "/uk-banking", label: "بنوك لغير المقيم" },
       { href: "/services/uk", label: "خدمات إضافية" },
       { href: "/verify-identity", label: "تحقق الهوية" },
