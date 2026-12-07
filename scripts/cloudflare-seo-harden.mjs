@@ -172,7 +172,8 @@ const HTML_CONTENT_EXPRESSION = [
   'http.request.uri.path eq "/llms-full.txt"',
   'http.request.uri.path eq "/robots.txt"',
   'http.request.uri.path eq "/sitemap.xml"',
-  'starts_with(http.request.uri.path, "/sitemaps/")',
+  // Do not edge-cache /sitemaps/* — empty or retired children must 404 at origin
+  // without a sticky HIT of an old empty <urlset>.
 ].join(" or ");
 
 const HTML_CACHE_ACTION = {
