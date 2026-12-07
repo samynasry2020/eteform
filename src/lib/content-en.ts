@@ -393,7 +393,7 @@ export const homeContent = {
       id: "banking",
       title: "WorldFirst application support for the UK company",
       body: "From the Founder package we help prepare a WorldFirst application after receiving residential-address proof, a valid passport and company documents. WorldFirst determines eligibility, currencies and available details; approval is not guaranteed.",
-      href: "/uk-banking",
+      href: "/business-banking",
       cta: "Non-resident banking guide →",
     },
     {
@@ -501,7 +501,7 @@ export const footerExploreEn = [
     links: [
       { href: "/uk-company-formation", label: "UK Ltd registration" },
       { href: "/packages", label: "Formation packages" },
-      { href: "/compare-packages", label: "Compare packages" },
+      { href: "/packages", label: "Compare packages" },
       { href: "/uk-company-formation-cost", label: "UK formation cost" },
       { href: "/uk-ltd-for-arabs", label: "UK Ltd for Arabs" },
       {
@@ -517,7 +517,8 @@ export const footerExploreEn = [
     links: [
       { href: "/stripe-path", label: "Stripe path for Arabs" },
       { href: "/amazon-seller", label: "Amazon Seller pack" },
-      { href: "/uk-banking", label: "Banking for non-residents" },
+      { href: "/business-banking", label: "Business Banking" },
+      { href: "/business-banking", label: "Banking for non-residents" },
       { href: "/services/uk", label: "Add-on services" },
       { href: "/verify-identity", label: "Verify identity" },
       { href: "/service/ct600-filing", label: "CT600 Corporation Tax" },

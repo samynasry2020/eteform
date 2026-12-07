@@ -381,7 +381,7 @@ export const homeContent = {
       id: "banking",
       title: "مساعدة طلب WorldFirst للشركة البريطانية",
       body: "من باقة المؤسس نساعد في تجهيز طلب WorldFirst بعد اكتمال إثبات العنوان السكني وجواز السفر ومستندات الشركة. يحدد WorldFirst الأهلية والعملات والتفاصيل المتاحة، ولا نضمن القبول.",
-      href: "/uk-banking",
+      href: "/business-banking",
       cta: "دليل البنوك لغير المقيم ←",
     },
     {
@@ -475,7 +475,7 @@ export const footerExploreAr = [
     links: [
       { href: "/uk-company-formation", label: "خطوات التسجيل" },
       { href: "/packages", label: "باقات التأسيس" },
-      { href: "/compare-packages", label: "مقارنة الباقات" },
+      { href: "/packages", label: "مقارنة الباقات" },
       { href: "/uk-company-formation-cost", label: "تكلفة التأسيس" },
       { href: "/uk-ltd-for-arabs", label: "UK Ltd للعرب" },
       {
@@ -492,7 +492,7 @@ export const footerExploreAr = [
       { href: "/stripe-path", label: "مسار سترايب للعرب" },
       { href: "/amazon-seller", label: "باقة بائع Amazon" },
       { href: "/business-banking", label: "الحسابات المصرفية للشركات" },
-      { href: "/uk-banking", label: "بنوك لغير المقيم" },
+      { href: "/business-banking", label: "بنوك لغير المقيم" },
       { href: "/services/uk", label: "خدمات إضافية" },
       { href: "/verify-identity", label: "تحقق الهوية" },
       { href: "/service/ct600-filing", label: "إقرار CT600" },
