@@ -12,11 +12,13 @@ export const revalidate = 3600;
 
 type Params = { params: Promise<{ name: string }> };
 
-/** Child sitemaps: /sitemaps/pages.xml | catalog.xml | activities.xml | guides.xml */
+/** Child sitemaps: /sitemaps/pages.xml | catalog.xml | guides.xml.
+ *  activities.xml is intentionally not a segment — always 404 (no empty urlset). */
 export async function GET(_req: Request, { params }: Params) {
   const { name: raw } = await params;
   const name = raw.replace(/\.xml$/i, "");
-  if (!isSitemapSegment(name)) {
+  // Retired / empty children (e.g. activities) are not sitemap segments → 404.
+  if (!isSitemapSegment(name) || name === "activities") {
     return new NextResponse("Not Found", { status: 404 });
   }
 
