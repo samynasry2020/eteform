@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
 import { glossaryTerms } from "@/data/glossary";
-import {
-  shouldIncludeActivityInSitemap,
-  shouldIncludeServiceInSitemap,
-} from "@/lib/catalog-seo-policy";
+import { shouldIncludeServiceInSitemap } from "@/lib/catalog-seo-policy";
 import { allOriginCountrySlugs } from "@/lib/catalog-countries-resolve";
 import { isBlockedPublicCountry } from "@/lib/country-hub";
 import { getFaqCategories } from "@/lib/faq-data/localize";
@@ -23,16 +20,11 @@ import {
   englishCountryPath,
   localCountryPath,
 } from "@/lib/published-country-catalog";
-import {
-  listActivitySlugs,
-  listActivityTimestamps,
-} from "@/server/services/activities";
 import { getCatalog } from "@/server/services/catalog";
 import { listGuidePosts } from "@/server/services/wordpress";
 import { isCannibalizedGuideSlug } from "@/lib/guide-cannibalization-redirects";
 import { isHeadTermMergedSlug } from "@/lib/head-term-merge-301-2026-11-25";
 import {
-  shouldIncludeActivityTemplatesInSitemap,
   shouldIncludeCountryInSitemap,
   shouldIncludeExtraPageInSitemap,
   shouldIncludeFaqInSitemap,
@@ -44,7 +36,8 @@ import {
 export const SITEMAP_SEGMENTS = [
   "pages",
   "catalog",
-  "activities",
+  // activities omitted: templates are sitemap-excluded; empty urlset caused GSC
+  // errors. /sitemaps/activities.xml hard-404s via isSitemapSegment below.
   "guides",
 ] as const;
 
@@ -98,9 +91,9 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/certified-translation": "2026-07-18",
   "/services/uk": "2026-08-24",
   /** Agent discovery files (AR-only routes — no /en mirrors). */
-  "/llms.txt": "2026-11-14",
-  "/llms-full.txt": "2026-11-14",
-  "/.well-known/llms.txt": "2026-11-14",
+  "/llms.txt": "2026-12-07",
+  "/llms-full.txt": "2026-12-07",
+  "/.well-known/llms.txt": "2026-12-07",
 };
 
 /** Priority GEO markets refreshed with commercial Arabic targeting (2026-10-14). */
@@ -369,23 +362,6 @@ async function buildCatalogSegment(): Promise<MetadataRoute.Sitemap> {
   ]);
 }
 
-async function buildActivitiesSegment(): Promise<MetadataRoute.Sitemap> {
-  if (!shouldIncludeActivityTemplatesInSitemap()) {
-    return [];
-  }
-  const [activitySlugs, activityDates] = await Promise.all([
-    listActivitySlugs(),
-    listActivityTimestamps(),
-  ]);
-  return sortByPriority([
-    ...activitySlugs
-      .filter(shouldIncludeActivityInSitemap)
-      .flatMap((slug) =>
-        dualLocaleEntries(`/activity/${slug}`, activityDates.get(slug)),
-      ),
-  ]);
-}
-
 async function buildGuidesSegment(): Promise<MetadataRoute.Sitemap> {
   try {
     const [arPosts, enPosts] = await Promise.all([
@@ -469,8 +445,6 @@ export async function buildSitemapSegment(
       return buildPagesSegment();
     case "catalog":
       return buildCatalogSegment();
-    case "activities":
-      return buildActivitiesSegment();
     case "guides":
       return buildGuidesSegment();
   }
