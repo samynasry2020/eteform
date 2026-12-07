@@ -62,6 +62,7 @@ function isPrivateAppPath(pathname: string): boolean {
     bare.startsWith("/api") ||
     bare.startsWith("/internal") ||
     bare.startsWith("/dashboard") ||
+    bare.startsWith("/clientarea") ||
     bare.startsWith("/partner-desk") ||
     bare.startsWith("/hr-desk") ||
     bare.startsWith("/staff-desk") ||
@@ -77,6 +78,8 @@ function isPrivateAppPath(pathname: string): boolean {
     bare.startsWith("/reset-password") ||
     bare.startsWith("/invite") ||
     bare.startsWith("/verify-email") ||
+    bare.startsWith("/sign") ||
+    bare.startsWith("/pay") ||
     bare === "/order" ||
     bare.startsWith("/order/") ||
     bare === "/wa" ||
@@ -197,6 +200,11 @@ function applyLocaleCookie(
   response.headers.set(
     "Cloudflare-CDN-Cache-Control",
     cacheHeaders.cdnCacheControl,
+  );
+  // Ops signal: middleware policy before any later Cache-Control rewrite.
+  response.headers.set(
+    "x-eteform-cache-policy",
+    cacheHeaders.cdnCacheControl.includes("s-maxage") ? "public-html" : "no-store",
   );
 
   // HTTP Link canonical reinforces HTML <link rel=canonical> for crawlers
@@ -461,6 +469,12 @@ function applyAutoUiLang(request: NextRequest, response: NextResponse) {
   const code = uiLangFromCountry(countryCodeFromHeaders(request.headers));
   if (!code) return response;
   response.cookies.set(UI_LANG_COOKIE, code, localeCookieOptions());
+  // Cookie personalizes the shell — never share this response at the edge.
+  // applyLocaleCookie may have already advertised a public TTL; revoke it.
+  response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("CDN-Cache-Control", "no-store");
+  response.headers.set("Cloudflare-CDN-Cache-Control", "no-store");
+  response.headers.set("x-eteform-cache-policy", "no-store");
   return response;
 }
 
