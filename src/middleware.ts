@@ -374,7 +374,7 @@ const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
   "/en/guide/forming-uk-company-from-maghreb-guide-2026": "/en/algeria",
   "/en/guide/how-to-dissolve-uk-company-guide-2026": "/en/guide/uk-company-dissolution",
   "/en/guide/new-uk-company-laws-kyc-acsp-2026": "/en/acsp",
-  "/en/guide/opening-uk-business-bank-account-from-abroad-2026": "/en/uk-banking",
+  "/en/guide/opening-uk-business-bank-account-from-abroad-2026": "/en/business-banking",
   "/en/guide/uk-company-for-amazon-seller-guide-2026-2": "/en/guide/uk-company-for-amazon-seller-guide-2026",
   "/guide/2026/06/20/paye-first-uk-employee-uae-en": "/en/guide/uk-paye-and-hiring-guide-2026",
   "/guide/2026/06/24/uk-company-etsy-seller-guide-en": "/en/guide/uk-ecommerce-non-resident-guide-2026",
@@ -382,9 +382,11 @@ const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
   "/guide/uk-company-vs-estonia-e-residency-en": "/en/guide/uk-ltd-vs-ireland-estonia",
   "/guide/2026/06/24/uk-limited-vs-llp-partnership-en": "/en/company-types",
   "/guide/2026/06/24/vat-refund-process-uk-en": "/en/guide/uk-vat-guide-for-non-residents-2026",
-  // 5f — self-canonical owners.
-  "/service/formation-ltd": "/service/formation",
-  "/en/service/formation-ltd": "/en/service/formation",
+  // 5f — self-canonical owners / Phase 1 money keepers.
+  "/service/formation-ltd": "/packages",
+  "/en/service/formation-ltd": "/en/packages",
+  "/service/formation": "/packages",
+  "/en/service/formation": "/en/packages",
   "/service/apostille": "/document-legalisation",
   "/en/service/apostille": "/en/document-legalisation",
 };
@@ -949,8 +951,8 @@ export async function middleware(request: NextRequest) {
     const bareEarly = stripLocalePrefix(pathname).toLowerCase();
     const brandAliases: Record<string, string> = {
       "/stripe": "/stripe-path",
-      "/revolut": "/uk-banking",
-      "/wise": "/uk-banking",
+      "/revolut": "/business-banking",
+      "/wise": "/business-banking",
     };
     const brandDest = brandAliases[bareEarly];
     if (brandDest) {
@@ -1100,6 +1102,11 @@ export async function middleware(request: NextRequest) {
       // WorldFirst money-page owner is /business-banking; geo twins were near-duplicates.
       "/uae-banking": "/business-banking",
       "/us-banking": "/business-banking",
+      // Phase 1: one money page per intent (packages / banking).
+      "/compare-packages": "/packages",
+      "/service/formation": "/packages",
+      "/store/uk-company-formation": "/packages",
+      "/uk-banking": "/business-banking",
       "/vat": "/service/vat-registration",
       "/tax": "/annual-compliance",
       "/hmrc": "/annual-compliance",
@@ -1206,10 +1213,10 @@ export async function middleware(request: NextRequest) {
       "/london-office": "/service/registered-office",
       "/virtual-address": "/service/virtual-office",
       "/mail-forwarding": "/service/virtual-office",
-      "/bank-account": "/uk-banking",
-      "/business-bank": "/uk-banking",
-      "/open-bank-account": "/uk-banking",
-      "/wise-business": "/uk-banking",
+      "/bank-account": "/business-banking",
+      "/business-bank": "/business-banking",
+      "/open-bank-account": "/business-banking",
+      "/wise-business": "/business-banking",
       "/stripe-account": "/stripe-path",
       "/trademark-registration": "/uk-trademark-application",
       "/uk-trademark": "/uk-trademark-application",
@@ -1259,9 +1266,9 @@ export async function middleware(request: NextRequest) {
       "/registered-office-uk": "/service/registered-office",
       "/virtual-office-uk": "/service/virtual-office",
       "/london-address": "/service/registered-office",
-      "/uk-bank": "/uk-banking",
-      "/uk-bank-account": "/uk-banking",
-      "/business-account": "/uk-banking",
+      "/uk-bank": "/business-banking",
+      "/uk-bank-account": "/business-banking",
+      "/business-account": "/business-banking",
       "/close-company-uk": "/guide/uk-dissolution-vs-liquidation-2026",
       "/ds01": "/guide/uk-dissolution-vs-liquidation-2026",
       "/strike-off-uk": "/guide/uk-dissolution-vs-liquidation-2026",
@@ -1277,8 +1284,8 @@ export async function middleware(request: NextRequest) {
       "/gulf": "/uk-ltd-for-arabs",
       "/gcc": "/uk-ltd-for-arabs",
       "/paypal": "/stripe-path",
-      "/payoneer": "/uk-banking",
-      "/mercury": "/uk-banking",
+      "/payoneer": "/business-banking",
+      "/mercury": "/business-banking",
       "/etsy": "/guide/selling-on-etsy-as-arab-company-2026",
       "/ebay": "/amazon-seller",
       "/director": "/service/director-address",
@@ -2061,11 +2068,12 @@ export async function middleware(request: NextRequest) {
     if (
       bare === "/compare-uk-packages" ||
       bare === "/compare-activity-packages" ||
-      bare === "/compare-packages-vs-activities"
+      bare === "/compare-packages-vs-activities" ||
+      bare === "/compare-packages"
     ) {
       return seoRedirect(
         request,
-        withLocalePrefix("/compare-packages", localeHint),
+        withLocalePrefix("/packages", localeHint),
         { status: 301 },
       );
     }
@@ -2085,6 +2093,9 @@ export async function middleware(request: NextRequest) {
       // Duplicate-intent pairs (SEO #6): the marketing URL is the single winner.
       "acsp-identity-verification": "/identity-verification",
       "uk-trademark-application": "/uk-trademark-application",
+      // Phase 1: IN01 filing SKU → packages money page.
+      formation: "/packages",
+      "formation-ltd": "/packages",
       "formation-guarantee": "/uk-company-formation",
       "formation-dormant": "/service/dormant-accounts",
       "change-name": "/guide/how-to-change-uk-company-name-2026",
@@ -2097,7 +2108,7 @@ export async function middleware(request: NextRequest) {
       "bank-account": "/service/bank-referral",
       bank: "/service/bank-referral",
       stripe: "/stripe-path",
-      wise: "/uk-banking",
+      wise: "/business-banking",
       "director-service-address": "/service/director-address",
       nominee: "/guide/uk-nominee-director-shareholder-privacy-2026",
     };
