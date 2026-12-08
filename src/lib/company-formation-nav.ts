@@ -127,8 +127,8 @@ export const UK_PACKAGE_NAV_TIERS = [
     id: "founder",
     slug: "uk-founder",
     href: "/packages#founder",
-    labelAr: "Founder — £595",
-    labelEn: "Founder — £595",
+    labelAr: "Founder — £650",
+    labelEn: "Founder — £650",
   },
   {
     id: "business",

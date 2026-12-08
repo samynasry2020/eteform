@@ -257,7 +257,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       {
         title: "الحساب البنكي ومنصات الدفع",
         paragraphs: [
-          "الشركة البريطانية لا تأتي ومعها حساب بنكي، ولا تحتاج إلى حساب لتسجيلها. ومن باقة المؤسس (Founder) فما فوق، نساعدك بعد التأسيس في إعداد طلب حساب أعمال لدى WorldFirst وتقديمه. ورسوم باقة المؤسس £595، ويُضاف إليها التحقق من هوية كل شخص ورسم Companies House البالغ £100، تماماً كما في باقة البداية. وتتخذ WorldFirst قرار الأهلية والموافقة بنفسها، ولا يمكننا ضمان النتيجة. ولا نفتح حسابات بنكية في الإمارات ولا في أمريكا ولا في غيرهما. وتفاصيل مساعدة الطلب على صفحة [مساعدة طلب WorldFirst](/business-banking).",
+          "الشركة البريطانية لا تأتي ومعها حساب بنكي، ولا تحتاج إلى حساب لتسجيلها. ومن باقة المؤسس (Founder) فما فوق، نساعدك بعد التأسيس في إعداد طلب حساب أعمال لدى WorldFirst وتقديمه. ورسوم باقة المؤسس £650، ويُضاف إليها التحقق من هوية كل شخص ورسم Companies House البالغ £100، تماماً كما في باقة البداية. وتتخذ WorldFirst قرار الأهلية والموافقة بنفسها، ولا يمكننا ضمان النتيجة. ولا نفتح حسابات بنكية في الإمارات ولا في أمريكا ولا في غيرهما. وتفاصيل مساعدة الطلب على صفحة [مساعدة طلب WorldFirst](/business-banking).",
           "توقّع أسئلة عن مكان إقامة المديرين ومن أين تُدار الشركة. ومنصات الدفع تعمل بالطريقة نفسها، فكل منها يراجع الشركة بطريقته ويتخذ قراره. وتشرح صفحة [مسار Stripe](/stripe-path) ما يُطلب عادةً.",
           "من دبي وأبوظبي والشارقة كثيراً ما يتعثّر الملف عندما يكون الموقع أو صفحة المنتج أضعف من نشاط Companies House، أو عند تقديم Stripe قبل وجود حساب أعمال باسم الشركة، أو عند استخدام VPN. الترتيب العملي: شهادة + عنوان لندن المسجّل ← طلب WorldFirst (من المؤسس فما فوق) ← موقع واضح يطابق النشاط ← Stripe إن احتجته. لا نعد بموافقة البنك أو البوابة.",
           "تحويل الرصيد لاحقاً إلى بنك إماراتي مسار منفصل بينك وبين المزوّد وبنكك. ادفع أتعاب إيتيفورم عبر ما يظهر عند الدفع؛ للمساعدة راسل واتساب قبل الدفع.",
@@ -306,7 +306,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       {
         title: "Banking and payment platforms",
         paragraphs: [
-          "A UK company doesn't come with a bank account, and you don't need one to register it. From the Founder package upward, once the company exists, we help you prepare and submit a WorldFirst business account application. Founder is £595 as a package fee, with the identity check for each person and the £100 Companies House fee added on top, just as with Starter. WorldFirst makes its own decision on eligibility and approval, and we can't guarantee the outcome. We don't open bank accounts in the UAE, the US or anywhere else. Details of the application help are on [WorldFirst application help](/en/business-banking).",
+          "A UK company doesn't come with a bank account, and you don't need one to register it. From the Founder package upward, once the company exists, we help you prepare and submit a WorldFirst business account application. Founder is £650 as a package fee, with the identity check for each person and the £100 Companies House fee added on top, just as with Starter. WorldFirst makes its own decision on eligibility and approval, and we can't guarantee the outcome. We don't open bank accounts in the UAE, the US or anywhere else. Details of the application help are on [WorldFirst application help](/en/business-banking).",
           "Expect questions about where the directors live and where the business is run from. Payment platforms work the same way: each runs its own checks on the company and decides for itself. Our [Stripe path page](/en/stripe-path) explains what usually comes up.",
           "From Dubai, Abu Dhabi and Sharjah, files often stall when the website is weaker than the Companies House activity, when Stripe is applied for before a company business account exists, or when a VPN hides the real location. Practical order: certificate + London registered office → WorldFirst application (Founder+) → clear matching website → Stripe if needed. We do not promise bank or gateway approval.",
           "Moving balances later to a UAE bank is a separate step between you, the provider and your bank. Pay Eteform fees using the options shown at checkout; message WhatsApp before paying if you need help.",
@@ -409,7 +409,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "توقعات واقعية للبنوك",
-      body: "حساب الأعمال طلب منفصل. في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. وجود عقود العملاء أو مسودات الفواتير جاهزة يساعد أي مزود على فهم النشاط. راجع [الحسابات البنكية](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). تحويل الرصيد لاحقاً إلى بنك كويتي يعتمد على المزوّد وبنكك — لا نعد بطريقة تحويل بعينها.",
+      body: "حساب الأعمال طلب منفصل. في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. وجود عقود العملاء أو مسودات الفواتير جاهزة يساعد أي مزود على فهم النشاط. راجع [الحسابات البنكية](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). تحويل الرصيد لاحقاً إلى بنك كويتي يعتمد على المزوّد وبنكك — لا نعد بطريقة تحويل بعينها.",
     },
     {
       title: "الالتزامات السنوية والضرائب",
@@ -463,7 +463,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Banking expectations",
-      body: "A business account is a separate application. With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides. Having your client contracts or draft invoices ready helps any provider understand the activity. See [UK banking](/uk-banking). For payment gateways after the account, see the [Stripe path](/stripe-path). Moving balances later to a Kuwaiti bank depends on the provider and your bank — we do not promise a specific transfer method.",
+      body: "A business account is a separate application. With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides. Having your client contracts or draft invoices ready helps any provider understand the activity. See [UK banking](/business-banking). For payment gateways after the account, see the [Stripe path](/stripe-path). Moving balances later to a Kuwaiti bank depends on the provider and your bank — we do not promise a specific transfer method.",
     },
     {
       title: "Annual duties and tax",
@@ -579,7 +579,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "البنوك ومنصات الدفع",
-      body: "في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. ووجود مخطط ملكية واضح وشرح لمصدر الأموال يسهّل أي مراجعة، خاصة مع وجود مساهم اعتباري. راجع [الحسابات البنكية](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من الدوحة كثيراً ما يتعثّر الملف إذا قُدّم Stripe قبل حساب الأعمال أو إذا اختلف وصف النشاط عن Companies House — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك قطري يعتمد على المزوّد وبنكك.",
+      body: "في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. ووجود مخطط ملكية واضح وشرح لمصدر الأموال يسهّل أي مراجعة، خاصة مع وجود مساهم اعتباري. راجع [الحسابات البنكية](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من الدوحة كثيراً ما يتعثّر الملف إذا قُدّم Stripe قبل حساب الأعمال أو إذا اختلف وصف النشاط عن Companies House — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك قطري يعتمد على المزوّد وبنكك.",
     },
     {
       title: "الضرائب والالتزامات السنوية",
@@ -633,7 +633,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Banking and payment platforms",
-      body: "With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides eligibility. Clear ownership charts and source-of-funds explanations make any review smoother, especially with corporate shareholders. See [UK banking](/uk-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Doha, files often stall when Stripe is applied for before a business account exists or when the activity description does not match Companies House — we do not promise approval. Moving balances later to a Qatari bank depends on the provider and your bank.",
+      body: "With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides eligibility. Clear ownership charts and source-of-funds explanations make any review smoother, especially with corporate shareholders. See [UK banking](/business-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Doha, files often stall when Stripe is applied for before a business account exists or when the activity description does not match Companies House — we do not promise approval. Moving balances later to a Qatari bank depends on the provider and your bank.",
     },
     {
       title: "Tax and annual duties",
@@ -748,7 +748,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "البنوك ومنصات الدفع",
-      body: "في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. وإن كانت لديك شركة بحرينية أيضاً، فكن مستعداً لشرح حركة الأموال بين الكيانين. راجع [الحسابات البنكية](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من المنامة كثيراً ما يتعثّر الملف إذا اختلف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك بحريني يعتمد على المزوّد وبنكك.",
+      body: "في باقة Founder نساعدك في تجهيز وتقديم طلب WorldFirst، والقرار لها. وإن كانت لديك شركة بحرينية أيضاً، فكن مستعداً لشرح حركة الأموال بين الكيانين. راجع [الحسابات البنكية](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من المنامة كثيراً ما يتعثّر الملف إذا اختلف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك بحريني يعتمد على المزوّد وبنكك.",
     },
     {
       title: "الضرائب: نظامان",
@@ -801,7 +801,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
     },
     {
       title: "Banking and payment platforms",
-      body: "With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides. If you also have a Bahraini company, be ready to explain how money moves between the two. See [UK banking](/uk-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Manama, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to a Bahraini bank depends on the provider and your bank.",
+      body: "With the Founder package we help prepare and submit a WorldFirst application; WorldFirst decides. If you also have a Bahraini company, be ready to explain how money moves between the two. See [UK banking](/business-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Manama, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to a Bahraini bank depends on the provider and your bank.",
     },
     {
       title: "Tax: two systems",
@@ -912,7 +912,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "البنوك والمدفوعات من عُمان",
-        body: "شهادة التأسيس لا تفتح حساباً. الترتيب المعتاد: الشهادة والعنوان المسجل، ثم طلب حساب أعمال، ثم بوابة الدفع إذا لزم. في باقة Founder نساعد في تجهيز وتقديم طلب WorldFirst، وWorldFirst وحدها تقرر الأهلية والعملات والموافقة. لا نذكر بنكاً عُمانياً بعينه على أنه يقبل شركة بريطانية جديدة، لأن ذلك قرار كل بنك. راجع [الحسابات البنكية](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من مسقط وصلالة كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك عُماني يعتمد على المزوّد وبنكك.",
+        body: "شهادة التأسيس لا تفتح حساباً. الترتيب المعتاد: الشهادة والعنوان المسجل، ثم طلب حساب أعمال، ثم بوابة الدفع إذا لزم. في باقة Founder نساعد في تجهيز وتقديم طلب WorldFirst، وWorldFirst وحدها تقرر الأهلية والعملات والموافقة. لا نذكر بنكاً عُمانياً بعينه على أنه يقبل شركة بريطانية جديدة، لأن ذلك قرار كل بنك. راجع [الحسابات البنكية](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من مسقط وصلالة كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك عُماني يعتمد على المزوّد وبنكك.",
       },
       {
         title: "الضريبة في عُمان وفي بريطانيا",
@@ -927,7 +927,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "صفحات للقراءة بعدها",
-        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تكلفة التأسيس](/uk-company-formation-cost) · [تحقق الهوية](/identity-verification) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [الحسابات البنكية](/uk-banking) · [الإمارات](/uae) · [مصر](/egypt)",
+        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [تكلفة التأسيس](/uk-company-formation-cost) · [تحقق الهوية](/identity-verification) · [خطوات التسجيل](/uk-company-formation) · [ما هو ACSP](/acsp) · [الحسابات البنكية](/business-banking) · [الإمارات](/uae) · [مصر](/egypt)",
       },
       {
         title: "صف نشاطك ودولة العميل قبل الدفع",
@@ -961,7 +961,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Banking and payments from Oman",
-        body: "A certificate of incorporation does not open an account. A typical sequence is the certificate and registered office, then a business-account application, then a payment gateway if you need one. On the Founder package we help prepare and submit a WorldFirst application. WorldFirst alone decides eligibility, currencies and approval. We do not name an Omani bank as willing to accept a new UK company, because that is each bank's decision. See [UK banking](/uk-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Muscat and Salalah, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to an Omani bank depends on the provider and your bank.",
+        body: "A certificate of incorporation does not open an account. A typical sequence is the certificate and registered office, then a business-account application, then a payment gateway if you need one. On the Founder package we help prepare and submit a WorldFirst application. WorldFirst alone decides eligibility, currencies and approval. We do not name an Omani bank as willing to accept a new UK company, because that is each bank's decision. See [UK banking](/business-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Muscat and Salalah, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to an Omani bank depends on the provider and your bank.",
       },
       {
         title: "Tax in Oman and in the UK",
@@ -976,7 +976,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Pages to read next",
-        body: "[Home — start formation](/) · [Packages](/packages) · [formation cost](/uk-company-formation-cost) · [identity verification](/identity-verification) · [registration steps](/uk-company-formation) · [What is ACSP](/acsp) · [UK banking](/uk-banking) · [UAE](/uae) · [Egypt](/egypt)",
+        body: "[Home — start formation](/) · [Packages](/packages) · [formation cost](/uk-company-formation-cost) · [identity verification](/identity-verification) · [registration steps](/uk-company-formation) · [What is ACSP](/acsp) · [UK banking](/business-banking) · [UAE](/uae) · [Egypt](/egypt)",
       },
       {
         title: "Describe the work and the client's country before you pay",
@@ -1082,7 +1082,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "البنوك والمدفوعات",
-        body: "الشهادة خطوة قبل طلب الحساب، وليست موافقة بنكية. في باقة Founder نجهّز طلب WorldFirst ونقدّمه، والقرار لـ WorldFirst. لا نحدد بنكاً أردنياً على أنه يدعم الشركة البريطانية، لأن سياسات البنوك تتغير ولا نخمّنها. راجع [الحسابات البنكية](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من عمّان كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك أردني يعتمد على المزوّد وبنكك.",
+        body: "الشهادة خطوة قبل طلب الحساب، وليست موافقة بنكية. في باقة Founder نجهّز طلب WorldFirst ونقدّمه، والقرار لـ WorldFirst. لا نحدد بنكاً أردنياً على أنه يدعم الشركة البريطانية، لأن سياسات البنوك تتغير ولا نخمّنها. راجع [الحسابات البنكية](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من عمّان كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. تحويل الرصيد لاحقاً إلى بنك أردني يعتمد على المزوّد وبنكك.",
       },
       {
         title: "الضريبة في الأردن وفي بريطانيا",
@@ -1131,7 +1131,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Banking and payments",
-        body: "The certificate comes before an account application. It is not a banking approval. On the Founder package we prepare and submit a WorldFirst application, and WorldFirst decides. We do not name a Jordanian bank as supporting the UK company, because bank policies change and we do not guess them. See [UK banking](/uk-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Amman, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to a Jordanian bank depends on the provider and your bank.",
+        body: "The certificate comes before an account application. It is not a banking approval. On the Founder package we prepare and submit a WorldFirst application, and WorldFirst decides. We do not name a Jordanian bank as supporting the UK company, because bank policies change and we do not guess them. See [UK banking](/business-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Amman, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Moving balances later to a Jordanian bank depends on the provider and your bank.",
       },
       {
         title: "Tax in Jordan and in the UK",
@@ -1252,7 +1252,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "استلام المدفوعات: تسلسل بنكي واقعي",
-        body: "شهادة التأسيس وحدها لا تفتح حساباً بنكياً. الترتيب المعتاد: شهادة التأسيس والعنوان المسجل في بريطانيا. طلب حساب أعمال لدى مزود يقبل ملفك. موقع أو ملف تعريفي يطابق النشاط المعلن. ثم طلب بوابة الدفع. في باقة Founder نساعدك في تجهيز طلب WorldFirst وتقديمه. القرار في الأهلية والعملات المتاحة والموافقة يعود إلى WorldFirst وحدها، ولكل مزود معاييره الخاصة بالدول والأنشطة، وهي قابلة للتغير. لا نعد بفتح حساب ولا بقبول أي بوابة دفع. راجع [الحسابات البنكية بعد التأسيس](/uk-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من الدار البيضاء أو الرباط كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال. وبما أن المغرب يطبق تنظيماً للصرف يشرف عليه مكتب الصرف ([oc.gov.ma](https://www.oc.gov.ma/fr))، فتحقق مع مستشارك المغربي من القواعد التي تنطبق عليك بصفتك مقيماً قبل تحريك الأموال بين حساب الشركة وحساباتك الشخصية.",
+        body: "شهادة التأسيس وحدها لا تفتح حساباً بنكياً. الترتيب المعتاد: شهادة التأسيس والعنوان المسجل في بريطانيا. طلب حساب أعمال لدى مزود يقبل ملفك. موقع أو ملف تعريفي يطابق النشاط المعلن. ثم طلب بوابة الدفع. في باقة Founder نساعدك في تجهيز طلب WorldFirst وتقديمه. القرار في الأهلية والعملات المتاحة والموافقة يعود إلى WorldFirst وحدها، ولكل مزود معاييره الخاصة بالدول والأنشطة، وهي قابلة للتغير. لا نعد بفتح حساب ولا بقبول أي بوابة دفع. راجع [الحسابات البنكية بعد التأسيس](/business-banking). لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من الدار البيضاء أو الرباط كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال. وبما أن المغرب يطبق تنظيماً للصرف يشرف عليه مكتب الصرف ([oc.gov.ma](https://www.oc.gov.ma/fr))، فتحقق مع مستشارك المغربي من القواعد التي تنطبق عليك بصفتك مقيماً قبل تحريك الأموال بين حساب الشركة وحساباتك الشخصية.",
       },
       {
         title: "نظامان منفصلان للالتزامات",
@@ -1294,7 +1294,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Getting paid: a realistic banking sequence",
-        body: "A certificate of incorporation does not open a bank account by itself. The usual order: Certificate of incorporation and UK registered office. A business account application with a provider that accepts your profile. A website or profile that matches your stated activity. Then a payment gateway application. With the Founder package we help prepare and submit a WorldFirst application. WorldFirst alone decides eligibility, available currencies and approval; every provider has its own country and activity criteria, and these change. We do not promise an account or acceptance by any payment gateway. See [UK banking after formation](/uk-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Casablanca or Rabat, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists. Morocco operates exchange controls overseen by the Office des Changes ([oc.gov.ma](https://www.oc.gov.ma/fr)). Check with your Moroccan adviser which rules apply to you as a resident before moving money between the company account and your personal accounts.",
+        body: "A certificate of incorporation does not open a bank account by itself. The usual order: Certificate of incorporation and UK registered office. A business account application with a provider that accepts your profile. A website or profile that matches your stated activity. Then a payment gateway application. With the Founder package we help prepare and submit a WorldFirst application. WorldFirst alone decides eligibility, available currencies and approval; every provider has its own country and activity criteria, and these change. We do not promise an account or acceptance by any payment gateway. See [UK banking after formation](/business-banking). For gateways after the account, see the [Stripe path](/stripe-path). From Casablanca or Rabat, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists. Morocco operates exchange controls overseen by the Office des Changes ([oc.gov.ma](https://www.oc.gov.ma/fr)). Check with your Moroccan adviser which rules apply to you as a resident before moving money between the company account and your personal accounts.",
       },
       {
         title: "Two separate sets of obligations",
@@ -1414,7 +1414,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "الحسابات والمدفوعات: تحقق من الأهلية قبل الاعتماد عليها",
-        body: "افصل بين ثلاثة قرارات: تسجيل الشركة، وقبول حساب أعمال، وقبول خدمة تحصيل مدفوعات. قد يراجع المزود إقامتك التونسية، والمالكين، والنشاط، ومصدر الأموال، والعنوان التشغيلي، والموقع والعقود. قد تكون شركة بريطانية مؤهلة للتقديم بينما لا يستوفي صاحبها أو نشاطها شروط المنتج المطلوب. إذا كنت تفكر في WorldFirst، فاطلب تأكيد أهلية حالتك ونطاق المساعدة المتاح قبل الطلب. وإذا اتُّفق على المساعدة في تجهيز الطلب وتقديمه، فهي مساعدة في الطلب فقط، وليست ضمانًا لفتح الحساب أو لعملات أو مسارات تحويل محددة. القرار للمزود وحده. ولا نقدم وعدًا بقبول بنك آخر أو بوابة دفع، أو بوصول الأموال إلى تونس بطريقة بعينها. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من تونس العاصمة أو صفاقس كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. لا تلتزم أمام عميل بوسيلة تحصيل قبل التأكد من قبولها وتشغيلها فعليًا. راجع أيضاً [الحسابات البنكية](/uk-banking).",
+        body: "افصل بين ثلاثة قرارات: تسجيل الشركة، وقبول حساب أعمال، وقبول خدمة تحصيل مدفوعات. قد يراجع المزود إقامتك التونسية، والمالكين، والنشاط، ومصدر الأموال، والعنوان التشغيلي، والموقع والعقود. قد تكون شركة بريطانية مؤهلة للتقديم بينما لا يستوفي صاحبها أو نشاطها شروط المنتج المطلوب. إذا كنت تفكر في WorldFirst، فاطلب تأكيد أهلية حالتك ونطاق المساعدة المتاح قبل الطلب. وإذا اتُّفق على المساعدة في تجهيز الطلب وتقديمه، فهي مساعدة في الطلب فقط، وليست ضمانًا لفتح الحساب أو لعملات أو مسارات تحويل محددة. القرار للمزود وحده. ولا نقدم وعدًا بقبول بنك آخر أو بوابة دفع، أو بوصول الأموال إلى تونس بطريقة بعينها. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من تونس العاصمة أو صفاقس كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. لا تلتزم أمام عميل بوسيلة تحصيل قبل التأكد من قبولها وتشغيلها فعليًا. راجع أيضاً [الحسابات البنكية](/business-banking).",
       },
       {
         title: "التزامات بريطانية ومسائل تونسية منفصلة",
@@ -1458,7 +1458,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Banking and payments require separate approval",
-        body: "Distinguish incorporation, business-account approval and payment-processing approval. Providers may assess Tunisian residence, owners, activity, source of funds, operating address, website and contracts. A UK company may qualify to apply while its owner or activity fails a product’s criteria. If you are considering WorldFirst, ask us to confirm the options for your circumstances and the scope of any available application support before ordering. If preparation and submission support is agreed, it is application assistance only—not a guaranteed account, currencies or transfer routes. The provider decides. We do not promise acceptance by another bank or payment gateway, or a particular transfer route into Tunisia. For gateways after the account, see the [Stripe path](/stripe-path). From Tunis or Sfax, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Confirm approval and functionality before committing to a collection method. See also [UK banking](/uk-banking).",
+        body: "Distinguish incorporation, business-account approval and payment-processing approval. Providers may assess Tunisian residence, owners, activity, source of funds, operating address, website and contracts. A UK company may qualify to apply while its owner or activity fails a product’s criteria. If you are considering WorldFirst, ask us to confirm the options for your circumstances and the scope of any available application support before ordering. If preparation and submission support is agreed, it is application assistance only—not a guaranteed account, currencies or transfer routes. The provider decides. We do not promise acceptance by another bank or payment gateway, or a particular transfer route into Tunisia. For gateways after the account, see the [Stripe path](/stripe-path). From Tunis or Sfax, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Confirm approval and functionality before committing to a collection method. See also [UK banking](/business-banking).",
       },
       {
         title: "Separate UK and Tunisian obligations",
@@ -1580,7 +1580,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "الحسابات والمدفوعات: اختبر الأهلية قبل بناء خطتك عليها",
-        body: "قد يراجع مزود الحساب بلد إقامة المدير والمالك المستفيد، ومكان تشغيل النشاط، ونوع العملاء والمنتجات ومصدر الأموال. شهادة بريطانية وعنوان مسجل لا يختصران هذه المراجعة. قدّم عنوان إقامتك الجزائري الحقيقي، وبيّن مسار الخدمة أو البضاعة، ولا تستخدم بيانات توحي بإقامة بريطانية غير موجودة. راجع [الباقات الحالية](/packages) لمعرفة خدمة الحساب المشمولة، وأكّد معنا قبل الدفع اسم المزود ونطاق المساعدة وأهلية حالتك بوصفك مقيماً في الجزائر. لا نفترض قبول إقامتك أو نشاطك لدى مزود بعينه، ولا نضمن فتح حساب. يقرر المزود الأهلية والموافقة والخدمات المتاحة، وقد يطلب مستندات إضافية أو يرفض الطلب. وقبول حساب أعمال لا يعني قبول بوابة دفع؛ لكل مزود مراجعة مستقلة — راجع [مسار Stripe](/stripe-path). من الجزائر العاصمة أو وهران كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال. تحقّق أيضاً من وسيلة التحويل إلى الجزائر ومستنداتها قبل الالتزام بمواعيد دفع لعملائك. راجع [الحسابات البنكية](/uk-banking).",
+        body: "قد يراجع مزود الحساب بلد إقامة المدير والمالك المستفيد، ومكان تشغيل النشاط، ونوع العملاء والمنتجات ومصدر الأموال. شهادة بريطانية وعنوان مسجل لا يختصران هذه المراجعة. قدّم عنوان إقامتك الجزائري الحقيقي، وبيّن مسار الخدمة أو البضاعة، ولا تستخدم بيانات توحي بإقامة بريطانية غير موجودة. راجع [الباقات الحالية](/packages) لمعرفة خدمة الحساب المشمولة، وأكّد معنا قبل الدفع اسم المزود ونطاق المساعدة وأهلية حالتك بوصفك مقيماً في الجزائر. لا نفترض قبول إقامتك أو نشاطك لدى مزود بعينه، ولا نضمن فتح حساب. يقرر المزود الأهلية والموافقة والخدمات المتاحة، وقد يطلب مستندات إضافية أو يرفض الطلب. وقبول حساب أعمال لا يعني قبول بوابة دفع؛ لكل مزود مراجعة مستقلة — راجع [مسار Stripe](/stripe-path). من الجزائر العاصمة أو وهران كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال. تحقّق أيضاً من وسيلة التحويل إلى الجزائر ومستنداتها قبل الالتزام بمواعيد دفع لعملائك. راجع [الحسابات البنكية](/business-banking).",
       },
       {
         title: "الضرائب والصرف: راجع الجانبين قبل أول تحويل",
@@ -1618,7 +1618,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Banking and payments: check eligibility before relying on them",
-        body: "Providers may assess directors’ and beneficial owners’ residence, operating location, customers, products and funds. A UK certificate and registered address do not bypass those checks. Give your real Algerian residential address and explain the service or goods flow honestly. Check the [current packages](/packages) for the account service included, and confirm the provider, scope of assistance and eligibility of your Algeria-resident case with us before paying. We do not assume that a particular provider accepts your residence or activity, and we do not guarantee account opening. The provider decides eligibility, approval and available services and may request more documents or decline. Account approval does not secure payment-gateway approval: providers assess applications separately — see the [Stripe path](/stripe-path). From Algiers or Oran, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists. Check transfers to Algeria and supporting-document requirements before promising payment arrangements to customers. See also [UK banking](/uk-banking).",
+        body: "Providers may assess directors’ and beneficial owners’ residence, operating location, customers, products and funds. A UK certificate and registered address do not bypass those checks. Give your real Algerian residential address and explain the service or goods flow honestly. Check the [current packages](/packages) for the account service included, and confirm the provider, scope of assistance and eligibility of your Algeria-resident case with us before paying. We do not assume that a particular provider accepts your residence or activity, and we do not guarantee account opening. The provider decides eligibility, approval and available services and may request more documents or decline. Account approval does not secure payment-gateway approval: providers assess applications separately — see the [Stripe path](/stripe-path). From Algiers or Oran, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists. Check transfers to Algeria and supporting-document requirements before promising payment arrangements to customers. See also [UK banking](/business-banking).",
       },
       {
         title: "Tax and exchange controls: review both sides first",
@@ -1755,7 +1755,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "WorldFirst: مساعدة في الطلب فقط",
-        body: "نساعد في تجهيز وتقديم طلب WorldFirst ضمن نطاق الخدمة المتفق عليه. لا نضمن فتح حساب، أو بوابة دفع، أو عملة، أو مسار تحويل وتسوية إلى الهند. يراجع المزود الإقامة والملكية والنشاط والمستندات ويقرر بصورة مستقلة. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من بنغالورو أو مومباي أو حيدر آباد كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. وتبقى ملاءمة الخدمة وفحوص الامتثال والعقوبات مرتبطة بأطراف المعاملة ونشاطها؛ لا تعني الجنسية وحدها الموافقة. راجع أيضاً [الحسابات البنكية](/uk-banking).",
+        body: "نساعد في تجهيز وتقديم طلب WorldFirst ضمن نطاق الخدمة المتفق عليه. لا نضمن فتح حساب، أو بوابة دفع، أو عملة، أو مسار تحويل وتسوية إلى الهند. يراجع المزود الإقامة والملكية والنشاط والمستندات ويقرر بصورة مستقلة. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من بنغالورو أو مومباي أو حيدر آباد كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. وتبقى ملاءمة الخدمة وفحوص الامتثال والعقوبات مرتبطة بأطراف المعاملة ونشاطها؛ لا تعني الجنسية وحدها الموافقة. راجع أيضاً [الحسابات البنكية](/business-banking).",
       },
       {
         title: "مثال افتراضي: فريق SaaS في بيون",
@@ -1812,7 +1812,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "WorldFirst: application assistance only",
-        body: "We help prepare and submit a WorldFirst application within the agreed scope. This is no guarantee of an account, payment gateway, currency or settlement route to India. The provider independently assesses residence, ownership, activity and documents. For gateways after the account, see the [Stripe path](/stripe-path). From Bengaluru, Mumbai or Hyderabad, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Service suitability, compliance and sanctions checks depend on the parties and activity; nationality alone does not mean approval. See also [UK banking](/uk-banking).",
+        body: "We help prepare and submit a WorldFirst application within the agreed scope. This is no guarantee of an account, payment gateway, currency or settlement route to India. The provider independently assesses residence, ownership, activity and documents. For gateways after the account, see the [Stripe path](/stripe-path). From Bengaluru, Mumbai or Hyderabad, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Service suitability, compliance and sanctions checks depend on the parties and activity; nationality alone does not mean approval. See also [UK banking](/business-banking).",
       },
       {
         title: "Hypothetical example: a Pune SaaS team",
@@ -1918,7 +1918,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "الحسابات والمدفوعات: تحقق من الأهلية قبل الاعتماد عليها",
-        body: "قيد Companies House، وقبول حساب الأعمال، وقبول خدمة التحصيل ثلاثة قرارات مستقلة. قد يسأل المزود عن الإقامة في باكستان، والمالكين، والنشاط، ومصدر الأموال، والعنوان التشغيلي، والموقع والعقود. أهلية الشركة للتقديم لا تعني أن صاحبها أو نشاطه يستوفي شروط المنتج. نساعدك في تجهيز طلب WorldFirst وتقديمه ضمن الخدمة المتفق عليها. تراجع WorldFirst كل طلب وتقرر، ولا نضمن الموافقة ولا عملة أو مسار تحويل. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من لاهور أو كراتشي كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. لا تعد العميل بوسيلة تحصيل قبل أن تعمل فعلًا. راجع أيضاً [الحسابات البنكية](/uk-banking).",
+        body: "قيد Companies House، وقبول حساب الأعمال، وقبول خدمة التحصيل ثلاثة قرارات مستقلة. قد يسأل المزود عن الإقامة في باكستان، والمالكين، والنشاط، ومصدر الأموال، والعنوان التشغيلي، والموقع والعقود. أهلية الشركة للتقديم لا تعني أن صاحبها أو نشاطه يستوفي شروط المنتج. نساعدك في تجهيز طلب WorldFirst وتقديمه ضمن الخدمة المتفق عليها. تراجع WorldFirst كل طلب وتقرر، ولا نضمن الموافقة ولا عملة أو مسار تحويل. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من لاهور أو كراتشي كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. لا تعد العميل بوسيلة تحصيل قبل أن تعمل فعلًا. راجع أيضاً [الحسابات البنكية](/business-banking).",
       },
       {
         title: "التزامات بريطانية ومسائل باكستانية منفصلة",
@@ -1956,7 +1956,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Banking and payments require separate approval",
-        body: "Companies House registration, a business-account decision and a payment-collection decision stay separate. A provider may ask about residence in Pakistan, the owners, the activity, source of funds, the operating address, the website and the contracts. Being allowed to apply does not mean the owner or the activity meets that product’s tests. Eteform helps you prepare and submit a WorldFirst application as part of the agreed service. WorldFirst reviews each application and decides; we do not guarantee approval, a currency or a transfer route. For gateways after the account, see the [Stripe path](/stripe-path). From Lahore or Karachi, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Do not promise a client a collection method before it is actually working. See also [UK banking](/uk-banking).",
+        body: "Companies House registration, a business-account decision and a payment-collection decision stay separate. A provider may ask about residence in Pakistan, the owners, the activity, source of funds, the operating address, the website and the contracts. Being allowed to apply does not mean the owner or the activity meets that product’s tests. Eteform helps you prepare and submit a WorldFirst application as part of the agreed service. WorldFirst reviews each application and decides; we do not guarantee approval, a currency or a transfer route. For gateways after the account, see the [Stripe path](/stripe-path). From Lahore or Karachi, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. Do not promise a client a collection method before it is actually working. See also [UK banking](/business-banking).",
       },
       {
         title: "Separate UK and Pakistani obligations",
@@ -2380,7 +2380,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "الحسابات وحصيلة الصادرات والسلع",
-        body: "اعتبر أهلية الحساب قرارًا مستقلًا عن التأسيس. راجع متطلبات المزوّد المقترح في ضوء المالكين والإقامة والنشاط والمعاملات المتوقعة، قبل بناء نموذج العمل على إمكان استخدامه. ولا تجعل إصدار شهادة الشركة بديلًا عن مراجعة شروط استقبال المدفوعات. ونساعدك، ضمن نطاق الخدمة المتفق عليه، في تجهيز طلب WorldFirst وتقديمه؛ ويحدّد المزوّد الأهلية والعملات المتاحة ومسارات التحويل إلى تركيا، دون ضمان فتح الحساب. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من إسطنبول أو إزمير كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. وفي تصدير السلع من تركيا، حدّد المصدّر ونسّق الفواتير التجارية والبيان الجمركي ومسار التحصيل. تشرح [إرشادات وزارة التجارة بالإنجليزية](https://trade.gov.tr/customs-formalities/frequently-asked-questions/export-regime) التصريح لدى الجمارك وضوابط التصدير؛ ولا تلغي الفاتورة البريطانية هذه الإجراءات. ويعالج [تعميم الصادرات الصادر عن البنك المركزي التركي](https://www.tcmb.gov.tr/wps/wcm/connect/e90670f7-fc2e-453c-acd3-88098334b484/%C4%B0hracat+Genelgesi_Temmuz_2026.pdf?MOD=AJPERES) إعادة حصيلة الصادرات وتوثيقها، ويضع لها مهلة عامة قصوى قدرها 180 يومًا من التصدير الفعلي، مع استثناءات وترتيبات خاصة، ويعرّف شهادة قبول حصيلة التصدير، İBKB. قبل تغيير الجهة المصدرة للفواتير أو حساب التحصيل، اطلب من البنك التركي تصنيف المعاملة وتحديد المهل والاستثناءات ومتطلبات تحويل العملة المنطبقة عليها. ولا تطبّق قواعد صادرات السلع تلقائيًا على إيرادات البرمجيات أو الاستشارات؛ فمعاملتها تحتاج إلى مراجعة تخصها. راجع أيضاً [الحسابات البنكية](/uk-banking).",
+        body: "اعتبر أهلية الحساب قرارًا مستقلًا عن التأسيس. راجع متطلبات المزوّد المقترح في ضوء المالكين والإقامة والنشاط والمعاملات المتوقعة، قبل بناء نموذج العمل على إمكان استخدامه. ولا تجعل إصدار شهادة الشركة بديلًا عن مراجعة شروط استقبال المدفوعات. ونساعدك، ضمن نطاق الخدمة المتفق عليه، في تجهيز طلب WorldFirst وتقديمه؛ ويحدّد المزوّد الأهلية والعملات المتاحة ومسارات التحويل إلى تركيا، دون ضمان فتح الحساب. لبوابات الدفع بعد الحساب راجع [مسار Stripe](/stripe-path). من إسطنبول أو إزمير كثيراً ما يتعثّر الملف إذا اختلف وصف النشاط عن Companies House أو قُدّم Stripe قبل حساب الأعمال — لا نعد بموافقة. وفي تصدير السلع من تركيا، حدّد المصدّر ونسّق الفواتير التجارية والبيان الجمركي ومسار التحصيل. تشرح [إرشادات وزارة التجارة بالإنجليزية](https://trade.gov.tr/customs-formalities/frequently-asked-questions/export-regime) التصريح لدى الجمارك وضوابط التصدير؛ ولا تلغي الفاتورة البريطانية هذه الإجراءات. ويعالج [تعميم الصادرات الصادر عن البنك المركزي التركي](https://www.tcmb.gov.tr/wps/wcm/connect/e90670f7-fc2e-453c-acd3-88098334b484/%C4%B0hracat+Genelgesi_Temmuz_2026.pdf?MOD=AJPERES) إعادة حصيلة الصادرات وتوثيقها، ويضع لها مهلة عامة قصوى قدرها 180 يومًا من التصدير الفعلي، مع استثناءات وترتيبات خاصة، ويعرّف شهادة قبول حصيلة التصدير، İBKB. قبل تغيير الجهة المصدرة للفواتير أو حساب التحصيل، اطلب من البنك التركي تصنيف المعاملة وتحديد المهل والاستثناءات ومتطلبات تحويل العملة المنطبقة عليها. ولا تطبّق قواعد صادرات السلع تلقائيًا على إيرادات البرمجيات أو الاستشارات؛ فمعاملتها تحتاج إلى مراجعة تخصها. راجع أيضاً [الحسابات البنكية](/business-banking).",
       },
       {
         title: "الضرائب والالتزامات البريطانية المستمرة",
@@ -2418,7 +2418,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Accounts, export proceeds and goods",
-        body: "Treat account eligibility as a separate decision from formation. Review the proposed provider's requirements against your actual owners, residence, activity and expected transactions before building the business around it. Within the agreed service scope, we help prepare and submit a WorldFirst application; WorldFirst decides eligibility, available currencies and payment routes to Türkiye, and opening an account is not guaranteed. For gateways after the account, see the [Stripe path](/stripe-path). From Istanbul or Izmir, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. For Turkish goods exports, identify the exporter and keep the commercial invoices, customs declaration and payment trail consistent. The Ministry of Trade's [English export guidance](https://trade.gov.tr/customs-formalities/frequently-asked-questions/export-regime) explains declaration to customs and export controls. A UK invoice does not remove those procedures. The TCMB [Export Circular](https://www.tcmb.gov.tr/wps/wcm/connect/e90670f7-fc2e-453c-acd3-88098334b484/%C4%B0hracat+Genelgesi_Temmuz_2026.pdf?MOD=AJPERES) sets a general maximum of 180 days from actual export for bringing proceeds back, with exceptions and special arrangements, and defines the export proceeds acceptance certificate (İBKB). Before changing the invoicing entity or collection account, ask the Turkish bank to classify the transaction, identify applicable deadlines and exceptions, and confirm any conversion requirement. Do not apply goods-export rules automatically to software or consultancy receipts: their treatment needs its own review. See also [UK banking](/uk-banking).",
+        body: "Treat account eligibility as a separate decision from formation. Review the proposed provider's requirements against your actual owners, residence, activity and expected transactions before building the business around it. Within the agreed service scope, we help prepare and submit a WorldFirst application; WorldFirst decides eligibility, available currencies and payment routes to Türkiye, and opening an account is not guaranteed. For gateways after the account, see the [Stripe path](/stripe-path). From Istanbul or Izmir, files often stall when the activity description does not match Companies House or when Stripe is applied for before a business account exists — we do not promise approval. For Turkish goods exports, identify the exporter and keep the commercial invoices, customs declaration and payment trail consistent. The Ministry of Trade's [English export guidance](https://trade.gov.tr/customs-formalities/frequently-asked-questions/export-regime) explains declaration to customs and export controls. A UK invoice does not remove those procedures. The TCMB [Export Circular](https://www.tcmb.gov.tr/wps/wcm/connect/e90670f7-fc2e-453c-acd3-88098334b484/%C4%B0hracat+Genelgesi_Temmuz_2026.pdf?MOD=AJPERES) sets a general maximum of 180 days from actual export for bringing proceeds back, with exceptions and special arrangements, and defines the export proceeds acceptance certificate (İBKB). Before changing the invoicing entity or collection account, ask the Turkish bank to classify the transaction, identify applicable deadlines and exceptions, and confirm any conversion requirement. Do not apply goods-export rules automatically to software or consultancy receipts: their treatment needs its own review. See also [UK banking](/business-banking).",
       },
       {
         title: "Tax and continuing UK filings",
@@ -2544,7 +2544,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "صفحات للقراءة بعدها",
-        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [دليل فلسطين والأردن](/guide/uk-company-for-palestine-and-jordan-guide-2026) · [الأردن](/jordan) · [تحقق الهوية](/identity-verification) · [الحسابات البنكية](/uk-banking) · [ما هو ACSP](/acsp) · [مصر](/egypt)",
+        body: "[الرئيسية — ابدأ التأسيس](/) · [الباقات](/packages) · [دليل فلسطين والأردن](/guide/uk-company-for-palestine-and-jordan-guide-2026) · [الأردن](/jordan) · [تحقق الهوية](/identity-verification) · [الحسابات البنكية](/business-banking) · [ما هو ACSP](/acsp) · [مصر](/egypt)",
       },
       {
         title: "راجع الملاءمة على واتساب قبل الطلب",
@@ -2590,7 +2590,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Pages to read next",
-        body: "[Home — start formation](/) · [Packages](/packages) · [Palestine & Jordan guide](/guide/uk-company-for-palestine-and-jordan-guide-2026) · [Jordan](/jordan) · [identity verification](/identity-verification) · [UK banking](/uk-banking) · [What is ACSP](/acsp) · [Egypt](/egypt)",
+        body: "[Home — start formation](/) · [Packages](/packages) · [Palestine & Jordan guide](/guide/uk-company-for-palestine-and-jordan-guide-2026) · [Jordan](/jordan) · [identity verification](/identity-verification) · [UK banking](/business-banking) · [What is ACSP](/acsp) · [Egypt](/egypt)",
       },
       {
         title: "Check suitability on WhatsApp before you order",

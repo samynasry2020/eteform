@@ -269,8 +269,8 @@ const AR: EgyptUkFormationContent =
     {
       slug: "uk-founder",
       name: "FOUNDER — باقة المؤسس",
-      fees: "أتعاب الخدمة: £595",
-      total: "الإجمالي الأساسي للتأسيس: £695",
+      fees: "أتعاب الخدمة: £650",
+      total: "الإجمالي الأساسي للتأسيس: £750",
       blurb: "حل مناسب لرواد الأعمال المصريين الذين يتعاملون مع الأسواق الدولية.",
       includes: [
         "تأسيس شركة UK Ltd.",
@@ -1102,8 +1102,8 @@ const EN: EgyptUkFormationContent = {
     {
       slug: "uk-founder",
       name: "FOUNDER",
-      fees: "Service fee: £595",
-      total: "Eligible base total: £695",
+      fees: "Service fee: £650",
+      total: "Eligible base total: £750",
       blurb: "A strong fit for Egyptian founders serving international markets.",
       includes: [
         "UK Ltd formation.",

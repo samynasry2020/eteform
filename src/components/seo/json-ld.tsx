@@ -323,7 +323,7 @@ export function professionalServiceJsonLd(locale: SiteLocale = "ar"): JsonLd {
         {
           "@type": "Offer",
           name: isEn ? "Founder" : "المؤسس",
-          price: "595",
+          price: "650",
           priceCurrency: "GBP",
           seller: organizationRef(),
           description: isEn
