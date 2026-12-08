@@ -171,9 +171,9 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     },
     "uk-founder": {
       "description": "Professional formation with more privacy and extra support for non-resident founders — including a director service address and WorldFirst application help.",
-      "price": "£595",
+      "price": "£650",
       "priceNotes": [
-        "Eligible base total: £695 (package + Companies House £100)",
+        "Eligible base total: £750 (package + Companies House £100)",
         "Extra person IDV: £30 chip / £120 non-chip"
       ],
       "summary": "Formation, registered office, director service address, first Confirmation Statement prep and WorldFirst application help.",
@@ -529,6 +529,10 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     {
       "question": "How do I start?",
       "answer": "Check your company name with the search tool on this page, choose a package, then complete the online formation order."
+    },
+    {
+      "question": "How can I verify my identity for Companies House?",
+      "answer": "Eligible individuals can use the official Companies House verification routes or an authorised corporate service provider, subject to applicable requirements. IDVUK provides dedicated identity verification information and services, including options for eligible international customers. [Companies House Identity Verification through IDVUK](https://idvuk.com/)"
     }
   ],
   "faqButtons": [
@@ -639,9 +643,9 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     },
     "uk-founder": {
       "description": "تأسيس احترافي مع خصوصية أكبر ودعم إضافي لرواد الأعمال غير المقيمين، بما يشمل عنوان مراسلات للمدير والمساعدة في طلب حساب أعمال.",
-      "price": "£595",
+      "price": "£650",
       "priceNotes": [
-        "الإجمالي الأساسي للتأسيس: £695 (الباقة + Companies House £100)",
+        "الإجمالي الأساسي للتأسيس: £750 (الباقة + Companies House £100)",
         "تحقق إضافي: £30 بجواز شريحة / £120 بلا شريحة"
       ],
       "summary": "تأسيس، عنوان مسجّل، عنوان مراسلات للمدير، أول Confirmation Statement ومساعدة طلب WorldFirst.",
@@ -997,6 +1001,10 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     {
       "question": "كيف أبدأ تأسيس شركتي البريطانية؟",
       "answer": "ابدأ بفحص اسم شركتك باستخدام أداة البحث المتاحة على الموقع، ثم اختر الباقة المناسبة وأكمل طلب التأسيس الإلكتروني."
+    },
+    {
+      "question": "كيف يمكنني تأكيد هويتي لدى Companies House؟",
+      "answer": "يمكن للأشخاص المؤهلين استخدام مسارات التحقق الرسمية المتاحة لدى Companies House أو الاستفادة من خدمات مقدم خدمات مؤسسية معتمد وفقًا للمتطلبات المعمول بها. توفر IDVUK معلومات وخدمات متخصصة للتحقق من الهوية، بما يشمل خيارات للعملاء الدوليين وفقًا لشروط الأهلية. [التحقق من الهوية لدى Companies House عبر IDVUK](https://idvuk.com/ar)"
     }
   ],
   "faqButtons": [

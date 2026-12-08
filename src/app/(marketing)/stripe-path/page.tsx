@@ -39,7 +39,7 @@ const faqsAr = [
     id: "sp-package",
     question: "أي باقة Eteform أنسب لمسار Stripe؟",
     answer:
-      "كل باقات UK تشمل عنواناً مسجّلاً في لندن. ابدأ من Starter (£450) أو Founder (£595) حسب مستوى الخصوصية. يُضاف تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) و£100 Companies House منفصلان. قارن على [الباقات](/packages) ثم أكمل من [طلب التأسيس](/order).",
+      "كل باقات UK تشمل عنواناً مسجّلاً في لندن. ابدأ من Starter (£450) أو Founder (£650) حسب مستوى الخصوصية. يُضاف تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) و£100 Companies House منفصلان. قارن على [الباقات](/packages) ثم أكمل من [طلب التأسيس](/order).",
   },
   {
     id: "sp-approval",
@@ -72,7 +72,7 @@ const faqsEn = [
     id: "sp-package",
     question: "Which Eteform package fits the Stripe path?",
     answer:
-      "Every UK package includes a London registered office. Start with Starter (£450) or Founder (£595) depending on privacy needs. Add identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) and a separate £100 Companies House fee. Compare on [packages](/packages), then continue at [order](/order).",
+      "Every UK package includes a London registered office. Start with Starter (£450) or Founder (£650) depending on privacy needs. Add identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) and a separate £100 Companies House fee. Compare on [packages](/packages), then continue at [order](/order).",
   },
   {
     id: "sp-approval",
