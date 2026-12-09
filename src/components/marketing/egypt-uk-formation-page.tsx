@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BusinessBankingCompact } from "@/components/marketing/business-banking/section";
+import { IdvukReferral } from "@/components/marketing/idvuk-referral";
 import { CountryProcedurePicker } from "@/components/marketing/country-procedure-picker";
 import {
   JsonLdScript,
@@ -133,6 +135,28 @@ export function EgyptUkFormationPage({
       })),
     },
     faqJsonLd(c.faqs.map((f) => ({ question: f.q, answer: f.a }))),
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#formation-video`,
+      name: isEn
+        ? "UK company formation remotely without travel — from £450"
+        : "تأسيس شركة في بريطانيا عن بعد دون عناء السفر — من £450",
+      description: isEn
+        ? "How Egyptians can form a UK Ltd company remotely with Eteform: ACSP filing, identity checks, London registered address, and clear package pricing."
+        : "شرح تأسيس شركة في بريطانيا عن بعد من مصر مع Eteform: تقديم ACSP، التحقق من الهوية، عنوان مسجل في لندن، وأسعار باقات واضحة.",
+      thumbnailUrl: [
+        "https://i.ytimg.com/vi/ZtKWVdGbMKY/maxresdefault.jpg",
+        "https://i.ytimg.com/vi/ZtKWVdGbMKY/hqdefault.jpg",
+      ],
+      uploadDate: "2026-12-06T14:07:14+00:00",
+      duration: "PT1M20S",
+      embedUrl:
+        "https://www.youtube-nocookie.com/embed/ZtKWVdGbMKY?rel=0&modestbranding=1",
+      contentUrl: "https://www.youtube.com/watch?v=ZtKWVdGbMKY",
+      inLanguage: isEn ? "en" : "ar",
+      publisher: organizationRef(),
+    },
   ];
 
   return (
@@ -221,6 +245,42 @@ export function EgyptUkFormationPage({
             <Link href={L("/uk-company-formation")} className="btn btn-gold ukf-inline-cta">
               {c.introCta}
             </Link>
+          </section>
+
+          <section className="ukf-section" aria-labelledby="euk-video">
+            <h2 id="euk-video" className="ukf-section-title">
+              {isEn
+                ? "Watch: form a UK company from Egypt remotely"
+                : "شاهد: تأسيس شركة في بريطانيا عن بعد من مصر"}
+            </h2>
+            <p className="ukf-section-lead">
+              {isEn
+                ? "A short walkthrough of remote UK Ltd formation for founders outside the UK — including pricing from £450 plus Companies House fees."
+                : "شرح مختصر لتأسيس شركة بريطانية Ltd عن بعد للمؤسسين من مصر والعالم العربي — مع الأسعار من £450 بالإضافة إلى رسوم Companies House."}
+            </p>
+            <div className="ukf-video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ZtKWVdGbMKY?rel=0&modestbranding=1"
+                title={
+                  isEn
+                    ? "UK company formation remotely without travel"
+                    : "تأسيس شركة في بريطانيا عن بعد دون عناء السفر"
+                }
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <p className="ukf-section-lead">
+              <a
+                href="https://www.youtube.com/watch?v=ZtKWVdGbMKY"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {isEn ? "Open on YouTube" : "افتح على يوتيوب"}
+              </a>
+            </p>
           </section>
 
           <section className="ukf-section" aria-labelledby="euk-benefits">
@@ -510,6 +570,13 @@ export function EgyptUkFormationPage({
               </Link>
             </div>
           </section>
+
+          <IdvukReferral
+            locale={locale}
+            variant="overseas"
+            className="ukf-section"
+            headingClassName="ukf-section-title"
+          />
 
           <section className="ukf-section" aria-labelledby="euk-process">
             <h2 id="euk-process" className="ukf-section-title">
@@ -807,6 +874,8 @@ export function EgyptUkFormationPage({
                 : `آخر مراجعة: ${c.lastReviewed}`}
             </p>
           </section>
+
+          <BusinessBankingCompact locale={locale} />
 
           <section className="ukf-final" aria-labelledby="euk-final">
             <p className="ukf-kicker">{c.finalEyebrow}</p>

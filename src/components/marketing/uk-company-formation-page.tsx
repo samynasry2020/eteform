@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BusinessBankingCompact } from "@/components/marketing/business-banking/section";
 import {
   JsonLdScript,
   breadcrumbJsonLd,
@@ -9,7 +10,9 @@ import {
   webpageJsonLd,
 } from "@/components/seo/json-ld";
 import { UkFormationReviews } from "@/components/marketing/uk-formation-reviews";
+import { IdvukReferral } from "@/components/marketing/idvuk-referral";
 import { versionedAsset } from "@/lib/asset-version";
+import { linkifyMarkdownAndPaths } from "@/lib/linkify-internal-paths";
 import type { SiteLocale } from "@/lib/locale";
 import { withLocalePrefix } from "@/lib/locale";
 import { ukFormationPageMedia } from "@/lib/page-media";
@@ -37,6 +40,10 @@ type Props = {
   packages: UkPackageCard[];
 };
 
+const FORMATION_VIDEO_ID = "ZtKWVdGbMKY";
+const FORMATION_VIDEO_EMBED = `https://www.youtube-nocookie.com/embed/${FORMATION_VIDEO_ID}?rel=0&modestbranding=1`;
+const FORMATION_VIDEO_UPLOAD = "2026-12-06T14:07:14+00:00";
+
 export function UkCompanyFormationPage({ locale, packages }: Props) {
   const isEn = locale === "en";
   const L = (path: string) => withLocalePrefix(path, locale);
@@ -47,6 +54,12 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
   const heroSrc = versionedAsset(ukFormationPageMedia.hero);
   const docsSrc = versionedAsset(ukFormationPageMedia.documents);
   const alt = isEn ? ukFormationPageMedia.altEn : ukFormationPageMedia.altAr;
+  const videoName = isEn
+    ? "UK company formation remotely without travel — from £450"
+    : "تأسيس شركة في بريطانيا عن بعد دون عناء السفر — من £450";
+  const videoDescription = isEn
+    ? "How to form a UK Ltd company remotely with Eteform: ACSP filing, identity checks, London registered address, and clear package pricing from £450 plus Companies House fees."
+    : "شرح تأسيس شركة في بريطانيا عن بعد مع Eteform: تقديم ACSP، التحقق من الهوية، عنوان مسجل في لندن، وأسعار باقات واضحة من £450 بالإضافة إلى رسوم Companies House.";
 
   const packageCtas: Record<string, string> = isEn
     ? {
@@ -107,6 +120,23 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
             inLanguage: locale,
             publisher: organizationRef(),
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "@id": `${pageUrl}#formation-video`,
+            name: videoName,
+            description: videoDescription,
+            thumbnailUrl: [
+              `https://i.ytimg.com/vi/${FORMATION_VIDEO_ID}/maxresdefault.jpg`,
+              `https://i.ytimg.com/vi/${FORMATION_VIDEO_ID}/hqdefault.jpg`,
+            ],
+            uploadDate: FORMATION_VIDEO_UPLOAD,
+            duration: "PT1M20S",
+            embedUrl: FORMATION_VIDEO_EMBED,
+            contentUrl: `https://www.youtube.com/watch?v=${FORMATION_VIDEO_ID}`,
+            inLanguage: isEn ? "en" : "ar",
+            publisher: organizationRef(),
+          },
         ]}
       />
 
@@ -123,7 +153,7 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
             <p className="ukf-kicker">{c.kicker}</p>
             <h1 className="ukf-h1">{c.h1}</h1>
             <p className="ukf-lead ukf-lead-strong">{c.subtitle}</p>
-            <p className="ukf-lead">{c.lead}</p>
+            <p className="ukf-lead">{linkifyMarkdownAndPaths(c.lead, locale)}</p>
             <div className="ukf-price-card" aria-label={c.priceEyebrow}>
               <p className="ukf-price-eyebrow">{c.priceEyebrow}</p>
               <p className="ukf-price-total">{c.priceTotal}</p>
@@ -170,6 +200,34 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
               </div>
             ))}
           </div>
+
+          <section className="ukf-section" aria-labelledby="ukf-video">
+            <h2 id="ukf-video" className="ukf-section-title">
+              {isEn
+                ? "Watch: form a UK company remotely"
+                : "شاهد: تأسيس شركة في بريطانيا عن بعد"}
+            </h2>
+            <p className="ukf-section-lead">{videoDescription}</p>
+            <div className="ukf-video-frame">
+              <iframe
+                src={FORMATION_VIDEO_EMBED}
+                title={videoName}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <p className="ukf-section-lead">
+              <a
+                href={`https://www.youtube.com/watch?v=${FORMATION_VIDEO_ID}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {isEn ? "Open on YouTube" : "افتح على يوتيوب"}
+              </a>
+            </p>
+          </section>
 
           <section className="ukf-section" aria-labelledby="ukf-intro">
             <h2 id="ukf-intro" className="ukf-section-title">{c.introHeading}</h2>
@@ -543,6 +601,13 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
             </p>
           </section>
 
+          <IdvukReferral
+            locale={locale}
+            variant="directors"
+            className="ukf-section"
+            headingClassName="ukf-section-title"
+          />
+
           <section className="ukf-section" aria-labelledby="ukf-faq">
             <h2 id="ukf-faq" className="ukf-section-title">{c.faqsHeading}</h2>
             <p className="ukf-faq-reviewed">
@@ -563,6 +628,8 @@ export function UkCompanyFormationPage({ locale, packages }: Props) {
               ))}
             </div>
           </section>
+
+          <BusinessBankingCompact locale={locale} />
 
           <section className="ukf-final-cta ukf-section" aria-labelledby="ukf-final">
             <h2 id="ukf-final">{c.finalHeading}</h2>
