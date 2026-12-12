@@ -57,7 +57,10 @@ const RESIDENTIAL_ADDRESS_AR =
 const RESIDENTIAL_ADDRESS_EN =
   "Al-Khass, Al-Huwayr (Al-Ezz district), Basra, Iraq";
 
-const CLIENT_PASSWORD = `HosteDay@Uk${randomBytes(3).toString("hex")}!`;
+/** Runtime-only temp password for admin handoff — never a fixed secret in source. */
+function makeAdminTempPassword(): string {
+  return randomBytes(12).toString("base64url");
+}
 
 const DOCS_DIR = "/tmp/hosteday-docs";
 const FILES = {
@@ -179,7 +182,9 @@ async function main() {
     where: { user: { email: CLIENT_EMAIL } },
   });
 
-  const { user, created, passwordPlain } = await ensureClient(CLIENT_PASSWORD);
+  const { user, created, passwordPlain } = await ensureClient(
+    makeAdminTempPassword(),
+  );
   if (user.notifyEmail || user.notifyWhatsapp) {
     throw new Error("Client notify flags must stay false");
   }
