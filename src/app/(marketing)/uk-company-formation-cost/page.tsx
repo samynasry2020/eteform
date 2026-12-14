@@ -70,10 +70,10 @@ const sectionsAr: ContentSection[] = [
   },
   {
     title: "أتعاب Eteform مقابل رسم Companies House",
-    body: "أتعابنا تبدأ من £450 لباقة البداية (Starter). عند الدفع على باقة البداية: £450 باقة + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House.\n\nالباقات الأعلى: Founder £595، Business £850، Premium £1,600 — كلها بالجنيه، مع نفس بنود التحقق والرسم الحكومي المنفصلين.",
+    body: "أتعابنا تبدأ من £450 لباقة البداية (Starter). عند الدفع على باقة البداية: £450 باقة + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House.\n\nالباقات الأعلى: Founder £650، Business £850، Premium £1,600 — كلها بالجنيه، مع نفس بنود التحقق والرسم الحكومي المنفصلين.",
     bullets: [
       "Starter £450 — تأسيس + عنوان مسجّل بلندن",
-      "Founder £595 — يضيف خصوصية عنوان المدير",
+      "Founder £650 — يضيف خصوصية عنوان المدير",
       "Business £850 — عنوان تجاري كامل مع فرز البريد",
       "Premium £1,600 — عنوان Plus + رد هاتفي بريطاني",
       "رسم Companies House £100 — يُحسب بالسعر الرسمي وقت التقديم",
@@ -106,10 +106,10 @@ const sectionsEn: ContentSection[] = [
   },
   {
     title: "Eteform fees vs Companies House",
-    body: "Our fees start from £450 for Starter. At Starter checkout: £450 package + identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House.\n\nHigher tiers: Founder £595, Business £850, Premium £1,600 — all in GBP, with the same separate IDV and government fee lines.",
+    body: "Our fees start from £450 for Starter. At Starter checkout: £450 package + identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House.\n\nHigher tiers: Founder £650, Business £850, Premium £1,600 — all in GBP, with the same separate IDV and government fee lines.",
     bullets: [
       "Starter £450 — formation + London registered office",
-      "Founder £595 — adds director-address privacy",
+      "Founder £650 — adds director-address privacy",
       "Business £850 — full trading address with mail sorting",
       "Premium £1,600 — Plus address + UK phone answering",
       "Companies House £100 — at the official rate when we file",
@@ -214,14 +214,14 @@ export default async function UkCompanyFormationCostPage({
   const rows: [string, ReactNode, string][] = isEn
     ? [
         ["Starter (service)", "£450", "one director's ID check included (£30 per additional person, £120 without a chip) + £100 Companies House"],
-        ["Founder / Business / Premium", "£595 / £850 / £1,600", "Director privacy → trading address → phone"],
+        ["Founder / Business / Premium", "£650 / £850 / £1,600", "Director privacy → trading address → phone"],
         ["Identity verification", "Included / +£90 / £30 / £120", "Required on every standard package: one director with a chip passport included (without a chip: the included £30 is credited and you pay £90 more); £30 per additional person, £120 without a chip"],
         ["Companies House filing", "£100", "Paid at filing — separate line"],
         ["Year-one compliance", "Varies", "CS01 + accounting if trading"],
       ]
     : [
         ["البداية — Starter (أتعاب)", "£450", "تحقق هوية مدير واحد مشمول (£30 لكل شخص إضافي، و£120 بلا شريحة) + رسم CH £100"],
-        ["المؤسس / الأعمال / بريميوم", "£595 / £850 / £1,600", "خصوصية المدير ← عنوان تجاري ← هاتف"],
+        ["المؤسس / الأعمال / بريميوم", "£650 / £850 / £1,600", "خصوصية المدير ← عنوان تجاري ← هاتف"],
         ["تحقق الهوية", "مشمول / +£90 / £30 / £120", "إجباري في كل باقة قياسية: تحقق مدير واحد بجواز ذي شريحة مشمول (لو الجواز بلا شريحة: يُخصم الـ£30 المشمولة وتدفع £90 زيادة)؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة"],
         ["تسجيل Companies House", "£100", "يُدفع عند التقديم — بند منفصل"],
         ["امتثال السنة الأولى", "يتفاوت", "CS01 + محاسبة عند النشاط"],
