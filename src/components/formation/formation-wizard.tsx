@@ -528,6 +528,10 @@ export function FormationWizard({
   // Samy 11:52 PM PT: £650 Commercial Business Address is not offered with either formation package.
   const hiddenAddonIds = useMemo(() => {
     const slug = selectedPackage && !selectedActivity ? selectedPackage.slug : "";
+    // Iraq Startup is package-only at $350 — no chargeable catalog add-ons.
+    if (isIraqStartupPackageSlug(slug)) {
+      return new Set((schema?.addons || []).map((a) => a.id));
+    }
     if (slug !== "uk-starter" && slug !== "uk-business") return new Set<string>();
     return new Set(
       (schema?.addons || [])
@@ -549,6 +553,11 @@ export function FormationWizard({
       });
     }
   }, [state.addon_ids, includedAddonIds, persist]);
+  useEffect(() => {
+    if (!isIraqStartupPackageSlug(selectedPackage?.slug)) return;
+    if (state.addon_ids.length === 0 && state.selected_options.length === 0) return;
+    persist({ addon_ids: [], selected_options: [] });
+  }, [selectedPackage?.slug, state.addon_ids, state.selected_options, persist]);
   const activePaymentMethods = schema?.paymentMethods?.length
     ? schema.paymentMethods
     : [];

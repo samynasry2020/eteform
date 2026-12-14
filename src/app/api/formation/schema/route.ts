@@ -27,10 +27,7 @@ export async function GET(request: NextRequest) {
         paymentMethods: [],
         fees: { companiesHouse: 135 },
         currency: { code: "USD", prefix: "$" },
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to load formation schema",
+        error: "Failed to load formation schema",
       },
       { status: 200 },
     );

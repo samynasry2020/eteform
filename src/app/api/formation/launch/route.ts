@@ -23,6 +23,7 @@ import {
   IRAQ_STARTUP_PROMO_ID,
   isIraqStartupPackageSlug,
 } from "@/lib/iraq-startup-promo";
+import { escapeHtml } from "@/lib/html-helpers";
 import { formationLaunchSchema } from "@/lib/validation/formation";
 
 import { auth } from "@/server/auth";
@@ -226,6 +227,29 @@ export async function POST(request: Request) {
     }
     const optionsTotal = optionsResult.total;
 
+    if (iraqStartupOffer) {
+      if (addonPrices.length > 0 || optionsTotal > 0) {
+        return NextResponse.json(
+          {
+            error: isEn
+              ? "Iraq Startup is package-only at $350 — remove extra add-ons or paid options"
+              : "باقة Iraq Startup بسعر $350 فقط — احذف الإضافات أو الخيارات المدفوعة",
+          },
+          { status: 400 },
+        );
+      }
+      if (Math.round(packagePrice) !== IRAQ_STARTUP_PRICE_USD) {
+        return NextResponse.json(
+          {
+            error: isEn
+              ? "Iraq Startup price mismatch"
+              : "سعر باقة Iraq Startup غير مطابق",
+          },
+          { status: 400 },
+        );
+      }
+    }
+
     const customFieldsResult = await validatePackageCustomFieldValues(
       packageId,
       body.custom_field_values || {},
@@ -393,10 +417,13 @@ export async function POST(request: Request) {
       : "";
 
     const { notifyAdmin } = await import("@/server/services/email");
+    const adminClientName = escapeHtml(user?.name || body.company_name || "");
+    const adminClientEmail = escapeHtml(user?.email || "—");
+    const adminCompanyName = escapeHtml(body.company_name || "");
     void notifyAdmin(
       `🛒 أوردر جديد #${order.orderNumber}`,
-      `<p style="line-height:1.8;color:#9CA3AF;">العميل: ${user?.name || body.company_name} (${user?.email || "—"})</p>
-       <p style="line-height:1.8;color:#9CA3AF;">الشركة: ${body.company_name}</p>
+      `<p style="line-height:1.8;color:#9CA3AF;">العميل: ${adminClientName} (${adminClientEmail})</p>
+       <p style="line-height:1.8;color:#9CA3AF;">الشركة: ${adminCompanyName}</p>
        <p style="line-height:1.8;color:#9CA3AF;">الإجمالي: <strong style="color:#E8D49A;">${iraqStartupOffer ? "$" : "£"}${Math.round(quote.total)}${iraqStartupOffer ? " USD" : ""}</strong></p>`,
     );
 

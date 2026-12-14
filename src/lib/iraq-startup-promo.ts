@@ -125,13 +125,23 @@ export function iraqStartupWhatsAppHref(locale: IraqStartupLocale): string {
   return `https://wa.me/447418316616?text=${encodeURIComponent(text)}`;
 }
 
-/** Cloudflare country when request clearly came through CF. */
+/**
+ * Cloudflare country for the paid IAMIRAQI gate.
+ * Requires CF-Ray + CF-Connecting-IP + CF-IPCountry (same edge markers Cloudflare
+ * sets when it proxies a request). Client-forged headers remain possible if the
+ * origin is reachable without Cloudflare; keep the origin CF-only at the edge.
+ */
 export function cloudflareCountryFromHeaders(headers: Headers): string | null {
-  const ray = headers.get("cf-ray");
+  const ray = (headers.get("cf-ray") || "").trim();
+  const connecting = (headers.get("cf-connecting-ip") || "").trim();
+  if (!ray || !connecting) return null;
   const raw = headers.get("cf-ipcountry");
-  if (!ray || !raw) return null;
+  if (!raw) return null;
   const code = normalizeIraqCountryCode(raw);
-  if (!code || code === "XX" || code === "T1") return null;
+  if (!code || code === "XX" || code === "T1" || code === "A1" || code === "A2" || code === "O1") {
+    return null;
+  }
+  if (!/^[A-Z]{2}$/.test(code)) return null;
   return code;
 }
 

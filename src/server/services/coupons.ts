@@ -90,20 +90,17 @@ export async function quoteCoupon(
       };
     }
 
-    // Package is already priced at $350 all-in — coupon is an eligibility gate.
-    // If subtotal somehow exceeds 350, discount down to 350.
+    // Eligibility gate only — never discount extras down to $350.
+    // Launch rejects chargeable add-ons / paid options for this package.
     const target = IRAQ_STARTUP_PRICE_USD;
-    const discount = Math.max(0, Math.min(subtotal, Math.max(0, subtotal - target)));
-    const total = Math.max(0, subtotal - discount);
-
     return {
       ok: true,
       quote: {
         code: coupon.code,
         couponId: coupon.id,
-        discount: Math.round(discount * 100) / 100,
+        discount: 0,
         subtotal,
-        total: Math.round(total * 100) / 100,
+        total: subtotal,
         label: `Iraq Startup $${target}`,
         currency: "USD",
         packageSlug: IRAQ_STARTUP_PACKAGE_SLUG,
