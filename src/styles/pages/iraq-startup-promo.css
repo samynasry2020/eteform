@@ -125,10 +125,12 @@
 }
 
 @media (max-width: 640px) {
+  .starter-week-banner__inner {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .starter-week-banner__cta {
     width: 100%;
   }
 }
