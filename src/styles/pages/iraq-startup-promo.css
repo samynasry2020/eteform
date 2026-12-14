@@ -1,0 +1,134 @@
+/* Iraq Startup unlisted offer page */
+
+.iraq-startup-offer {
+  min-height: 70vh;
+}
+
+.iraq-startup-offer__hero {
+  background:
+    radial-gradient(640px 280px at 0% 0%, rgba(201, 168, 76, 0.18), transparent 60%),
+    linear-gradient(165deg, #0a0e1a 0%, #141b2e 100%);
+  color: #f8f4ea;
+  padding: 2.5rem 1.25rem 2.75rem;
+}
+
+.iraq-startup-offer__inner {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+.iraq-startup-offer__kicker {
+  margin: 0;
+  color: #e8d49a;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.iraq-startup-offer__hero h1 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.iraq-startup-offer__lead {
+  margin: 0.85rem 0 0;
+  color: #e4dcc8;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.iraq-startup-offer__price-block {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.28);
+}
+
+.iraq-startup-offer__price {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #f3e6c0;
+  line-height: 1;
+}
+
+.iraq-startup-offer__price-note {
+  margin: 0.45rem 0 0;
+  color: #cfc8b8;
+  font-size: 0.95rem;
+}
+
+.iraq-startup-offer__ends {
+  margin: 0.65rem 0 0;
+  color: #e8d49a;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.iraq-startup-offer__body {
+  padding: 2rem 1.25rem 3rem;
+  background: #f7f4ec;
+  color: #0a0e1a;
+}
+
+.iraq-startup-offer__grid {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.iraq-startup-offer__section h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.iraq-startup-offer__section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.iraq-startup-offer__section li {
+  position: relative;
+  padding-inline-start: 1.35rem;
+  line-height: 1.55;
+}
+
+.iraq-startup-offer__section li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: #c9a84c;
+}
+
+.iraq-startup-offer__section.is-fees li::before {
+  background: #5c6578;
+}
+
+.iraq-startup-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.iraq-startup-offer__actions .btn {
+  min-height: 2.75rem;
+}
+
+@media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+    width: 100%;
+  }
+}

@@ -37,7 +37,18 @@ import {
   normalizeSicCodes,
 } from "@/lib/sic-codes";
 import { type SiteLocale, withLocalePrefix } from "@/lib/locale";
+import {
+  isStarterWeekPromoActive,
+  STARTER_WEEK_PACKAGE_SLUG,
+  STARTER_WEEK_PROMO_ID,
+} from "@/lib/starter-week-promo";
+import {
+  IRAQ_STARTUP_COUPON_CODE,
+  IRAQ_STARTUP_PRICE_USD,
+  isIraqStartupPackageSlug,
+} from "@/lib/iraq-startup-promo";
 import { getCountryOptions } from "@/lib/iso-countries";
+import { isIdvAddonSlug, FORMATION_HIDDEN_ADDON_SLUGS } from "@/lib/package-included-addons";
 import { getShellCopy } from "@/lib/ui-lang";
 import { useUiLang } from "@/components/site/locale-provider";
 import { WizardStepHeader } from "./wizard-step-header";
@@ -88,6 +99,8 @@ type Package = {
   note: string;
   optionGroups?: OptionGroup[];
   customFields?: CustomFieldDef[];
+  /** ORDER-2PKG-001: service slugs this package already includes (not sold again as add-ons). */
+  includedAddonSlugs?: string[];
 };
 
 type ActivityCard = {
@@ -155,6 +168,8 @@ export function FormationWizard({
   const initialQuery = searchParams.get("q") || "";
   const initialActivity = searchParams.get("activity") || "";
   const initialPackage = searchParams.get("package") || "";
+  const initialCoupon = (searchParams.get("coupon") || "").trim().toUpperCase();
+  const promoParam = searchParams.get("promo") || "";
   const initialTab = searchParams.get("tab") || "";
   const initialResidence = (searchParams.get("residence") || "").toUpperCase();
   const initialNationality = (searchParams.get("nationality") || "").toUpperCase();
@@ -327,7 +342,7 @@ export function FormationWizard({
 
       try {
         const schemaRes = await fetch(
-          `/api/formation/schema?language=${locale}`,
+          `/api/formation/schema?language=${locale}${initialPackage ? `&package=${encodeURIComponent(initialPackage)}` : ""}`,
         );
         const data = (await schemaRes.json()) as Schema & { error?: string };
         if (!schemaRes.ok) {
@@ -389,6 +404,7 @@ export function FormationWizard({
                 pid: pkg.id,
                 activity_id: "",
                 activity_slug: "",
+                coupon_code: initialCoupon || patched.coupon_code || "",
                 step: Math.max(
                   Number(patched.step) || 1,
                   patched.company_name ? 2 : 1,
@@ -496,6 +512,43 @@ export function FormationWizard({
   const selectedActivity = schema?.activities?.find(
     (a) => a.id === state.activity_id,
   );
+  // ORDER-2PKG-001: add-ons already included in the selected formation package.
+  const includedAddonIds = useMemo(() => {
+    const slugs = new Set(
+      selectedPackage && !selectedActivity
+        ? selectedPackage.includedAddonSlugs || []
+        : [],
+    );
+    return new Set(
+      (schema?.addons || [])
+        .filter((a) => a.slug && slugs.has(a.slug))
+        .map((a) => a.id),
+    );
+  }, [schema?.addons, selectedPackage, selectedActivity]);
+  // Samy 11:52 PM PT: £650 Commercial Business Address is not offered with either formation package.
+  const hiddenAddonIds = useMemo(() => {
+    const slug = selectedPackage && !selectedActivity ? selectedPackage.slug : "";
+    if (slug !== "uk-starter" && slug !== "uk-business") return new Set<string>();
+    return new Set(
+      (schema?.addons || [])
+        .filter((a) => a.slug && FORMATION_HIDDEN_ADDON_SLUGS.has(a.slug))
+        .map((a) => a.id),
+    );
+  }, [schema?.addons, selectedPackage, selectedActivity]);
+  const chargeableAddonIds = useMemo(
+    () =>
+      Array.from(new Set(state.addon_ids)).filter(
+        (id) => !includedAddonIds.has(id),
+      ),
+    [state.addon_ids, includedAddonIds],
+  );
+  useEffect(() => {
+    if (state.addon_ids.some((id) => includedAddonIds.has(id))) {
+      persist({
+        addon_ids: state.addon_ids.filter((id) => !includedAddonIds.has(id)),
+      });
+    }
+  }, [state.addon_ids, includedAddonIds, persist]);
   const activePaymentMethods = schema?.paymentMethods?.length
     ? schema.paymentMethods
     : [];
@@ -564,10 +617,14 @@ export function FormationWizard({
 
   const liveQuote = useMemo(() => {
     const addonPrices = (schema?.addons || [])
-      .filter((a) => state.addon_ids.includes(a.id))
+      .filter((a) => chargeableAddonIds.includes(a.id))
       .map((a) => Number(a.price) || 0);
     const input = {
-      packagePrice: selectedPackage ? Number(selectedPackage.price) || 0 : null,
+      packagePrice: selectedPackage
+        ? isIraqStartupPackageSlug(selectedPackage.slug)
+          ? IRAQ_STARTUP_PRICE_USD
+          : Number(selectedPackage.price) || 0
+        : null,
       activityPrice: selectedActivity
         ? holdingActivityPrice(
             selectedActivity.slug,
@@ -579,8 +636,18 @@ export function FormationWizard({
       addonPrices,
       optionsTotal,
       discount: couponDiscount,
-      includeCompaniesHouseFee: Boolean(selectedPackage || selectedActivity),
+      includeCompaniesHouseFee:
+        Boolean(selectedPackage || selectedActivity) &&
+        !isIraqStartupPackageSlug(selectedPackage?.slug),
+      includeIdentityVerificationFee: !isIraqStartupPackageSlug(
+        selectedPackage?.slug,
+      ),
       partners: state.partners,
+      // Display only: the server re-validates the offer before it prices the order.
+      starterWeekOffer:
+        promoParam === STARTER_WEEK_PROMO_ID &&
+        selectedPackage?.slug === STARTER_WEEK_PACKAGE_SLUG &&
+        isStarterWeekPromoActive(),
     };
     const strict = quoteNewFormationOrder(input);
     if (strict.ok) return strict.quote;
@@ -588,13 +655,14 @@ export function FormationWizard({
     return quoteFormationWithPartners(input);
   }, [
     schema?.addons,
-    state.addon_ids,
+    chargeableAddonIds,
     selectedPackage,
     selectedActivity,
     optionsTotal,
     couponDiscount,
     state.partners,
     state.holding_single_share_class,
+    promoParam,
   ]);
 
   const activityGroups = useMemo(() => {
@@ -765,7 +833,12 @@ export function FormationWizard({
       const res = await fetch("/api/formation/launch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...state, locale }),
+        body: JSON.stringify({
+          ...state,
+          addon_ids: chargeableAddonIds,
+          locale,
+          promo: promoParam || undefined,
+        }),
       });
       const data = await res.json();
       if (data.loginRequired) {
@@ -870,7 +943,7 @@ export function FormationWizard({
   );
 
   const addonNames = schema?.addons
-    .filter((a) => state.addon_ids.includes(a.id))
+    .filter((a) => chargeableAddonIds.includes(a.id))
     .map((a) => a.name)
     .join(isEn ? ", " : "، ");
 
@@ -885,6 +958,11 @@ export function FormationWizard({
         body: JSON.stringify({
           code: state.coupon_code,
           subtotal: Math.max(liveQuote.subtotal, 1),
+          packageSlug: selectedPackage?.slug || undefined,
+          formCountryCodes: (state.partners || [])
+            .flatMap((p: any) => [p.nationality_code, p.residence_country, p.nationality])
+            .filter(Boolean),
+          locale: isEn ? "en" : "ar",
         }),
       });
       const data = await res.json();
@@ -1480,17 +1558,27 @@ export function FormationWizard({
               ) : null}
 
               <div className="eteform-wizard-addon-grid">
-                {(schema?.addons || []).map((addon) => {
+                {(schema?.addons || []).filter((addon) => !hiddenAddonIds.has(addon.id)).map((addon) => {
                   const meta =
                     addonMeta[(addon as { slug?: string }).slug || ""] ||
                     addonMeta[addon.id];
+                  const included = includedAddonIds.has(addon.id);
                   return (
-                    <label key={addon.id} className="eteform-wizard-addon-card">
+                    <label
+                      key={addon.id}
+                      className={
+                        "eteform-wizard-addon-card" + (included ? " is-included" : "")
+                      }
+                      aria-disabled={included || undefined}
+                      style={included ? { opacity: 0.75, cursor: "default" } : undefined}
+                    >
                       <input
                         type="checkbox"
                         className="eteform-wizard-addon-check"
-                        checked={state.addon_ids.includes(addon.id)}
+                        checked={included || state.addon_ids.includes(addon.id)}
+                        disabled={included}
                         onChange={(e) => {
+                          if (included) return;
                           const ids = e.target.checked
                             ? [...state.addon_ids, addon.id]
                             : state.addon_ids.filter((id) => id !== addon.id);
@@ -1508,8 +1596,20 @@ export function FormationWizard({
                           {addon.description}
                         </p>
                         <p className="eteform-wizard-addon-price">
-                          {addon.priceLabel}{" "}
-                          <small>{addon.cycle}</small>
+                          {included ? (
+                            isIdvAddonSlug(addon.slug)
+                              ? isEn
+                                ? "Charged per person in your order total — not added again here"
+                                : "يُحتسب لكل شخص في إجمالي طلبك — دون إضافته مرة أخرى هنا"
+                              : isEn
+                                ? "Included in your package — no extra charge"
+                                : "مشمولة في باقتك، بدون تكلفة إضافية"
+                          ) : (
+                            <>
+                              {addon.priceLabel}{" "}
+                              <small>{addon.cycle}</small>
+                            </>
+                          )}
                         </p>
                       </div>
                     </label>
