@@ -1,6 +1,7 @@
 /**
  * Iraq-only Startup offer: USD $350 all-in UK Ltd package + IAMIRAQI coupon gate.
- * Unlisted landing: /offer/iraq-startup (not in nav / guide hub).
+ * Landing: /offer/iraq-startup (not in nav / guide hub).
+ * /service/iraq-startup permanently redirects here (slug guess from package id).
  */
 
 export const IRAQ_STARTUP_PROMO_ID = "iraq-startup-350" as const;

@@ -387,6 +387,9 @@ const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
   "/en/service/formation-ltd": "/en/service/formation",
   "/service/apostille": "/document-legalisation",
   "/en/service/apostille": "/en/document-legalisation",
+  // Iraq Startup package slug is not a catalog service page — offer lives under /offer.
+  "/service/iraq-startup": "/offer/iraq-startup",
+  "/en/service/iraq-startup": "/en/offer/iraq-startup",
 };
 
 /** 5c trailing-slash keys only apply to the slash form (the bare form is a live route). */
