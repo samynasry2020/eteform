@@ -368,7 +368,7 @@ function SiteHeaderInner() {
                   <Link href={L("/packages#recommended")} className="dropdown-item">
                     {t.packagesRecommended}
                   </Link>
-                  <Link href={L("/compare-packages")} className="dropdown-item">
+                  <Link href={L("/packages")} className="dropdown-item">
                     {locale === "en"
                       ? "Detailed package comparison"
                       : "مقارنة تفصيلية للباقات"}
@@ -415,9 +415,14 @@ function SiteHeaderInner() {
                     <p className="eteform-mega-kicker">{t.services}</p>
                     <p className="eteform-mega-sub">{t.servicesHint}</p>
                   </div>
-                  <Link href={L("/services/uk")} className="eteform-mega-all">
-                    {locale === "en" ? "All UK services →" : "كل خدمات UK ←"}
-                  </Link>
+                  <div className="eteform-mega-head-links">
+                    <Link href={L("/business-banking")} className="eteform-mega-all">
+                      {locale === "en" ? "Business Banking" : "الحسابات المصرفية للشركات"}
+                    </Link>
+                    <Link href={L("/services/uk")} className="eteform-mega-all">
+                      {locale === "en" ? "All UK services →" : "كل خدمات UK ←"}
+                    </Link>
+                  </div>
                 </div>
                 <div className="eteform-mega-body eteform-services-mega-body">
                   {t.servicesMega.map((col) => (

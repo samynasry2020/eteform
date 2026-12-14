@@ -19,9 +19,9 @@ test("redirecting extra pages are excluded from the sitemap", () => {
   assert.equal(shouldIncludeExtraPageInSitemap("uk-company-formation"), true);
 });
 
-test("glossary and FAQ hubs stay reachable but out of sitemaps", () => {
+test("glossary stays out of sitemaps; FAQ hub/categories are included", () => {
   assert.equal(shouldIncludeGlossaryInSitemap(), false);
-  assert.equal(shouldIncludeFaqInSitemap(), false);
+  assert.equal(shouldIncludeFaqInSitemap(), true);
 });
 
 test("redirecting country slugs stay out of sitemaps", () => {

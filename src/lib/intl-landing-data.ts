@@ -3,7 +3,7 @@ import type { IntlLandingData } from "@/components/marketing/intl-landing-page";
 const sharedRelated = [
   { href: "/services/uk", label: { ar: "جميع الخدمات الدولية", en: "All international services" } },
   { href: "/packages", label: { ar: "الباقات والأسعار", en: "Packages & pricing" } },
-  { href: "/compare-packages", label: { ar: "مقارنة الباقات", en: "Compare packages" } },
+  { href: "/packages", label: { ar: "مقارنة الباقات", en: "Compare packages" } },
 ];
 
 export const intlLandingPages: Record<string, IntlLandingData> = {

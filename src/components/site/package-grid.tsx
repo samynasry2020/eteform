@@ -69,8 +69,8 @@ export async function PackageGrid({
           </h2>
           <p className="mt-3 max-w-3xl text-[var(--eteform-muted)]">
             {isEn
-              ? "Four tiers — from Starter (formation + London Registered Office) to Premium (Virtual Business Address Plus + UK phone answering). Prices below are Eteform service fees; identity verification is required on every plan (one director with a chip passport included in the package; £30 per additional person, £120 without a chip); the £100 Companies House fee is separate."
-              : "أربع باقات — من Starter (تأسيس + عنوان مسجّل بلندن) إلى Premium (عنوان تجاري Plus + خدمة الرد على الهاتف). الأسعار أدناه أتعاب Eteform؛ تحقق الهوية إجباري في كل باقة (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة)؛ رسوم Companies House £100 منفصلة."}
+              ? "Two packages — Essential (formation + London Registered Office + director service address) and Complete (adds a full trading address, WorldFirst application help, the first confirmation statement and Corporation Tax registration). Prices below are Eteform service fees; identity verification is required on every plan (identity verification: £30 per person Standard or £60 per person Express, charged separately); the £100 Companies House fee is separate."
+              : "باقتان — Essential (تأسيس + عنوان مسجّل بلندن + عنوان مراسلات للمدير) وComplete (تضيف عنواناً تجارياً كاملاً ومساعدة طلب WorldFirst وأول Confirmation Statement وتسجيل Corporation Tax). الأسعار أدناه أتعاب Eteform؛ تحقق الهوية إجباري في كل باقة (تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل، منفصل عن سعر الباقة)؛ رسوم Companies House £100 منفصلة."}
           </p>
         </>
       )}
@@ -118,8 +118,8 @@ export async function PackageGrid({
               )}
               <p className="eteform-pkg-card-detail">
                 {isEn
-                  ? "+ each additional person: identity check £30 (£120 without a chip) · + £100 Companies House fee (separate)"
-                  : "+ كل شخص إضافي: تحقق هوية £30 (£120 للجواز بلا شريحة) · + £100 رسم Companies House (منفصل)"}
+                  ? "+ each additional person: identity verification £30 Standard / £60 Express per person · + £100 Companies House fee (separate)"
+                  : "+ كل شخص إضافي: تحقق هوية £30 (تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل، منفصل عن سعر الباقة) · + £100 رسم Companies House (منفصل)"}
               </p>
               <ul>
                 {included.map((key) => (
@@ -133,8 +133,8 @@ export async function PackageGrid({
                 ))}
                 <li>
                   {isEn
-                    ? `Identity verification required (one director with a chip passport included in the package; £30 per additional person, £120 without a chip)`
-                    : `تحقق الهوية إجباري (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة)`}
+                    ? `Identity verification required (identity verification: £30 per person Standard or £60 per person Express, charged separately)`
+                    : `تحقق الهوية إجباري (تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل، منفصل عن سعر الباقة)`}
                 </li>
                 <li>
                   {isEn
@@ -247,8 +247,8 @@ export async function PackageGrid({
               <tr className="eteform-packages-table-idv">
                 <th scope="row" className="eteform-packages-table-feature">
                   {isEn
-                    ? `Identity verification for one director with a chip passport included (£30 per additional person, £120 without a chip)`
-                    : `تحقق هوية مدير واحد بجواز ذي شريحة مشمول (£30 لكل شخص إضافي، و£120 للجواز بلا شريحة)`}
+                    ? `Identity verification (£30 per person Standard or £60 per person Express, charged separately)`
+                    : `تحقق الهوية (£30 للشخص قياسي أو £60 للشخص مستعجل، منفصل عن سعر الباقة)`}
                 </th>
                 {packages.map((pkg) => (
                   <td
@@ -299,14 +299,14 @@ export async function PackageGrid({
 
       <p className="eteform-pkg-bank-note">
         {isEn
-          ? "Starter is formation and registered office only. Founder, Business, and Premium each include help with a WorldFirst application. WorldFirst decides approval, and it is not guaranteed."
-          : "باقة البداية تشمل التأسيس والعنوان المسجّل فقط. باقات المؤسس والأعمال وبريميوم تشمل كل منها مساعدة في طلب WorldFirst. قرار القبول يعود إلى WorldFirst، وهو غير مضمون."}
+          ? "Essential covers formation, a London registered office and a director service address, without WorldFirst application help. The Complete package includes help with a WorldFirst application. WorldFirst decides approval, and it is not guaranteed."
+          : "باقة Essential تشمل التأسيس والعنوان المسجّل وعنوان مراسلات للمدير، بدون مساعدة طلب WorldFirst. باقة Complete تشمل مساعدة في طلب WorldFirst. قرار القبول يعود إلى WorldFirst، وهو غير مضمون."}
       </p>
 
       {embedded ? null : (
         <p className="mt-4 text-center text-sm text-[var(--eteform-muted)]">
           <Link
-            href={L("/compare-packages")}
+            href={L("/packages")}
             className="font-semibold text-[var(--eteform-gold-light)] underline-offset-2 hover:underline"
           >
             {isEn ? "Full comparison with activity packages →" : "مقارنة كاملة مع باقات الأنشطة ←"}

@@ -14,15 +14,16 @@ export function shouldIncludeExtraPageInSitemap(slug: string): boolean {
 }
 
 /**
- * Glossary and FAQ remain reachable for users but are soft-deindexed:
- * noindex,follow in page metadata and omitted from every sitemap segment.
+ * Glossary stays reachable but soft-deindexed (noindex + out of sitemaps).
+ * FAQ hub + categories are indexed again (GSC 2026-12: FAQ was Excluded by
+ * noindex while still ranking for help queries — restore index + sitemap).
  */
 export function shouldIncludeGlossaryInSitemap(): boolean {
   return false;
 }
 
 export function shouldIncludeFaqInSitemap(): boolean {
-  return false;
+  return true;
 }
 
 /**
