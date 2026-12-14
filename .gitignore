@@ -35,3 +35,8 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Lead outreach PII — never commit prospect emails / contact lists
+storage/
+storage/lead-outreach/
+**/mails.local.json
