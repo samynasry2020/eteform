@@ -6,6 +6,7 @@ import { isBlockedPublicCountry } from "@/lib/country-hub";
 import { getFaqCategories } from "@/lib/faq-data/localize";
 import { withLocalePrefix } from "@/lib/locale";
 import { getExtraPages } from "@/lib/pages";
+import { isStarterWeekPromoActive } from "@/lib/starter-week-promo";
 import { priorityCountryCopy } from "@/lib/country-priority-copy";
 import { HOME_CONTENT_UPDATED } from "@/lib/home-final-copy";
 import { HUB_CONTENT_UPDATED } from "@/lib/non-resident-hub-content";
@@ -58,6 +59,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/uk-trademark-application": "2026-09-14",
   "/uk-patent": "2026-11-02",
   "/contact": "2026-07-15",
+  "/offer/iraq-startup": "2026-12-14",
   "/guide": "2026-11-12",
   "/store": "2026-07-14",
   "/about": "2026-08-03",
@@ -243,6 +245,7 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
   const corePaths = [
     "/",
     "/packages",
+    "/offer/iraq-startup",
     "/contact",
     "/guide",
     "/store",
