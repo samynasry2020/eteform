@@ -66,7 +66,7 @@ function isPrivateAppPath(pathname: string): boolean {
     bare.startsWith("/partner-desk") ||
     bare.startsWith("/hr-desk") ||
     bare.startsWith("/staff-desk") ||
-    bare.startsWith("/careers/") ||
+    // /careers is a public 301 → /contact (GSC cleanup); do not treat as private.
     bare.startsWith("/cchub") ||
     bare.startsWith("/admin") ||
     bare.startsWith("/login") ||
@@ -1044,6 +1044,7 @@ export async function middleware(request: NextRequest) {
       bareOld === "/news" ||
       bareOld === "/articles" ||
       bareOld === "/guides" ||
+      bareOld === "/announcements" ||
       bareOld === "/knowledgebase" ||
       bareOld === "/knowledge-base" ||
       bareOld === "/kb" ||
@@ -1054,7 +1055,9 @@ export async function middleware(request: NextRequest) {
       bareOld === "/embed" ||
       bareOld === "/amp" ||
       /^\/(category|tag|author)(\/|$)/i.test(bareOld) ||
-      /^\/page\/\d+$/i.test(bareOld)
+      /^\/page\/\d+$/i.test(bareOld) ||
+      /^\/blog\/page\/\d+$/i.test(bareOld) ||
+      /^\/announcements\//i.test(bareOld)
     ) {
       return applyLocaleCookie(
         request,
@@ -1067,6 +1070,11 @@ export async function middleware(request: NextRequest) {
     const aliasDest: Record<string, string> = {
       "/support": "/contact",
       "/help": "/contact",
+      "/careers": "/contact",
+      "/golden-visa": "/uk-business-immigration",
+      "/store/uk-company": "/packages",
+      "/wp-admin": "/",
+      "/wp-login.php": "/",
       "/company-formation": "/uk-company-formation",
       "/formation": "/uk-company-formation",
       "/uk": "/uk-company-formation",

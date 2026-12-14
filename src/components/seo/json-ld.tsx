@@ -256,17 +256,28 @@ export function faqJsonLd(
 export function breadcrumbJsonLd(
   items: Array<{ name: string; url: string }>,
 ): JsonLd {
+  // Prefer ListItem.item as { @id, name } so Google Rich Results
+  // does not report "Unnamed item" for URL-only crumb targets.
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items
-      .filter((item) => item.url)
-      .map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.name,
-        item: absoluteUrl(item.url),
-      })),
+      .filter((item) => item.url && item.name)
+      .map((item, index) => {
+        const href = absoluteUrl(item.url);
+        const name = item.name.trim();
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          item: {
+            "@type": "WebPage",
+            "@id": href,
+            name,
+            url: href,
+          },
+        };
+      }),
   };
 }
 
