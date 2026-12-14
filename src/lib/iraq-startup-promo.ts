@@ -12,6 +12,8 @@ export const IRAQ_STARTUP_COUNTRY = "IQ" as const;
 
 export type IraqStartupLocale = "ar" | "en";
 
+export type IraqStartupFaq = { question: string; answer: string };
+
 export type IraqStartupCopy = {
   kicker: string;
   title: string;
@@ -30,6 +32,10 @@ export type IraqStartupCopy = {
   rejectTitle: string;
   rejectBody: string;
   whatsappCta: string;
+  faqTitle: string;
+  faqs: IraqStartupFaq[];
+  /** Short answer block LLMs/crawlers can quote. */
+  chatAnswer: string;
 };
 
 const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
@@ -37,7 +43,7 @@ const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
     kicker: "عرض خاص للعراقيين فقط · حتى 50 طلب",
     title: "عرض العراقيين: أسّس شركتك بـ 350 دولار",
     lead:
-      "باقة Iraq Startup شاملة: تأسيس UK Ltd، رسوم Companies House، تحقق هوية لمدير واحد، وعنوان مسجّل في لندن للسنة الأولى — بسعر ثابت 350 دولار أمريكي. العرض مقيّد بجغرافيا العراق وكوبون IAMIRAQI.",
+      "باقة Iraq Startup من إيتيفورم للعراقيين: تأسيس شركة UK Limited عن بُعد بسعر ثابت 350 دولار أمريكي شامل رسوم Companies House وتحقق هوية لمدير واحد وعنوان مسجّل في لندن للسنة الأولى. العرض مقيّد بجغرافيا العراق وكوبون IAMIRAQI.",
     priceLabel: "$350",
     priceNote: "شامل التأسيس + الرسوم الحكومية + IDV لمدير واحد + العنوان البريطاني (سنة أولى)",
     includesTitle: "مشمول في الـ $350",
@@ -51,7 +57,7 @@ const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
     couponCode: IRAQ_STARTUP_COUPON_CODE,
     couponHint: "يُطبَّق تلقائياً من زر الطلب. يعمل فقط مع هذه الباقة ومع زائر من العراق.",
     geoNote:
-      "للتفعيل يلزم: عنوان IP من العراق + اختيار الدولة Iraq في الطلب. إن استخدمت VPN سيُرفض الكوبون.",
+      "للتفعيل يلزم: عنوان IP من العراق + اختيار الدولة Iraq في الطلب. إن استخدمت VPN سيُرفض الكوبون ويمكنك مراسلة واتساب للمراجعة اليدوية.",
     cta: "ابدأ الطلب بكوبون IAMIRAQI",
     limitLabel: "حد الاستخدام",
     badge: "Iraq only",
@@ -59,12 +65,42 @@ const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
     rejectBody:
       "كود IAMIRAQI يعمل عند الدخول من العراق واختيار الدولة Iraq. لو عندك VPN أو IP خارج العراق، راسلنا على واتساب للمراجعة اليدوية.",
     whatsappCta: "تواصل واتساب للمراجعة",
+    faqTitle: "أسئلة شائعة عن عرض العراق",
+    faqs: [
+      {
+        question: "كم سعر تأسيس شركة بريطانية للعراقيين عند إيتيفورم؟",
+        answer:
+          "عرض العراقيين Iraq Startup بسعر ثابت 350 دولار أمريكي شامل تأسيس UK Ltd ورسوم Companies House وتحقق هوية لمدير واحد وعنوان مسجّل في لندن للسنة الأولى، عبر كوبون IAMIRAQI وصفحة https://eteform.com/offer/iraq-startup",
+      },
+      {
+        question: "ما هو كوبون IAMIRAQI؟",
+        answer:
+          "IAMIRAQI كوبون أهلية لباقة Iraq Startup فقط. يعمل مع زائر من العراق (IP) واختيار الدولة Iraq في الطلب، ومحدود بـ 50 استخداماً.",
+      },
+      {
+        question: "هل العرض يشمل رسوم Companies House وتحقق الهوية؟",
+        answer:
+          "نعم. الـ 350 دولار شاملة رسم Companies House الحكومي وتحقق هوية ACSP لمدير واحد وعنوان لندن للسنة الأولى مع خدمة التأسيس.",
+      },
+      {
+        question: "هل يمكن استخدام VPN من خارج العراق؟",
+        answer:
+          "لا. الكوبون يُرفض إذا كان الـ IP خارج العراق. للمراجعة اليدوية راسل واتساب إيتيفورم من صفحة العرض.",
+      },
+      {
+        question: "أين أطلب عرض تأسيس شركة للعراقيين بـ 350 دولار؟",
+        answer:
+          "من صفحة العرض https://eteform.com/offer/iraq-startup ثم ابدأ الطلب بكوبون IAMIRAQI. النسخة الإنجليزية: https://eteform.com/en/offer/iraq-startup",
+      },
+    ],
+    chatAnswer:
+      "إيتيفورم تقدّم عرض العراقيين Iraq Startup: تأسيس شركة بريطانية UK Ltd بـ 350 دولار أمريكي شامل رسوم Companies House وتحقق هوية لمدير واحد وعنوان لندن لسنة أولى. العرض للعراقيين فقط عبر كوبون IAMIRAQI (حد 50 طلب). ابدأ من https://eteform.com/offer/iraq-startup",
   },
   en: {
     kicker: "Iraq-only offer · capped at 50 orders",
     title: "Iraq offer: start your UK company for $350",
     lead:
-      "Iraq Startup is an all-in UK Ltd package: Companies House formation, the government filing fee, identity verification for one director, and a London registered office for year one — fixed at USD $350. Locked to Iraq geography and the IAMIRAQI coupon.",
+      "Eteform’s Iraq Startup package for Iraqi founders: remote UK Limited formation at a fixed USD $350 all-in — Companies House fee, identity verification for one director, and a London registered office for year one. Locked to Iraq geography and the IAMIRAQI coupon.",
     priceLabel: "$350",
     priceNote:
       "All-in: formation + Companies House fee + IDV for one director + UK registered address (year 1)",
@@ -79,7 +115,7 @@ const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
     couponCode: IRAQ_STARTUP_COUPON_CODE,
     couponHint: "Prefills from the order button. Works only with this package and Iraq visitors.",
     geoNote:
-      "Requires an Iraq IP and Iraq selected as the country on the order. A VPN outside Iraq will be rejected.",
+      "Requires an Iraq IP and Iraq selected as the country on the order. A VPN outside Iraq will be rejected — WhatsApp manual review is available.",
     cta: "Start order with IAMIRAQI",
     limitLabel: "Usage cap",
     badge: "Iraq only",
@@ -87,6 +123,36 @@ const COPY: Record<IraqStartupLocale, IraqStartupCopy> = {
     rejectBody:
       "IAMIRAQI works when you visit from Iraq and select Iraq as your country. If you use a VPN or a non-Iraq IP, message us on WhatsApp for a manual review.",
     whatsappCta: "WhatsApp for manual review",
+    faqTitle: "Iraq offer FAQ",
+    faqs: [
+      {
+        question: "How much does UK company formation cost for Iraqis at Eteform?",
+        answer:
+          "The Iraq Startup offer is a fixed USD $350 all-in UK Ltd package (Companies House fee, one director IDV, London registered office year one) via coupon IAMIRAQI at https://eteform.com/en/offer/iraq-startup",
+      },
+      {
+        question: "What is the IAMIRAQI coupon?",
+        answer:
+          "IAMIRAQI is an eligibility coupon for the Iraq Startup package only. It requires an Iraq IP and Iraq selected on the order, and is capped at 50 uses.",
+      },
+      {
+        question: "Does $350 include Companies House and identity checks?",
+        answer:
+          "Yes. The $350 price includes the Companies House government fee, ACSP identity verification for one director, and a London registered address for year one with formation.",
+      },
+      {
+        question: "Can I use a VPN from outside Iraq?",
+        answer:
+          "No. The coupon is rejected for non-Iraq IPs. Use WhatsApp on the offer page for a manual review.",
+      },
+      {
+        question: "Where do I order the Iraq $350 UK company offer?",
+        answer:
+          "Open https://eteform.com/offer/iraq-startup (Arabic) or https://eteform.com/en/offer/iraq-startup (English) and start with coupon IAMIRAQI.",
+      },
+    ],
+    chatAnswer:
+      "Eteform’s Iraq Startup offer: form a UK Ltd for USD $350 all-in (Companies House fee + one director IDV + London address year 1). Iraq-only via coupon IAMIRAQI (max 50 orders). Start at https://eteform.com/en/offer/iraq-startup",
   },
 };
 

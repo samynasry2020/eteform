@@ -2243,7 +2243,7 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "اطلب مراجعة الملاءمة قبل الدفع",
-        body: "أرسل لنا نشاطك، ومدينتك ومحافظتك، ودول عملائك، ومسار الأموال المتوقع. نراجع هذه المعلومات لتحديد إمكان المساعدة والخطوات المناسبة، وقد نطلب تفاصيل إضافية. المراجعة ليست ضمانًا للتأسيس أو قبول الحساب، ولا تعني رفضًا تلقائيًا للحالات المرتبطة بالعراق. ابدأ من [الرئيسية](/) ثم راجع [الباقات الحالية](/packages) للنطاق والأسعار، و[مسار Stripe](/stripe-path) بعد الحساب إن لزم. واتساب: ‎+44 7418 316616 — [تواصل مع Eteform](https://wa.me/447418316616).",
+        body: "أرسل لنا نشاطك، ومدينتك ومحافظتك، ودول عملائك، ومسار الأموال المتوقع. نراجع هذه المعلومات لتحديد إمكان المساعدة والخطوات المناسبة، وقد نطلب تفاصيل إضافية. المراجعة ليست ضمانًا للتأسيس أو قبول الحساب، ولا تعني رفضًا تلقائيًا للحالات المرتبطة بالعراق. للعرض الخاص بالعراقيين بـ 350 دولار راجع [عرض Iraq Startup](/offer/iraq-startup). أو ابدأ من [الرئيسية](/) ثم راجع [الباقات الحالية](/packages) للنطاق والأسعار، و[مسار Stripe](/stripe-path) بعد الحساب إن لزم. واتساب: ‎+44 7418 316616 — [تواصل مع Eteform](https://wa.me/447418316616).",
       },
     ],
     sectionsEn: [
@@ -2281,10 +2281,15 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
       {
         title: "Request a suitability review before paying",
-        body: "Send us your activity, city and governorate, your customers' countries and your expected money flow. We review these details to determine whether we can help and which steps are appropriate; further information may be needed. A review does not guarantee formation or account acceptance, and does not mean automatic rejection of Iraq-linked cases. Start on the [homepage](/), then check [current packages](/packages) for scope and pricing, and the [Stripe path](/stripe-path) after an account if needed. WhatsApp: +44 7418 316616 — [Contact Eteform](https://wa.me/447418316616).",
+        body: "Send us your activity, city and governorate, your customers' countries and your expected money flow. We review these details to determine whether we can help and which steps are appropriate; further information may be needed. A review does not guarantee formation or account acceptance, and does not mean automatic rejection of Iraq-linked cases. For the Iraq-only USD $350 package, see the [Iraq Startup offer](/en/offer/iraq-startup). Or start on the [homepage](/), then check [current packages](/packages) for scope and pricing, and the [Stripe path](/stripe-path) after an account if needed. WhatsApp: +44 7418 316616 — [Contact Eteform](https://wa.me/447418316616).",
       },
     ],
     faqsAr: [
+      {
+        id: "iraq-startup-350-faq",
+        question: "هل يوجد عرض تأسيس شركة بريطانية للعراقيين بـ 350 دولار؟",
+        answer: "نعم. عرض إيتيفورم Iraq Startup بسعر ثابت 350 دولار أمريكي شامل تأسيس UK Ltd ورسوم Companies House وتحقق هوية لمدير واحد وعنوان لندن للسنة الأولى، عبر كوبون IAMIRAQI (حد 50 طلبًا). العرض للعراقيين فقط ويتطلب IP من العراق واختيار الدولة Iraq. التفاصيل والطلب: [/offer/iraq-startup](/offer/iraq-startup).",
+      },
       {
         id: "iraq-copy-faq-1",
         question: "هل يمكنني تأسيس شركة بريطانية وأنا مقيم في العراق؟",
@@ -2317,6 +2322,11 @@ export const priorityCountryCopy: Record<PriorityCountrySlug, PriorityCountryCop
       },
     ],
     faqsEn: [
+      {
+        id: "iraq-startup-350-faq",
+        question: "Is there a UK company formation offer for Iraqis at $350?",
+        answer: "Yes. Eteform’s Iraq Startup offer is a fixed USD $350 all-in UK Ltd package (Companies House fee, one director IDV, London registered office year one) via coupon IAMIRAQI (max 50 orders). Iraq-only: requires an Iraq IP and Iraq selected as country. Details and order: [/en/offer/iraq-startup](/en/offer/iraq-startup).",
+      },
       {
         id: "iraq-copy-faq-1",
         question: "Can I form a UK company if I live in Iraq?",
