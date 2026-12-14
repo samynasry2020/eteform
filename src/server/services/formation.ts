@@ -189,7 +189,9 @@ export async function getFormationSchema(
         planFeatures[pkg.slug] ||
         pkg.services.map((s) => s.name).slice(0, 6),
       // ORDER-2PKG-001: keep the "Most requested" badge on Complete (uk-business).
-      featured: pkg.isFeatured || index === 2 || pkg.slug === "uk-business",
+      featured:
+        !isIraqStartupPackageSlug(pkg.slug) &&
+        (pkg.isFeatured || index === 2 || pkg.slug === "uk-business"),
       note: isIraqStartupPackageSlug(pkg.slug)
         ? isEn
           ? "All-in USD $350 — Companies House fee and one director IDV included"
