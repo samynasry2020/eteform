@@ -53,8 +53,8 @@ async function generateMetadataPreCrawl8({
   );
   const pageLabel =
     state.page > 1 ? (isEn ? `page ${state.page}` : `صفحة ${state.page}`) : "";
-  // Paginated hub pages (?page=N) are indexable with self-canonicals; prefix
-  // the same page label the <title> uses so each page's description is unique.
+  // Page 1 is the only indexable hub URL. ?page=N>1 stays crawlable for UX
+  // but consolidates ranking signals onto /guide (cuts GSC duplicate/pagination noise).
   const descPagePrefix =
     state.page > 1 ? (isEn ? `Page ${state.page} — ` : `صفحة ${state.page} — `) : "";
   const descriptionPre10 = ensureMetaDescription(
@@ -83,12 +83,23 @@ async function generateMetadataPreCrawl8({
   const socialTitle = isEn
     ? "Tax, banking and compliance articles"
     : "مقالات الضرائب والبنوك والامتثال";
-  const alternates = guideHubAlternates({
-    page: state.page,
-    locale,
-    arPages: guideHubTotalPages(arPosts.length),
-    enPages: guideHubTotalPages(enPosts.length),
-  });
+  const hubPath = withLocalePrefix("/guide", locale);
+  const alternates =
+    state.page > 1
+      ? {
+          canonical: absoluteUrl(hubPath),
+          languages: {
+            ar: absoluteUrl("/guide"),
+            en: absoluteUrl("/en/guide"),
+            "x-default": absoluteUrl("/guide"),
+          },
+        }
+      : guideHubAlternates({
+          page: state.page,
+          locale,
+          arPages: guideHubTotalPages(arPosts.length),
+          enPages: guideHubTotalPages(enPosts.length),
+        });
   const previous =
     state.page > 1
       ? absoluteUrl(
@@ -124,10 +135,14 @@ async function generateMetadataPreCrawl8({
       description,
       url: "/guide",
       locale,
-      query: state.canonicalQuery,
+      // Page 1 only: keep self-canonical query when present. Page N>1 uses hub canonical above.
+      query: state.page > 1 ? undefined : state.canonicalQuery,
       image: pageMedia.guide.src,
     }),
     alternates,
+    ...(state.page > 1
+      ? { robots: { index: false, follow: true } }
+      : {}),
     pagination: { previous, next },
   };
 }
