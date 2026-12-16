@@ -25,6 +25,7 @@ import {
 } from "@/lib/guide-cannibalization-redirects";
 import { GUIDE_POST_ID_SLUGS } from "@/lib/guide-post-id-slugs";
 import { headTermMergeDest } from "@/lib/head-term-merge-301-2026-11-25";
+import { gscIndexingRedirectDest } from "@/lib/gsc-indexing-redirects";
 import { FAQ_CATEGORY_ID_SET } from "@/lib/faq-category-ids";
 import {
   isFormationPackageSlug,
@@ -414,6 +415,9 @@ function seoPackageOneHopRedirect(request: NextRequest, pathname: string): NextR
   } else if (SEO_PACKAGE_ONE_HOP[key]) {
     if (SEO_PACKAGE_SLASH_ONLY.has(key) && !hasSlash) return null;
     dest = SEO_PACKAGE_ONE_HOP[key];
+  }
+  if (!dest) {
+    dest = gscIndexingRedirectDest(pathname) ?? undefined;
   }
   if (!dest) return null;
   const toEn = dest === "/en" || dest.startsWith("/en/");
@@ -1005,15 +1009,12 @@ export async function middleware(request: NextRequest) {
     ) {
       return seoRedirect(request, "/sitemaps/guides.xml", { status: 301 });
     }
-    // Retired empty services child — stop serving a 200 empty urlset to crawlers.
-    if (bareFeed === "/sitemaps/services.xml") {
-      return new NextResponse(null, {
-        status: 410,
-        headers: {
-          "Cache-Control": "public, max-age=3600",
-          "CDN-Cache-Control": "public, max-age=3600",
-        },
-      });
+    // Retired sitemap children now live in the catalog sitemap.
+    if (
+      bareFeed === "/sitemaps/services.xml" ||
+      bareFeed === "/sitemaps/activities.xml"
+    ) {
+      return seoRedirect(request, "/sitemaps/catalog.xml", { status: 301 });
     }
   }
 
