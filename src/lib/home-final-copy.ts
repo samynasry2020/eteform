@@ -80,12 +80,12 @@ export type HomeFinalCopy = {
 };
 
 /** ISO date (YYYY-MM-DD) of the last real homepage content change (copy or hero); drives sitemap <lastmod>. */
-export const HOME_CONTENT_UPDATED = "2026-12-07";
+export const HOME_CONTENT_UPDATED = "2026-12-16";
 
 export const HOME_FINAL_EN: HomeFinalCopy = {
   "badge": "UK company formation & international business services",
   "h1": "UK Company Formation from Anywhere in the World",
-  "lead": "Own your UK company and start global operations without travelling to or living in the United Kingdom.\nETEFORM helps you form a Limited company registered at Companies House, with a London registered office, official formation documents, and services suited to entrepreneurs, investors and digital businesses.\nWhether you are launching your first venture, running an online store or expanding beyond your home market, you can form a UK company and manage it from where you live — with professional support in Arabic and English.",
+  "lead": "Own a UK company without travelling to the UK. You do not need to live there.\nETEFORM forms a Limited company at Companies House. You get a London registered office and the official formation documents.\nThis works for a first business, an online store, or a company you run from home. Support is in Arabic and English.",
   "heroPriceStrip": "Formation packages from £450\nService fees, plus £100 Companies House registration fee.",
   "heroTrustLine": "UK company registered since 2015 | Electronic process | Clear pricing",
   "heroButtons": [
@@ -127,7 +127,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   ],
   "ukKicker": "UK COMPANY FORMATION PACKAGES",
   "ukTitle": "UK company formation packages",
-  "ukLead": "Choose the package that fits your business — whether you need a new UK company, a professional business address, or an integrated set of administration services.\nETEFORM packages combine formation, addresses, mail handling and business support so you can pick the service level you need.",
+  "ukLead": "Pick the package that fits your business. You may need a new UK company, a business address, or extra admin help.\nEach package covers formation, an address, mail handling, and support. Choose the level you need.",
   "ukNote": "The £100 Companies House fee is added to every package. All formation packages include identity verification for one director with an eligible chip passport. Extra checks: £30 per additional person with a chip passport; £120 for a non-chip passport where that path applies. Eligible WorldFirst business-account applications are reviewed independently by the provider.",
   "pkgIntroKicker": "UK Ltd packages",
   "pkgIntroText": "Card prices are service fees. The Companies House fee is shown separately. Identity verification for one director with an eligible chip passport is included.",
@@ -313,7 +313,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "tmRemove": "A clearer search before UKIPO fees",
   "tmReplace": "A clearer search and a written report before you pay UKIPO fees.",
   "diyTitle": "Form it yourself, or form it with ETEFORM",
-  "diyLead": "You can register directly at Companies House and manage every requirement yourself, or use ETEFORM for professional support and integrated formation and administration services.",
+  "diyLead": "You can file at Companies House yourself and handle every step. Or you can use ETEFORM for formation, filing, and admin support.",
   "diyLeftTitle": "Direct filing at Companies House",
   "diyRightTitle": "Formation with ETEFORM",
   "diyLeft": [
@@ -333,7 +333,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     "Optional accounting, tax and company administration services"
   ],
   "trustTitle": "Work with a UK company you can verify",
-  "trustLead": "ETEFORM.COM LTD was formed in the UK in 2015 and is registered at Companies House under 09613257. We deliver a clear formation experience combining Companies House requirements, corporate services and support in Arabic and English.",
+  "trustLead": "ETEFORM.COM LTD was formed in the UK in 2015. The Companies House number is 09613257. We handle formation and company services, and we support you in Arabic and English.",
   "trustDoHeading": "What you can verify",
   "trustItems": [
     "Companies House — look up ETEFORM.COM LTD on the official register",
@@ -366,7 +366,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     "secondaryHref": "/en/verify-identity"
   },
   "whyTitle": "Why form a company in the UK?",
-  "whyLead": "The United Kingdom is a leading destination for company formation thanks to its internationally recognised legal framework and electronic registration. You do not need British citizenship or UK residency to form a private limited company — a practical option for founders building internationally. Start on this page; process detail is on [Companies House registration](/en/uk-company-formation).",
+  "whyLead": "The UK is a common place to form a company. Filing is online. You do not need British citizenship or UK residency to form a private limited company. Start here. The filing steps are on [Companies House registration](/en/uk-company-formation).",
   "why": [
     {
       "title": "Full foreign ownership",
@@ -422,7 +422,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     {
       "n": "4",
       "title": "Receive your UK company",
-      "body": "After the application is accepted you receive the certificate of incorporation, company number and official documents digitally. GOV.UK says electronic applications are usually processed within 24 hours of a complete filing — overall timing depends on document readiness and any review."
+      "body": "When the filing is accepted, you get the certificate, the company number, and the official documents online. GOV.UK says a complete online filing is usually processed within 24 hours. Timing still depends on your documents and any review."
     }
   ],
   "stepsButtons": [
@@ -440,23 +440,23 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "faqs": [
     {
       "question": "Can foreigners form a company in the UK?",
-      "answer": "Yes. Foreign nationals can form a UK private limited company without British citizenship or UK residency, provided Companies House registration and identity-verification requirements are met for directors and people with significant control. ETEFORM is a registered ACSP and helps overseas founders file electronically with Arabic and English support."
+      "answer": "Yes. You can form a UK private limited company without British citizenship or UK residency. Directors and people with significant control must meet the Companies House identity rules. ETEFORM is a registered ACSP. We help overseas founders file online, in Arabic or English."
     },
     {
       "question": "Can non-residents form a UK company?",
-      "answer": "Yes. Directors and shareholders do not have to live in the UK. You can form and manage the company from abroad under applicable legal and tax rules, while keeping a UK registered office and meeting ongoing Companies House and HMRC obligations."
+      "answer": "Yes. Directors and shareholders can live outside the UK. You can form and run the company from abroad. The company still needs a UK registered office. It must also meet Companies House and HMRC duties."
     },
     {
       "question": "How much does UK company formation with ETEFORM cost?",
-      "answer": "Starter service fees start at £450, plus £100 Companies House registration, so the eligible base total starts at £550. The overall cost depends on the package, identity-verification needs and optional services. Government fees are shown separately from service fees before you order."
+      "answer": "Starter service fees start at £450. Companies House registration is £100, so the base total starts at £550. The final cost depends on the package, identity checks, and optional services. Government fees are shown apart from our service fees before you order."
     },
     {
       "question": "How long does UK company registration take?",
-      "answer": "Companies House usually processes complete electronic applications within 24 hours. End-to-end timing depends on name readiness, documents and identity verification, and can take longer if further review is needed."
+      "answer": "Companies House usually processes a complete online application within 24 hours. The full timing depends on the name, the documents, and the identity check. A review can take longer."
     },
     {
       "question": "Can I form a UK company without travelling?",
-      "answer": "Yes. Travel is not required to register when remote identity verification and electronic filing requirements can be completed. Official formation documents are delivered digitally after Companies House accepts the filing."
+      "answer": "Yes. You do not need to travel if the identity check and online filing can be done from abroad. After Companies House accepts the filing, the official documents are sent online."
     },
     {
       "question": "Can I own the UK company 100%?",
@@ -546,7 +546,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     }
   ],
   "finalTitle": "Your global business starts with a UK company",
-  "finalLead": "Geography should not limit your ambitions. With ETEFORM you can take the first step toward a UK company from your country of residence, with formation, addresses, advisory and administration services.\nWhether you run an online store, build apps, or invest in new opportunities, we help you choose the formation path that fits your goals.\nChoose your company name, pick a package and start building your international presence.",
+  "finalLead": "You can start a UK company from the country where you live. ETEFORM helps with formation, addresses, advice, and admin.\nThis works for an online store, an app business, or a new investment.\nCheck the company name, pick a package, and start the order.",
   "finalNote": "Remote formation · London address · Arabic and English support",
   "finalPrimary": "Start your UK company formation now",
   "finalWhatsapp": "Talk to a business advisor",
