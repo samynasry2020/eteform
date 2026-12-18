@@ -102,7 +102,8 @@ export const APP_RATE = {
   companyLookup: { limit: 20, windowMs: 60 * 1000 },
   serviceOrderLaunch: { limit: 8, windowMs: 5 * 60 * 1000 },
   /**
-   * Public guest checkouts that create orders + admin email.
+   * Shared budget for ALL public guest checkouts that create orders + admin email.
+   * Key as `guest-order-ip:${ip}` so surfaces share one 3/10m window.
    * IP-only — bots rotate emails to bypass email-keyed buckets.
    */
   guestOrderLaunch: { limit: 3, windowMs: 10 * 60 * 1000 },

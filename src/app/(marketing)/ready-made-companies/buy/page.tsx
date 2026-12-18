@@ -66,7 +66,7 @@ async function submitReadyMadeBuy(formData: FormData) {
   };
 
   const ip = await clientIpForLimit();
-  const limited = rateLimit(`rmc-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
+  const limited = rateLimit(`guest-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
   if (!limited.ok) {
     redirect(
       `${backTo}&error=${encodeURIComponent(

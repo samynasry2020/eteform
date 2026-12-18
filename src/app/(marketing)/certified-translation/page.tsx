@@ -84,7 +84,7 @@ async function submitCertifiedTranslationOrder(formData: FormData) {
   const backTo = `/${SLUG}`;
 
   const ip = await clientIpForLimit();
-  const limited = rateLimit(`translation-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
+  const limited = rateLimit(`guest-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
   if (!limited.ok) {
     redirect(
       `${backTo}?error=${encodeURIComponent(

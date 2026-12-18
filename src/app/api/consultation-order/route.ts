@@ -20,6 +20,12 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
+    const ip = await clientIpForLimit();
+    const limited = rateLimit(`guest-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
+    if (!limited.ok) {
+      return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
+    }
+
     const form = await request.formData();
     const rawPayload = form.get("payload");
     if (typeof rawPayload !== "string") {
@@ -44,12 +50,6 @@ export async function POST(request: Request) {
         { error: "Validation failed", details: parsed.error.flatten() },
         { status: 400 },
       );
-    }
-
-    const ip = await clientIpForLimit();
-    const limited = rateLimit(`consultation-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
-    if (!limited.ok) {
-      return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
     }
     if (looksLikeCheckoutSpamName(parsed.data.clientName)) {
       return NextResponse.json({ error: "Check the form fields", code: "SPAM_REJECTED" }, { status: 400 });

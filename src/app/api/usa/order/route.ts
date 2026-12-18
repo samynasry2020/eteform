@@ -22,6 +22,12 @@ export async function POST(request: Request) {
   const gone = usaPublicApiGone();
   if (gone) return gone;
   try {
+    const ip = await clientIpForLimit();
+    const limited = rateLimit(`guest-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
+    if (!limited.ok) {
+      return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
+    }
+
     const payload: unknown = await request.json();
     const body = payload;
     const parsed = usaOrderPayloadSchema.safeParse(body);
@@ -30,12 +36,6 @@ export async function POST(request: Request) {
         { error: "Validation failed", details: parsed.error.flatten() },
         { status: 400 },
       );
-    }
-
-    const ip = await clientIpForLimit();
-    const limited = rateLimit(`usa-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
-    if (!limited.ok) {
-      return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
     }
     if (looksLikeCheckoutSpamName(parsed.data.contactName)) {
       return NextResponse.json({ error: "Check the form fields", code: "SPAM_REJECTED" }, { status: 400 });

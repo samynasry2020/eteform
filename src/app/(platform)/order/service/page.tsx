@@ -65,7 +65,7 @@ async function submitGuestServiceOrder(formData: FormData) {
   const backTo = `/order/service?number=${encodeURIComponent(raw.companyNumber)}`;
 
   const ip = await clientIpForLimit();
-  const limited = rateLimit(`service-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
+  const limited = rateLimit(`guest-order-ip:${ip}`, APP_RATE.guestOrderLaunch);
   if (!limited.ok) {
     redirect(
       `${backTo}&error=${encodeURIComponent(
