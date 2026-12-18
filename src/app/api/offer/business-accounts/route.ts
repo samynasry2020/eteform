@@ -25,7 +25,7 @@ const PACKAGE_LABEL: Record<string, string> = {
 
 export async function POST(request: Request) {
   const limited = rateLimit(
-    `offer-business-accounts-ip:${await clientIpForLimit()}`,
+    `contact-form-ip:${await clientIpForLimit()}`,
     APP_RATE.contactForm,
   );
   if (!limited.ok) {

@@ -36,7 +36,7 @@ const inquirySchema = z.object({
 
 export async function POST(request: Request) {
   const limited = rateLimit(
-    `didww-inquiry-ip:${await clientIpForLimit()}`,
+    `contact-form-ip:${await clientIpForLimit()}`,
     APP_RATE.contactForm,
   );
   if (!limited.ok) {

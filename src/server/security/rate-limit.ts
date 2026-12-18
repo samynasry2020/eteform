@@ -17,17 +17,20 @@ export async function clientIpKey(suffix = "") {
 }
 
 /**
- * Client IP for abuse limits. Behind Cloudflare -> Apache, cf-connecting-ip is set by
- * Cloudflare and cannot be forged by the client (the first x-forwarded-for entry can be).
+ * Client IP for abuse limits.
+ *
+ * Only trust `cf-connecting-ip` when Cloudflare also sent `cf-ray` (edge always
+ * sets both). Do not fall back to `x-forwarded-for` / `x-real-ip` — those are
+ * forgeable if a client hits the origin without Cloudflare rewriting headers.
+ * Direct-to-origin traffic shares one `direct-origin` bucket so spoofed IPs
+ * cannot rotate past guestOrderLaunch / contactForm.
  */
 export async function clientIpForLimit() {
   const h = await headers();
-  return (
-    h.get("cf-connecting-ip")?.trim() ||
-    h.get("x-real-ip")?.trim() ||
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown"
-  );
+  const cfIp = h.get("cf-connecting-ip")?.trim();
+  const cfRay = h.get("cf-ray")?.trim();
+  if (cfIp && cfRay) return cfIp;
+  return "direct-origin";
 }
 
 /** Canonical mailbox for rate limiting: lowercase, drop +tags, Gmail ignores dots. */
@@ -111,6 +114,10 @@ export const APP_RATE = {
   idvOrderLaunch: { limit: 3, windowMs: 10 * 60 * 1000 },
   ticketCreate: { limit: 10, windowMs: 10 * 60 * 1000 },
   couponValidate: { limit: 20, windowMs: 60 * 1000 },
+  /**
+   * Shared budget for ALL public contact/inquiry lead forms.
+   * Key as `contact-form-ip:${ip}` so surfaces share one 4/10m window.
+   */
   contactForm: { limit: 4, windowMs: 10 * 60 * 1000 },
   siteChat: { limit: 30, windowMs: 10 * 60 * 1000 },
   waTrack: { limit: 60, windowMs: 60 * 1000 },

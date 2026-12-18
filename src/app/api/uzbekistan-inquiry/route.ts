@@ -43,7 +43,7 @@ function leadTag(serviceInterest: string): string {
 
 export async function POST(request: Request) {
   const limited = rateLimit(
-    `uzbekistan-inquiry-ip:${await clientIpForLimit()}`,
+    `contact-form-ip:${await clientIpForLimit()}`,
     APP_RATE.contactForm,
   );
   if (!limited.ok) {

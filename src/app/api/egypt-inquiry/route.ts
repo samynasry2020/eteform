@@ -44,7 +44,7 @@ function leadTag(companyType: string): string {
 
 export async function POST(request: Request) {
   const limited = rateLimit(
-    `egypt-inquiry-ip:${await clientIpForLimit()}`,
+    `contact-form-ip:${await clientIpForLimit()}`,
     APP_RATE.contactForm,
   );
   if (!limited.ok) {
