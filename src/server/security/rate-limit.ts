@@ -110,7 +110,7 @@ export const APP_RATE = {
   idvOrderLaunch: { limit: 3, windowMs: 10 * 60 * 1000 },
   ticketCreate: { limit: 10, windowMs: 10 * 60 * 1000 },
   couponValidate: { limit: 20, windowMs: 60 * 1000 },
-  contactForm: { limit: 6, windowMs: 10 * 60 * 1000 },
+  contactForm: { limit: 4, windowMs: 10 * 60 * 1000 },
   siteChat: { limit: 30, windowMs: 10 * 60 * 1000 },
   waTrack: { limit: 60, windowMs: 60 * 1000 },
 } as const;

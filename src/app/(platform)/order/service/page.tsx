@@ -1,4 +1,7 @@
 import "@/styles/pages/pvo.css";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
+import { RecaptchaForm } from "@/components/site/recaptcha-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -78,6 +81,26 @@ async function submitGuestServiceOrder(formData: FormData) {
       )}}`,
     );
   }
+
+  const captcha = await requireRecaptcha(formData.get("recaptchaToken"), {
+    action: "guest_service_order",
+    locale,
+    force: true,
+  });
+  if (!captcha.ok) {
+    redirect(
+      `${backTo}&error=${encodeURIComponent(captcha.error)}`,
+    );
+  }
+
+  if (isDisposableEmail(raw.clientEmail)) {
+    redirect(
+      `${backTo}&error=${encodeURIComponent(
+        isEn ? "Use a permanent email address" : "استخدم بريداً دائماً",
+      )}}`,
+    );
+  }
+
 
   const parsed = guestServiceOrderSchema.safeParse(raw);
   if (!parsed.success) {
@@ -203,7 +226,7 @@ export default async function OrderServicePage({ searchParams }: Props) {
 
         {sp.error ? <p className="pvo-check-error">{sp.error}</p> : null}
 
-        <form action={submitGuestServiceOrder} className="pvo-check-form">
+        <RecaptchaForm recaptchaAction="guest_service_order" action={submitGuestServiceOrder} className="pvo-check-form">
           <input type="hidden" name="companyNumber" value={profile.companyNumber} />
           <input type="hidden" name="locale" value={locale} />
 
@@ -267,7 +290,7 @@ export default async function OrderServicePage({ searchParams }: Props) {
           <button type="submit" className="btn btn-gold">
             {isEn ? "Confirm order — £650" : "تأكيد الطلب — £650"}
           </button>
-        </form>
+        </RecaptchaForm>
       </div>
     </main>
   );

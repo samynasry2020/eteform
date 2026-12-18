@@ -1,4 +1,7 @@
 import "@/styles/pages/ready-made-companies.css";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
+import { RecaptchaForm } from "@/components/site/recaptcha-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -79,6 +82,26 @@ async function submitReadyMadeBuy(formData: FormData) {
       )}}`,
     );
   }
+
+  const captcha = await requireRecaptcha(formData.get("recaptchaToken"), {
+    action: "ready_made_company",
+    locale,
+    force: true,
+  });
+  if (!captcha.ok) {
+    redirect(
+      `${backTo}&error=${encodeURIComponent(captcha.error)}`,
+    );
+  }
+
+  if (isDisposableEmail(raw.clientEmail)) {
+    redirect(
+      `${backTo}&error=${encodeURIComponent(
+        isEn ? "Use a permanent email address" : "استخدم بريداً دائماً",
+      )}}`,
+    );
+  }
+
 
   if (!raw.clientName || !raw.clientEmail || !raw.clientPhone) {
     redirect(
@@ -192,7 +215,7 @@ export default async function ReadyMadeBuyPage({ searchParams }: Props) {
           ))}
         </ul>
 
-        <form action={submitReadyMadeBuy} className="rmc-buy-form">
+        <RecaptchaForm recaptchaAction="ready_made_company" action={submitReadyMadeBuy} className="rmc-buy-form">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="companyNumber" value={company.number} />
 
@@ -242,7 +265,7 @@ export default async function ReadyMadeBuyPage({ searchParams }: Props) {
               ? `Continue to pay £${sell.toLocaleString("en-GB")}`
               : `متابعة لدفع £${sell.toLocaleString("en-GB")}`}
           </button>
-        </form>
+        </RecaptchaForm>
       </div>
     </main>
   );

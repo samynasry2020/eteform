@@ -1,4 +1,6 @@
 import "@/styles/pages/document-legalisation.css";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
 import "@/styles/pages/uk-trademark.css";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -130,6 +132,26 @@ async function submitUkTrademarkOrder(formData: FormData) {
       )}}`,
     );
   }
+
+  const captcha = await requireRecaptcha(formData.get("recaptchaToken"), {
+    action: "uk_trademark_application",
+    locale,
+    force: true,
+  });
+  if (!captcha.ok) {
+    redirect(
+      `${backTo}?error=${encodeURIComponent(captcha.error)}`,
+    );
+  }
+
+  if (isDisposableEmail(raw.clientEmail)) {
+    redirect(
+      `${backTo}?error=${encodeURIComponent(
+        isEn ? "Use a permanent email address" : "استخدم بريداً دائماً",
+      )}}`,
+    );
+  }
+
 
   const parsed = ukTrademarkOrderSchema.safeParse(raw);
   if (!parsed.success) {

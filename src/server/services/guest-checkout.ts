@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "crypto";
+import { isDisposableEmail } from "@/lib/disposable-email";
 import { PVO_PROMO_FIRST_YEAR_GBP } from "@/lib/contracts/company-party";
 import {
   computeLegalisationTotal,
@@ -168,6 +169,13 @@ export async function createGuestServiceOrder(input: {
     throw new GuestCheckoutError(
       "SPAM_REJECTED",
       "Check the form fields",
+    );
+  }
+
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
     );
   }
 
@@ -359,6 +367,13 @@ export async function createGuestTranslationOrder(input: {
     );
   }
 
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
+    );
+  }
+
   let userId: string;
   /** Held only in-memory for the immediate signIn() call the caller makes
    * right after this returns — never emailed, never displayed, never
@@ -529,6 +544,13 @@ export async function createGuestDocumentLegalisationOrder(
     throw new GuestCheckoutError(
       "SPAM_REJECTED",
       "Check the form fields",
+    );
+  }
+
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
     );
   }
 
@@ -812,6 +834,13 @@ export async function createGuestIdentityVerificationOrder(input: {
     throw new GuestCheckoutError(
       "SPAM_REJECTED",
       "Check the form fields",
+    );
+  }
+
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
     );
   }
   const notifyCustomer = input.notifyCustomer !== false;
@@ -1112,6 +1141,13 @@ export async function createGuestUkTrademarkOrder(input: {
       "Check the form fields",
     );
   }
+
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
+    );
+  }
   const totalAmount = ukTrademarkTotalGbp(pkg);
 
   let userId: string;
@@ -1299,6 +1335,13 @@ export async function createGuestReadyMadeCompanyOrder(input: {
     throw new GuestCheckoutError(
       "SPAM_REJECTED",
       "Check the form fields",
+    );
+  }
+
+  if (isDisposableEmail(email)) {
+    throw new GuestCheckoutError(
+      "SPAM_REJECTED",
+      "Use a permanent email address",
     );
   }
   const listed = getReadyMadeCompany(input.companyNumber);

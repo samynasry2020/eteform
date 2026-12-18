@@ -1,4 +1,6 @@
 import "@/styles/pages/document-legalisation.css";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -98,6 +100,26 @@ async function submitCertifiedTranslationOrder(formData: FormData) {
       )}}`,
     );
   }
+
+  const captcha = await requireRecaptcha(formData.get("recaptchaToken"), {
+    action: "certified_translation",
+    locale,
+    force: true,
+  });
+  if (!captcha.ok) {
+    redirect(
+      `${backTo}?error=${encodeURIComponent(captcha.error)}`,
+    );
+  }
+
+  if (isDisposableEmail(raw.clientEmail)) {
+    redirect(
+      `${backTo}?error=${encodeURIComponent(
+        isEn ? "Use a permanent email address" : "استخدم بريداً دائماً",
+      )}}`,
+    );
+  }
+
 
   const parsed = certifiedTranslationOrderSchema.safeParse(raw);
   if (!parsed.success) {

@@ -1,4 +1,6 @@
 import { AuthError } from "next-auth";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
 import { NextResponse } from "next/server";
 import { auth, signIn } from "@/server/auth";
 import { usaOrderPayloadSchema } from "@/lib/validation/usa-order";
@@ -20,7 +22,8 @@ export async function POST(request: Request) {
   const gone = usaPublicApiGone();
   if (gone) return gone;
   try {
-    const body = await request.json();
+    const payload: unknown = await request.json();
+    const body = payload;
     const parsed = usaOrderPayloadSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -36,6 +39,23 @@ export async function POST(request: Request) {
     }
     if (looksLikeCheckoutSpamName(parsed.data.contactName)) {
       return NextResponse.json({ error: "Check the form fields", code: "SPAM_REJECTED" }, { status: 400 });
+    }
+
+    const captcha = await requireRecaptcha((payload as { recaptchaToken?: unknown } | null)?.recaptchaToken, {
+      action: "usa_order",
+      force: true,
+    });
+    if (!captcha.ok) {
+      return NextResponse.json(
+        { error: captcha.error, code: "CAPTCHA_FAILED" },
+        { status: captcha.status },
+      );
+    }
+    if (isDisposableEmail(parsed.data.contactEmail)) {
+      return NextResponse.json(
+        { error: "Use a permanent email address", code: "SPAM_REJECTED" },
+        { status: 400 },
+      );
     }
 
 

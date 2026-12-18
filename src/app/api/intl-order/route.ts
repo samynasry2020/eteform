@@ -1,4 +1,6 @@
 import { AuthError } from "next-auth";
+import { isDisposableEmail } from "@/lib/disposable-email";
+import { requireRecaptcha } from "@/server/security/recaptcha";
 import { NextResponse } from "next/server";
 import { auth, signIn } from "@/server/auth";
 import { getIntlPackage } from "@/lib/intl-order";
@@ -51,6 +53,23 @@ export async function POST(request: Request) {
     }
     if (looksLikeCheckoutSpamName(parsed.data.founderName)) {
       return NextResponse.json({ error: "Check the form fields", code: "SPAM_REJECTED" }, { status: 400 });
+    }
+
+    const captcha = await requireRecaptcha(form.get("recaptchaToken"), {
+      action: "intl_order",
+      force: true,
+    });
+    if (!captcha.ok) {
+      return NextResponse.json(
+        { error: captcha.error, code: "CAPTCHA_FAILED" },
+        { status: captcha.status },
+      );
+    }
+    if (isDisposableEmail(parsed.data.founderEmail)) {
+      return NextResponse.json(
+        { error: "Use a permanent email address", code: "SPAM_REJECTED" },
+        { status: 400 },
+      );
     }
 
 
