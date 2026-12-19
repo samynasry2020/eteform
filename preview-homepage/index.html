@@ -40,6 +40,7 @@
     }
     .banner strong { color: var(--gold-2); }
     .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header.site .wrap { width: min(1360px, calc(100% - 24px)); }
     header.site {
       background: #fff;
       border-bottom: 1px solid var(--line);
@@ -54,12 +55,60 @@
       gap: 12px;
       min-height: 68px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; min-width: 0; }
-    .brand img { height: 34px; width: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; flex: 0 0 auto; margin-inline-end: 12px; }
+    .brand img { height: 40px; width: 40px; object-fit: cover; object-position: left center; }
+    .brand span { display: inline; }
     .brand span { white-space: nowrap; }
-    .nav-links { display: flex; gap: 18px; font-size: 15px; }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: nowrap; margin-inline-start: auto; }
+    .nav-links a, .nav-drop > summary {
+      text-decoration: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-drop > summary:hover { color: var(--ink); }
+    .nav-drop { position: relative; }
+    .nav-drop > summary { list-style: none; font-weight: 700; }
+    .nav-drop > summary::-webkit-details-marker { display: none; }
+    .nav-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 260px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      gap: 4px;
+      z-index: 30;
+    }
+    .nav-menu a { display: block; padding: 6px 8px; border-radius: 8px; }
+    .nav-menu a:hover { background: var(--paper); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-btn {
+      display: none;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 0 12px;
+      font: inherit;
+      font-weight: 700;
+    }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 12px 0 16px;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a, .mobile-nav summary { display: block; padding: 8px 0; color: var(--ink); text-decoration: none; }
+    .mobile-nav .nav-menu { position: static; border: 0; padding: 0 12px 8px; min-width: 0; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -182,11 +231,12 @@
       font-size: 13px;
       color: var(--muted);
     }
-    @media (max-width: 860px) {
+    @media (max-width: 1439px) {
       .hero, .pkg-grid, .trust-grid, .step-grid, .limit-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .brand img { height: 28px; }
-      .brand span { font-size: 15px; }
+      .nav-links, .nav-actions .btn-line { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; }
+      .brand img { height: 32px; width: 32px; }
+      .mobile-nav summary { font-weight: 700; font-size: 15px; }
       .nav .btn { padding: 0 12px; font-size: 14px; }
       .ticks { grid-template-columns: 1fr; }
     }
@@ -204,13 +254,125 @@
         <img src="assets/logo.webp" alt="Eteform" />
         <span>ETEFORM</span>
       </a>
-      <nav class="nav-links">
-        <a href="#packages">الباقات</a>
-        <a href="#steps">الخطوات</a>
-        <a href="#trust">الثقة</a>
-        <a href="#faq">الأسئلة</a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="https://eteform.com/">الرئيسية</a>
+        <details class="nav-drop">
+          <summary>تأسيس الشركات</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/uk-company-formation">المملكة المتحدة</a>
+            <a href="https://eteform.ae/ar/">الإمارات</a>
+            <a href="https://eteform.com/egypt-company-formation">مصر</a>
+            <a href="https://eteform.com/uzbekistan-company-formation">أوزبكستان</a>
+          </div>
+        </details>
+        <a href="https://apostille.eteform.com/">الأبوستيل</a>
+        <details class="nav-drop">
+          <summary>شركات جاهزة</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/ready-made-companies">شركة بريطانية</a>
+            <a href="https://eteform.com/acquisition/zimbabwe">شركة زيمبابوية</a>
+            <a href="https://eteform.com/acquisition/usa">شركة أمريكية</a>
+            <a href="https://eteform.com/acquisition/uae">شركة إماراتية</a>
+            <a href="https://auctions.eteform.com/">مزاد الشركات</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>باقات UK</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/order?package=uk-starter">Essential — £450</a>
+            <a href="https://eteform.com/order?package=uk-business">Complete — £850</a>
+            <a href="https://eteform.com/packages">قارن الباقات</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>الأنشطة</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/activity/law-office-expansion">مكاتب قانونية</a>
+            <a href="https://eteform.com/activity/medical-consulting">استشارات طبية</a>
+            <a href="https://eteform.com/activity/stripe-payment-gateways">Stripe وبوابات الدفع</a>
+            <a href="https://eteform.com/packages#activities">كل الأنشطة</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>الخدمات</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/business-banking">الحسابات المصرفية</a>
+            <a href="https://eteform.com/service/registered-office">عنوان مسجّل في لندن</a>
+            <a href="https://eteform.com/service/vat-registration">تسجيل VAT</a>
+            <a href="https://eteform.com/annual-compliance">الامتثال السنوي</a>
+            <a href="https://eteform.com/identity-verification">تحقق الهوية</a>
+            <a href="https://eteform.com/services/uk">كل خدمات UK</a>
+          </div>
+        </details>
+        <a href="https://eteform.com/about">من نحن</a>
+        <a href="https://eteform.com/identity-verification">تأكيد الهوية</a>
+        <a href="https://eteform.com/uk-trademark-application">علامة تجارية</a>
+        <a href="https://eteform.com/contact">تواصل</a>
       </nav>
-      <a class="btn btn-gold" href="https://eteform.com/order">ابدأ الطلب</a>
+      <div class="nav-actions">
+        <a class="btn btn-line" href="https://eteform.com/login">دخول</a>
+        <a class="btn btn-gold" href="https://eteform.com/order">ابدأ</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">القائمة</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="wrap">
+        <a href="https://eteform.com/">الرئيسية</a>
+        <details class="nav-drop">
+          <summary>تأسيس الشركات</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/uk-company-formation">المملكة المتحدة</a>
+            <a href="https://eteform.ae/ar/">الإمارات</a>
+            <a href="https://eteform.com/egypt-company-formation">مصر</a>
+            <a href="https://eteform.com/uzbekistan-company-formation">أوزبكستان</a>
+          </div>
+        </details>
+        <a href="https://apostille.eteform.com/">الأبوستيل</a>
+        <details class="nav-drop">
+          <summary>شركات جاهزة</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/ready-made-companies">شركة بريطانية</a>
+            <a href="https://eteform.com/acquisition/zimbabwe">شركة زيمبابوية</a>
+            <a href="https://eteform.com/acquisition/usa">شركة أمريكية</a>
+            <a href="https://eteform.com/acquisition/uae">شركة إماراتية</a>
+            <a href="https://auctions.eteform.com/">مزاد الشركات</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>باقات UK</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/order?package=uk-starter">Essential — £450</a>
+            <a href="https://eteform.com/order?package=uk-business">Complete — £850</a>
+            <a href="https://eteform.com/packages">قارن الباقات</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>الأنشطة</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/activity/law-office-expansion">مكاتب قانونية</a>
+            <a href="https://eteform.com/activity/medical-consulting">استشارات طبية</a>
+            <a href="https://eteform.com/activity/stripe-payment-gateways">Stripe وبوابات الدفع</a>
+            <a href="https://eteform.com/packages#activities">كل الأنشطة</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>الخدمات</summary>
+          <div class="nav-menu">
+            <a href="https://eteform.com/business-banking">الحسابات المصرفية</a>
+            <a href="https://eteform.com/service/registered-office">عنوان مسجّل في لندن</a>
+            <a href="https://eteform.com/service/vat-registration">تسجيل VAT</a>
+            <a href="https://eteform.com/annual-compliance">الامتثال السنوي</a>
+            <a href="https://eteform.com/identity-verification">تحقق الهوية</a>
+            <a href="https://eteform.com/services/uk">كل خدمات UK</a>
+          </div>
+        </details>
+        <a href="https://eteform.com/about">من نحن</a>
+        <a href="https://eteform.com/identity-verification">تأكيد الهوية</a>
+        <a href="https://eteform.com/uk-trademark-application">علامة تجارية</a>
+        <a href="https://eteform.com/contact">تواصل</a>
+        <a href="https://eteform.com/login">دخول</a>
+        <a href="https://eteform.com/order">ابدأ</a>
+      </div>
     </div>
   </header>
 
@@ -339,7 +501,7 @@
       </details>
       <details>
         <summary>أين ذهبت باقي الأقسام؟</summary>
-        <p>الصناعات، الدول، الضرائب، الشركات الجاهزة، والأدلة تبقى في صفحاتها. الصفحة الرئيسية تشير إليها بدل إعادة شرحها كلها.</p>
+        <p>الصناعات والدول والضرائب والشركات الجاهزة تبقى ظاهرة في القائمة وفي صفحاتها. الصفحة الرئيسية لا تعيد شرحها كلها.</p>
       </details>
     </section>
 
@@ -382,6 +544,30 @@
         return;
       }
       result.textContent = "معاينة: «" + name + "» جاهز للفحص. الفحص الحقيقي يتم على الموقع الحي وليس من هذه الصفحة.";
+    });
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.querySelectorAll(".nav-drop").forEach((drop) => {
+      drop.addEventListener("toggle", () => {
+        if (!drop.open) return;
+        document.querySelectorAll(".nav-drop").forEach((other) => {
+          if (other !== drop) other.open = false;
+        });
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".nav-drop")) return;
+      document.querySelectorAll(".nav-drop").forEach((drop) => { drop.open = false; });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll(".nav-drop").forEach((drop) => { drop.open = false; });
+      mobileNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   </script>
 </body>
