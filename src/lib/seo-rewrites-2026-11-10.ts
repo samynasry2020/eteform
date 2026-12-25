@@ -8,6 +8,10 @@ import type { Metadata } from "next";
 export type SeoRewrite = { title: string; description: string };
 
 export const SEO_REWRITES_2026_11_10: Record<string, SeoRewrite> = {
+  "/en/guide/psc-register-uk": { title: "Persons with significant control: UK PSC register", description: "Who a person with significant control is, what the PSC register records, and what Companies House says must be filed. Checked 25 December 2026." },
+  "/en/guide/memorandum-and-articles-of-association-guide-2026": { title: "Articles of association and the UK memorandum", description: "What articles of association and the memorandum do for a UK company, including model articles and how articles can be changed." },
+  "/en/guide/uk-sic-codes-selection-guide-2026": { title: "SIC code guide for UK companies", description: "What a SIC code is, how Companies House uses Standard Industrial Classification codes, and how to choose one for a UK company." },
+  "/en/guide/uk-company-dissolution": { title: "Strike off a company with form DS01", description: "How to strike off a UK company with form DS01, including the Companies House conditions checked on 25 December 2026 and who must sign." },
   "/en/service/accounting-intl": { title: "Accounting and annual audit from $200/year", description: "Accounting and audit support from $200 a year, including bookkeeping and annual reports for companies in the US, UK, UAE and other jurisdictions." },
   "/en/service/apostille": { title: "Apostille legalisation for official documents", description: "Apostille legalisation for official documents, from £37. A document service from Eteform, separate from UK Ltd packages." },
   "/en/service/bank-account-intl": { title: "Bank account opening help — US, UK, UAE", description: "Assistance preparing a business bank account application in the US, UK or UAE, from $150. We prepare the file and follow up; the bank decides." },

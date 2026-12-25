@@ -11,6 +11,63 @@ type Pair = [string | RegExp, string];
 const IDV_AR = "تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة)";
 
 const POST_CONTENT: Record<string, Pair[]> = {
+  "en:uk-sic-codes-selection-guide-2026": [
+    [
+      "For Arab founders, choosing the right SIC code is not just a formality; it&#8217;s a critical part of your &#8220;Identity&#8221; that banks like <strong>Wise</strong> and <strong><a href=\"/activity/stripe-payment-gateways\">Stripe</a></strong> use to assess your risk profile. In 2026, using a code that accurately reflects your digital business model is the foundation of a healthy compliance status.",
+      "Companies House uses the SIC code as the company&#8217;s nature of business on the public register. Choose the code that matches what the company actually does.",
+    ],
+    [
+      "Using these codes incorrectly can lead to instant bank account closures.",
+      "Use only a code from the condensed Companies House list. A filing that uses a code outside that list may be rejected.",
+    ],
+    [
+      "<h2>How Your SIC Code Affects Your Bank Account</h2>",
+      "<h2>What the SIC code records</h2>",
+    ],
+    [
+      "<p>Banks like <a href=\"/guide/open-wise-revolut-business-uk-guide-2026\">Wise Business and Revolut</a> perform automated reviews. If you choose a code related to financial services (like 64990) or real estate when you are actually selling clothes, you will be flagged as &#8220;High Risk,&#8221; and you will be asked for impossible documentation or rejected outright.</p>",
+      "<p>The SIC code is the nature-of-business code on the Companies House register. If the activity is financial intermediation not elsewhere classified, the condensed list checked on 25 December 2026 uses 64999. The code should describe the activity the company actually carries on.</p>",
+    ],
+    [
+      "<p><strong>Golden Rule:</strong> Your business description on your website must match the SIC code registered with <strong>Companies House</strong>.</p>",
+      "<p>The public register should describe the company&#8217;s current activity. If the activity changes, the SIC code can be updated on a confirmation statement.</p>",
+    ],
+    [
+      "<h2>The Impact of SIC Codes on VAT</h2>",
+      "<h2>SIC code and VAT registration</h2>",
+    ],
+    [
+      "<p>When you apply for <a href=\"/guide/common-uk-vat-mistakes-arab-founders-2026\">VAT registration</a>, HMRC looks at the activity code to determine if you qualify for certain tax schemes (like the Flat Rate Scheme). A mismatch between the code and your actual sales invoices raises red flags and may lead to a tax audit.</p>",
+      "<p>A SIC code describes the nature of business at Companies House. It is not a VAT number. VAT registration is a separate HMRC application.</p>",
+    ],
+    [
+      "<h2>Safe vs. High-Risk Codes</h2>",
+      "<h2>Example SIC codes</h2>",
+    ],
+    [
+      "<h2>Comparison Table: \"Safe\" vs. \"High Risk\" Codes</h2>",
+      "<h2>Example SIC codes by activity</h2>",
+    ],
+    ["<th>Bank Acceptance Level</th>", "<th>Condensed list description</th>"],
+    ["<td>Online Clothing Store</td>\n<td>47910</td>\n<td>✅ Very High</td>", "<td>Online Clothing Store</td>\n<td>47910</td>\n<td>Retail sale via mail order houses or via Internet</td>"],
+    ["<td>App Development</td>\n<td>62012</td>\n<td>✅ Very High</td>", "<td>App Development</td>\n<td>62012</td>\n<td>Business and domestic software development</td>"],
+    ["<td>❌ Very Low (Requires Licenses)</td>", "<td>Financial intermediation not elsewhere classified</td>"],
+    ["<td>⚠️ Moderate (Requires Extra Documentation)</td>", "<td>Other letting and operating of own or leased real estate</td>"],
+    ["70222 (or 70229)", "70229"],
+    [
+      "If you start a new business line, you can add up to three more codes.",
+      "A company can have up to 4 SIC codes in total.",
+    ],
+    [
+      "There are over 700 codes to choose from.",
+      "The condensed Companies House list checked on 25 December 2026 contains 731 codes.",
+    ],
+    [
+      "<li><strong>Banking Accuracy:</strong> Banks like <strong>Wise</strong> or <strong>Revolut</strong> monitor your activity. If your code says &#8220;Education&#8221; but your bank statements show &#8220;Shoe Sales,&#8221; your account may be flagged for review.</li>",
+      "<li><strong>Public record:</strong> The SIC code is the nature of business shown for the company. It should match the activity the company now carries on.</li>",
+    ],
+    ["to ensure your banking success.", "if you want help choosing a code that matches the activity."],
+  ],
   "en:how-to-file-cs01-guide-2026": [
     [
       "In this guide from <strong>Eteform.com</strong>, we explain what the CS01 is and how to file it correctly.",

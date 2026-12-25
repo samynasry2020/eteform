@@ -296,6 +296,10 @@ export default async function GuideArticlePage({
         {separateCountryFormationHead(
           ({
             "how-to-file-cs01-guide-2026": "How to file a confirmation statement with Companies House",
+            "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
+            "uk-company-dissolution": "Strike off a company with form DS01",
+            "psc-register-uk": "Persons with significant control: UK PSC register",
+            "memorandum-and-articles-of-association-guide-2026": "Articles of association and the UK memorandum",
             "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
             "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
           } as Record<string, string>)[post.slug] ?? post.title,
