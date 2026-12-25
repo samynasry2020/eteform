@@ -23,8 +23,8 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "A UK company you can check at Companies House, clear fees with government fees shown separately, and support in English and Arabic. See how we work."
  },
  "/en/contact": {
-  "title": "Contact us | UK Ltd registration support | ETEFORM",
-  "description": "Questions about forming a UK limited company, packages or your existing order? Contact the ETEFORM team by email, WhatsApp or form. We reply in UK business hours."
+  "title": "Contact ETEFORM | Great Portland Street, London",
+  "description": "UK office: 167-169 Great Portland Street, 5th Floor, London W1W 5PF. Contact ETEFORM by email, WhatsApp or form. We reply in UK business hours."
  },
  "/en/uk-company-formation-cost": {
   "title": "UK company registration cost in 2026 | ETEFORM",

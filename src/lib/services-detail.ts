@@ -1350,7 +1350,7 @@ const details: Record<string, DetailExtra> = {
   },
 
   dormant_accounts: {
-    h1: "Dormant Accounts | حسابات الشركة الخاملة",
+    h1: "حسابات الشركة الخاملة لدى Companies House",
     lead:
       "إيداع حسابات مبسّطة لـ Companies House عن فترة مالية بلا نشاط محاسبي جوهري — حتى تبقى الشركة ملتزمة قانوناً وهي «لم تبدأ العمل بعد» أو أوقفت المعاملات.",
     seoTitle: "حسابات شركة خاملة UK | Dormant Accounts من £79",

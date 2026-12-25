@@ -28,11 +28,13 @@ async function generateMetadataPreUiLang({
   const copy = getContactPage(locale);
   const isEn = locale === "en";
   const title = isEn
-    ? "Contact us | UK Ltd registration support"
-    : "تواصل معنا | دعم تأسيس الشركات البريطانية";
+    ? "Contact ETEFORM | Great Portland Street, London"
+    : "تواصل مع ETEFORM | شارع غريت بورتلاند، لندن";
   return {
     title,
-    description: copy.lead,
+    description: isEn
+      ? "UK office: 167-169 Great Portland Street, 5th Floor, London W1W 5PF. Contact ETEFORM by email, WhatsApp or form."
+      : "مكتب بريطانيا: 167-169 Great Portland Street, 5th Floor, London W1W 5PF. تواصل مع ETEFORM بالبريد أو واتساب أو النموذج.",
     keywords: isEn
       ? [
           "contact Eteform",
