@@ -293,7 +293,14 @@ export default async function GuideArticlePage({
         ) : null}
       </p>
       <h1 className="mt-2 text-4xl leading-snug font-extrabold">
-        {separateCountryFormationHead(post.title, isEn ? "en" : "ar")}
+        {separateCountryFormationHead(
+          ({
+            "how-to-file-cs01-guide-2026": "How to file a confirmation statement (CS01)",
+            "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
+            "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
+          } as Record<string, string>)[post.slug] ?? post.title,
+          isEn ? "en" : "ar",
+        )}
       </h1>
       {post.image ? (
         <div className="mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-[rgba(8,16,32,0.9)]">

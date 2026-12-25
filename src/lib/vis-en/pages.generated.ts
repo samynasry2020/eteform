@@ -51,7 +51,7 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "A London director service address is shown on the Companies House register instead of your home address. See how it works and how it differs from a registered office."
  },
  "/en/service/registered-office": {
-  "title": "UK Registered Office Address in London | ETEFORM",
+  "title": "Registered office address service in London | ETEFORM",
   "description": "A London registered office address for your UK company. It appears on the Companies House register and receives official post from Companies House and HMRC."
  },
  "/en/service/virtual-office": {
@@ -1322,7 +1322,7 @@ export const VIS_EN_SERVICES: Record<string, VisEnService> = {
   ]
  },
  "registered-office": {
-  "h1": "London registered office address for your UK company",
+  "h1": "Registered office address service for your UK company",
   "lead": "A registered office is the official address of a UK company. It appears on the public Companies House register. Official notices from Companies House and HMRC are sent to it. Every UK limited company must have one. It must be a physical address in the UK. A residential address in another country is not accepted.",
   "faqs": [
    {
