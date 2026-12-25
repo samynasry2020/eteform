@@ -11,6 +11,16 @@ type Pair = [string | RegExp, string];
 const IDV_AR = "تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة)";
 
 const POST_CONTENT: Record<string, Pair[]> = {
+  "en:how-to-file-cs01-guide-2026": [
+    [
+      "In this guide from <strong>Eteform.com</strong>, we explain what the CS01 is and how to file it correctly.",
+      "What is a confirmation statement? It is the annual CS01 filing that confirms the company details Companies House holds. This guide explains how to file it.",
+    ],
+    [
+      "<h2>What is the Confirmation Statement?</h2>",
+      "<h2>What is a confirmation statement?</h2>",
+    ],
+  ],
   // batch 1 C2 [16] (CONTENT-FINAL delete; the 12 Nov op text no longer matched after the Founder price rewrite)
   "uk-dissolution-vs-liquidation-2026": [
     [/<p>مقارنة مع خدمات المنافسين العرب<br\s*\/?>بينما تركز منصات مثل Eteform[\s\S]*?<\/p>\s*/, ""],
@@ -25,7 +35,7 @@ const POST_CONTENT: Record<string, Pair[]> = {
   // batch 1 (CONTENT-FINAL 607) + batch 2 item 3 + batch 3 item 2
   "british-certificate-of-origin-2026": [
     [
-      "تقدم Eteform خدمات توثيق وترجمة معتمدة لهذه الشهادة بأسعار شفافة تبدأ من £450 (باقة البداية) بالإضافة إلى رسوم حكومية تبلغ حوالي £100، مقابل سرعة الإنجاز والامتثال الكامل مع متطلبات HMRC وشركات الشحن.",
+      "تقدم Eteform خدمات توثيق وترجمة معتمدة لهذه الشهادة بأسعار شفافة تبدأ من £450 (باقة Essential) بالإضافة إلى رسوم حكومية تبلغ حوالي £100، مقابل سرعة الإنجاز والامتثال الكامل مع متطلبات HMRC وشركات الشحن.",
       "تقدم Eteform خدمة استخراج شهادة منشأ لشحناتك من بريطانيا. سعر الخدمة £129 شاملاً رسم الغرفة التجارية.",
     ],
     [

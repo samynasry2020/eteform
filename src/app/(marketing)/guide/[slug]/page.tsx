@@ -295,7 +295,7 @@ export default async function GuideArticlePage({
       <h1 className="mt-2 text-4xl leading-snug font-extrabold">
         {separateCountryFormationHead(
           ({
-            "how-to-file-cs01-guide-2026": "How to file a confirmation statement (CS01)",
+            "how-to-file-cs01-guide-2026": "How to file a confirmation statement with Companies House",
             "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
             "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
           } as Record<string, string>)[post.slug] ?? post.title,

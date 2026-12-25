@@ -103,8 +103,8 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "Follow the steps to register a UK limited company with Companies House: requirements, documents, identity verification and timing, for founders worldwide."
  },
  "/en/certified-translation": {
-  "title": "Certified translation | ETEFORM",
-  "description": "Certified translation of official and company documents for £25 per page. Order and pay online. Use it with an apostille or embassy attestation."
+  "title": "Certified translation UK | ETEFORM",
+  "description": "Certified translation UK for official and company documents, £25 per page. Accepted by UKVI, universities and embassies. Order online."
  },
  "/en/document-legalisation": {
   "title": "Apostille UK and document legalisation | ETEFORM",
