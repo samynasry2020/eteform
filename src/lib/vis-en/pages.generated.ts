@@ -75,7 +75,7 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "Register your company with HMRC for Corporation Tax and receive a UTR, for £99. Registration starts a filing timetable. It does not mean tax is due at once."
  },
  "/en/service/accounting-intl": {
-  "title": "UK Company Accountant and Accounting Services for Non-Residents | ETEFORM",
+  "title": "Company accounts filing from $200/year",
   "description": "Accounting, bookkeeping and annual accounts for your UK company, including owners based outside the UK. From $200 a year."
  },
  "/en/service/annual-care-package": {
@@ -1731,7 +1731,7 @@ export const VIS_EN_SERVICES: Record<string, VisEnService> = {
   ]
  },
  "accounting-intl": {
-  "h1": "UK company accountant: accounting and annual accounts for international owners",
+  "h1": "Company accounts filing and bookkeeping",
   "lead": "Yearly accounts, bookkeeping and filing support for a UK limited company. We also support owners who live outside the UK.",
   "faqs": [
    {

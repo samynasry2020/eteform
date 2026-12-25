@@ -11,6 +11,13 @@ type Pair = [string | RegExp, string];
 const IDV_AR = "تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة)";
 
 const POST_CONTENT: Record<string, Pair[]> = {
+  "change-director-service-address-uk": [
+    ["TM01", "CH01"],
+  ],
+  "en:how-to-change-uk-company-directors-2026": [
+    ["<li><strong>Wise / Revolut:</strong> They will need to perform identity checks (KYC) on the new director.</li>\n", ""],
+    ["and how to update Wise and Stripe in 2026.", "and the 14-day Companies House deadline."],
+  ],
   "en:uk-sic-codes-selection-guide-2026": [
     [
       "For Arab founders, choosing the right SIC code is not just a formality; it&#8217;s a critical part of your &#8220;Identity&#8221; that banks like <strong>Wise</strong> and <strong><a href=\"/activity/stripe-payment-gateways\">Stripe</a></strong> use to assess your risk profile. In 2026, using a code that accurately reflects your digital business model is the foundation of a healthy compliance status.",
@@ -127,6 +134,10 @@ const POST_CONTENT: Record<string, Pair[]> = {
 
 /** FAQ edits (visible FAQ + FAQPage JSON-LD both read post.faqs). */
 const POST_FAQ: Record<string, { del?: string[]; q?: Pair[]; a?: Pair[] }> = {
+  "change-director-service-address-uk": {
+    q: [["TM01", "CH01"]],
+    a: [["TM01", "CH01"]],
+  },
   "british-certificate-of-origin-2026": {
     del: ["كم يستغرق إصدار الشهادة عبر Eteform؟", "ماذا يحدث إذا رفضت غرفة التجارة طلبي؟"],
     q: [["هل السعر يشمل رسوم الحكومة؟", "هل سعر شهادة المنشأ يشمل رسم الغرفة التجارية؟"]],
@@ -164,9 +175,12 @@ export function rewriteCw20261119(s: string | null | undefined) {
 export function applyCw20261119ToPost(post: GuidePost): GuidePost {
   const key = post.locale === "en" ? `en:${post.slug}` : post.slug;
   let content = rewriteCw20261119(post.content || "") as string;
-  const excerpt = rewriteCw20261119(post.excerpt || "") as string;
+  let excerpt = rewriteCw20261119(post.excerpt || "") as string;
   const c = POST_CONTENT[key];
-  if (c) content = sub(content, c);
+  if (c) {
+    content = sub(content, c);
+    excerpt = sub(excerpt, c);
+  }
   let faqs = post.faqs?.map((f) => ({ ...f, question: rewriteCw20261119(f.question) as string, answer: rewriteCw20261119(f.answer) as string }));
   const fq = POST_FAQ[key];
   if (fq && faqs) {

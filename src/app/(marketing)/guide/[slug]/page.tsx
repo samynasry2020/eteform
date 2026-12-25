@@ -298,6 +298,8 @@ export default async function GuideArticlePage({
             "how-to-file-cs01-guide-2026": "How to file a confirmation statement with Companies House",
             "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
             "uk-company-dissolution": "Strike off a company with form DS01",
+            "how-to-change-uk-company-directors-2026": "Add or remove a UK director: AP01 and TM01",
+            "change-registered-office-ad01": "Change a registered office with form AD01",
             "psc-register-uk": "Persons with significant control: UK PSC register",
             "memorandum-and-articles-of-association-guide-2026": "Articles of association and the UK memorandum",
             "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
