@@ -17,6 +17,10 @@ const POST_CONTENT: Record<string, Pair[]> = {
       "Companies House uses the SIC code as the company&#8217;s nature of business on the public register. Choose the code that matches what the company actually does.",
     ],
     [
+      "For Arab founders, choosing the right SIC code is not just a formality; it's a critical part of your \"Identity\" that banks like <strong>Wise</strong> and <strong><a href=\"/en/activity/stripe-payment-gateways\">Stripe</a></strong> use to assess your risk profile. In 2026, using a code that accurately reflects your digital business model is the foundation of a healthy compliance status.",
+      "Companies House uses the SIC code as the company's nature of business on the public register. Choose the code that matches what the company actually does.",
+    ],
+    [
       "Using these codes incorrectly can lead to instant bank account closures.",
       "Use only a code from the condensed Companies House list. A filing that uses a code outside that list may be rejected.",
     ],
@@ -64,6 +68,10 @@ const POST_CONTENT: Record<string, Pair[]> = {
     ],
     [
       "<li><strong>Banking Accuracy:</strong> Banks like <strong>Wise</strong> or <strong>Revolut</strong> monitor your activity. If your code says &#8220;Education&#8221; but your bank statements show &#8220;Shoe Sales,&#8221; your account may be flagged for review.</li>",
+      "<li><strong>Public record:</strong> The SIC code is the nature of business shown for the company. It should match the activity the company now carries on.</li>",
+    ],
+    [
+      "<li><strong>Banking Accuracy:</strong> Banks like <strong>Wise</strong> or <strong>Revolut</strong> monitor your activity. If your code says \"Education\" but your bank statements show \"Shoe Sales,\" your account may be flagged for review.</li>",
       "<li><strong>Public record:</strong> The SIC code is the nature of business shown for the company. It should match the activity the company now carries on.</li>",
     ],
     ["to ensure your banking success.", "if you want help choosing a code that matches the activity."],
