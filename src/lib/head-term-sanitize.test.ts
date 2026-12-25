@@ -5,6 +5,7 @@ import {
   preferGeoLeadArTitle,
   sanitizeOwnedFormationHeadDescription,
   sanitizeOwnedFormationHeadTitle,
+  separateCountryFormationHead,
 } from "./head-term-sanitize";
 import { getHomeFinalCopy } from "./home-final-copy";
 import { activities } from "./activities";
@@ -12,21 +13,17 @@ import { countries } from "./countries";
 import { ensureMetaDescription } from "./seo";
 import { normalizeLanguageQuery } from "./locale";
 
-test("homepage owns the bare commercial head term", () => {
-  assert.equal(isFormationHeadTermOwnerPath("/"), true);
-  assert.equal(isFormationHeadTermOwnerPath("/en"), true);
+test("formation page owns the bare commercial head term", () => {
+  assert.equal(isFormationHeadTermOwnerPath("/"), false);
+  assert.equal(isFormationHeadTermOwnerPath("/en"), false);
   assert.equal(isFormationHeadTermOwnerPath("/uk-company-formation"), true);
   assert.equal(isFormationHeadTermOwnerPath("/egypt"), false);
   assert.equal(isFormationHeadTermOwnerPath("/activity/amazon-ecommerce"), false);
 
   const ar = getHomeFinalCopy("ar");
   const en = getHomeFinalCopy("en");
-  assert.equal(ar.seoTitle.includes("تأسيس شركة في بريطانيا"), true);
-  assert.equal(/uk company formation/i.test(en.seoTitle), true);
-  assert.equal(
-    sanitizeOwnedFormationHeadTitle(ar.seoTitle, "/", "ar"),
-    ar.seoTitle,
-  );
+  assert.equal(ar.seoTitle.includes("تأسيس شركة في بريطانيا"), false);
+  assert.equal(/uk company formation/i.test(en.seoTitle), false);
 });
 
 test("formation landing keeps non-resident commercial title", () => {
@@ -56,6 +53,17 @@ test("activity titles do not keep the bare Arabic or English head term", () => {
     assert.equal(h1.includes("تأسيس شركة في بريطانيا"), false, page.slug);
     assert.equal(h1.includes("تأسيس شركة بريطانية"), false, page.slug);
   }
+});
+
+test("country titles drop the formation head term and keep the country lead", () => {
+  assert.equal(
+    separateCountryFormationHead("من السعودية: تأسيس شركة بريطانية للمواطنين والمقيمين", "ar"),
+    "من السعودية: شركة UK Ltd للمواطنين والمقيمين",
+  );
+  assert.equal(
+    separateCountryFormationHead("UK Company Formation from Canada | Eteform", "en"),
+    "UK Ltd from Canada | Eteform",
+  );
 });
 
 test("country titles stay geo-led and sanitizer keeps من-prefix or من-suffix forms", () => {

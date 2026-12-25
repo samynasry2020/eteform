@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampMetaDescription, clampMetaTitle } from "@/lib/seo-clamp";
 import { ogLocale } from "@/lib/i18n";
 import {
   sanitizeOwnedFormationHeadDescription,
@@ -312,23 +313,32 @@ export function ensureMetaDescription(
   return clampMetaDescription(raw.replace(/\s+/g, " ").trim(), locale);
 }
 
-/** SERP-safe meta length (~155 visible chars). Truncate on a word boundary. */
-export function clampMetaDescription(
-  text: string,
-  locale: SiteLocale = "ar",
-  max = 155,
-): string {
-  const raw = (text || "").replace(/\s+/g, " ").trim();
-  if ([...raw].length <= max) return raw;
-  const chars = [...raw];
-  let cut = max - 1;
-  while (cut > Math.floor(max * 0.6)) {
-    const ch = chars[cut];
-    if (!ch) break;
-    if (locale === "ar" ? /[\s،۔.]/.test(ch) : /[\s,.;:]/.test(ch)) break;
-    cut -= 1;
+export { clampMetaDescription, clampMetaTitle } from "@/lib/seo-clamp";
+
+export function clampSeoMetadata(meta: Metadata): Metadata {
+  const out: Metadata = { ...meta };
+  if (typeof out.description === "string") {
+    out.description = clampMetaDescription(out.description, "ar", 155);
   }
-  return `${chars.slice(0, cut).join("").replace(/[\s،۔.,;:]+$/u, "")}…`;
+  if (typeof out.title === "string") {
+    // Root layout appends " | Eteform" (10 chars) to plain string titles.
+    out.title = clampMetaTitle(out.title, 50);
+  } else if (out.title && typeof out.title === "object" && "absolute" in out.title && typeof out.title.absolute === "string") {
+    out.title = { ...out.title, absolute: clampMetaTitle(out.title.absolute, 60) };
+  }
+  if (out.openGraph && typeof out.openGraph === "object") {
+    const og = { ...out.openGraph };
+    if (typeof og.title === "string") og.title = clampMetaTitle(og.title, 60);
+    if (typeof og.description === "string") og.description = clampMetaDescription(og.description, "ar", 155);
+    out.openGraph = og;
+  }
+  if (out.twitter && typeof out.twitter === "object") {
+    const tw = { ...out.twitter };
+    if (typeof tw.title === "string") tw.title = clampMetaTitle(tw.title, 60);
+    if (typeof tw.description === "string") tw.description = clampMetaDescription(tw.description, "ar", 155);
+    out.twitter = tw;
+  }
+  return out;
 }
 
 /** Rewrite stale formation-package £50 / £226 / USD copy; do not rewrite tax thresholds (£50,000). */
@@ -348,8 +358,8 @@ export function sanitizeFormationPriceCopy(text: string, locale: SiteLocale = "a
     .replace(/من\s*£\s*226/g, "من £450")
     .replace(/£\s*226/g, "£450")
     .replace(/226\s*GBP/gi, "£450")
-    .replace(/ست\s*باقات/g, "أربع باقات")
-    .replace(/six\s+packages/gi, "four packages")
+    .replace(/ست\s*باقات/g, "باقتان")
+    .replace(/six\s+packages/gi, "two packages")
     .replace(/شاملة\s*كل\s*الرسوم\s*الحكومية/g, "مع رسوم Companies House منفصلة")
     .replace(/شاملة\s*الرسوم\s*الحكومية/g, "مع رسوم Companies House منفصلة")
     .replace(/£226–£601/g, "£450–£1,600")
@@ -370,7 +380,7 @@ export function sanitizeFormationPriceCopy(text: string, locale: SiteLocale = "a
     out = out
       .replace(/from\s*£\s*50(?!\s*\/\s*year)(?!\s*,?\s*000)/gi, "from £450")
       .replace(/packages?\s+start\s+from\s*£\s*50/gi, "packages start from £450")
-      .replace(/£\s*50\s+GBP\s+for\s+the\s+digital\s+package/gi, "£450 for the Starter package")
+      .replace(/£\s*50\s+GBP\s+for\s+the\s+digital\s+package/gi, "£450 for the Essential package")
       .replace(/From\s*£\s*50\s+GBP\.(?!\s*\/)/g, "From £450 plus a separate £100 Companies House fee.")
       .replace(/formation\s+packages?\s+from\s*~\s*£\s*50/gi, "formation packages from £450");
   } else {
@@ -419,24 +429,29 @@ export function pageSocialMeta(input: {
   const padded = input.exactDescription
     ? (input.description || "").replace(/\s+/g, " ").trim()
     : ensureMetaDescription(input.description, locale);
-  const description = sanitizeOwnedFormationHeadDescription(
-    padded,
-    input.url,
+  const description = clampMetaDescription(
+    sanitizeOwnedFormationHeadDescription(padded, input.url, locale),
     locale,
+    155,
   );
   const localizedPath = withLocalePrefix(input.url, locale);
+  const ogPath = input.query
+    ? `${localizedPath}?${input.query}`
+    : localizedPath;
   const image = input.image || siteConfig.ogImage;
   // OG/Twitter keep a readable brand suffix (not run through title template).
-  const socialTitle = /Eteform/i.test(safeTitle)
-    ? safeTitle
-    : `${safeTitle} | ${siteConfig.name}`;
+  const socialTitle = clampMetaTitle(
+    /Eteform/i.test(safeTitle) ? safeTitle : `${safeTitle} | ${siteConfig.name}`,
+    60,
+  );
   return {
     alternates: localeAlternates(input.url, locale, input.query),
     openGraph: {
       type: input.ogType || "website",
       title: socialTitle,
       description,
-      url: absoluteUrl(localizedPath),
+      // Keep og:url aligned with canonical when query is meaningful (e.g. /guide?page=2).
+      url: absoluteUrl(ogPath),
       locale: ogLocale(locale),
       siteName: siteConfig.name,
       images: [
@@ -465,14 +480,16 @@ export function absolutePageSocialMeta(input: {
   url: string;
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const image = siteConfig.ogImage;
-  const socialTitle = /Eteform/i.test(input.title)
-    ? input.title
-    : `${input.title} | ${siteConfig.name}`;
+  const socialTitle = clampMetaTitle(
+    /Eteform/i.test(input.title) ? input.title : `${input.title} | ${siteConfig.name}`,
+    60,
+  );
+  const description = clampMetaDescription(input.description, "en", 155);
   return {
     openGraph: {
       type: "website",
       title: socialTitle,
-      description: input.description,
+      description,
       url: input.url,
       siteName: siteConfig.name,
       images: [{ url: image, width: 1200, height: 630, alt: socialTitle }],
@@ -480,7 +497,7 @@ export function absolutePageSocialMeta(input: {
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
-      description: input.description,
+      description,
       images: [image],
     },
   };

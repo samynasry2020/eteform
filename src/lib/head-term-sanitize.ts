@@ -1,9 +1,8 @@
 /**
  * Strip bare commercial head terms from non-owner SERP fields.
- * Homepage (/) owns the bare head: «تأسيس شركة في بريطانيا» / «تأسيس شركة بريطانية» /
+ * /uk-company-formation owns the bare head: «تأسيس شركة في بريطانيا» / «تأسيس شركة بريطانية» /
  * "UK company formation".
- * /uk-company-formation co-owns the non-resident commercial SERP (title may keep the head
- * with «لغير المقيمين»).
+ * Homepage is the services hub and must not compete for that phrase.
  * Country pages keep geo forms but must LEAD with «من …:» — not the bare head then «من».
  * Activity/service/guide/process pages must not open with the bare head term.
  */
@@ -14,11 +13,22 @@ const AR_FI = "تأسيس شركة في بريطانيا";
 const AR_BR = "تأسيس شركة بريطانية";
 const EN_HEAD = /uk company formation/i;
 
+/**
+ * Educational pages whose Samy-approved SERP title/description legitimately contain the phrase
+ * "UK company formation" inside a full due-diligence title (12 Dec 2026, 9:59 AM PT approval).
+ * The sanitizer would otherwise rewrite it to "UK Ltd registration". Exact paths only.
+ */
+const APPROVED_EDUCATIONAL_HEAD_PATHS = new Set(["/guide/verify-uk-formation-company"]);
+
+function isApprovedEducationalHeadPath(path: string): boolean {
+  const clean = stripLocalePrefix((path || "/").split("?")[0] || "/") || "/";
+  return APPROVED_EDUCATIONAL_HEAD_PATHS.has(clean);
+}
+
 /** Paths allowed to keep the bare commercial head term in title/H1/meta. */
 export function isFormationHeadTermOwnerPath(path: string): boolean {
   const clean = stripLocalePrefix((path || "/").split("?")[0] || "/") || "/";
-  if (clean === "/") return true;
-  // Money formation landing: keep non-resident commercial phrasing in SERP fields.
+  // The UK formation page owns the bare commercial head term.
   if (clean === "/uk-company-formation") return true;
   return false;
 }
@@ -69,7 +79,7 @@ export function sanitizeOwnedFormationHeadTitle(
   locale: SiteLocale = "ar",
 ): string {
   const raw = (title || "").replace(/\s+/g, " ").trim();
-  if (!raw || isFormationHeadTermOwnerPath(path)) return raw;
+  if (!raw || isFormationHeadTermOwnerPath(path) || isApprovedEducationalHeadPath(path)) return raw;
 
   if (locale === "en") {
     if (!EN_HEAD.test(raw)) return raw;
@@ -119,7 +129,7 @@ export function sanitizeOwnedFormationHeadDescription(
   locale: SiteLocale = "ar",
 ): string {
   const raw = (description || "").replace(/\s+/g, " ").trim();
-  if (!raw || isFormationHeadTermOwnerPath(path)) return raw;
+  if (!raw || isFormationHeadTermOwnerPath(path) || isApprovedEducationalHeadPath(path)) return raw;
 
   if (locale === "en") {
     if (!EN_HEAD.test(raw) && !/form a uk company/i.test(raw)) return raw;
@@ -132,4 +142,24 @@ export function sanitizeOwnedFormationHeadDescription(
   if (!raw.includes(AR_FI) && !raw.includes(AR_BR)) return raw;
   if (isGeoQualifiedAr(raw)) return raw;
   return raw.replaceAll(AR_FI, "تسجيل Ltd").replaceAll(AR_BR, "باقة Ltd");
+}
+
+/**
+ * Country pages keep a geo lead, but must not reuse the formation head term.
+ * /uk-company-formation owns «تأسيس شركة في بريطانيا» / «تأسيس شركة بريطانية» / "UK company formation".
+ */
+export function separateCountryFormationHead(
+  value: string,
+  locale: SiteLocale = "ar",
+): string {
+  const raw = (value || "").replace(/\s+/g, " ").trim();
+  if (!raw) return raw;
+  if (locale === "en") {
+    return raw.replace(/\bUK company formation\b/gi, "UK Ltd").replace(/\s+/g, " ").trim();
+  }
+  return raw
+    .replaceAll(AR_FI, "شركة UK Ltd")
+    .replaceAll(AR_BR, "شركة UK Ltd")
+    .replace(/\s+/g, " ")
+    .trim();
 }

@@ -35,6 +35,7 @@ import { guideSeoTitle } from "@/lib/title-formulas";
 import { contentFinalSeoTitle } from "@/lib/content-rewrites/content-final";
 import { applyDescRewrite } from "@/lib/seo-desc-rewrites-2026-11-10b";
 import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
+import { separateCountryFormationHead } from "@/lib/head-term-sanitize";
 import { arabicSupportGuideSeoTitle } from "@/lib/guide-arabic-support-2026-11-19";
 import { isHeadTermMergedSlug } from "@/lib/head-term-merge-301-2026-11-25";
 
@@ -292,7 +293,7 @@ export default async function GuideArticlePage({
         ) : null}
       </p>
       <h1 className="mt-2 text-4xl leading-snug font-extrabold">
-        {post.title}
+        {separateCountryFormationHead(post.title, isEn ? "en" : "ar")}
       </h1>
       {post.image ? (
         <div className="mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-[rgba(8,16,32,0.9)]">
@@ -434,5 +435,21 @@ async function generateMetadataPreCrawl8(
 export async function generateMetadata(
   ...args: Parameters<typeof generateMetadataPreCrawl8>
 ) {
-  return applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const meta = applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const locale = await getRequestLocale(args[0].searchParams);
+  const titleRaw =
+    typeof meta.title === "string"
+      ? meta.title
+      : meta.title && typeof meta.title === "object" && "absolute" in meta.title
+        ? String(meta.title.absolute || "")
+        : "";
+  if (!titleRaw) return meta;
+  const separated = separateCountryFormationHead(titleRaw, locale);
+  if (separated === titleRaw) return meta;
+  return {
+    ...meta,
+    title: separated,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title: separated } : meta.openGraph,
+    twitter: meta.twitter ? { ...meta.twitter, title: separated } : meta.twitter,
+  };
 }

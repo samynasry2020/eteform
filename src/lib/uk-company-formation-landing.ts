@@ -125,24 +125,24 @@ export type UkLandingContent = {
 };
 
 const CONTENT_AR: UkLandingContent = {
-  seoTitle: "تأسيس شركة في بريطانيا لغير المقيمين من £450 | ETEFORM",
-  seoDescription: "أسّس شركة بريطانية لغير المقيمين من £450 + £100 رسوم حكومية. عنوان لندن ومستندات رسمية ودعم بالعربية — ابدأ التأسيس عن بعد دون سفر.",
+  seoTitle: "تأسيس شركة في بريطانيا أونلاين لغير المقيمين | ETEFORM",
+  seoDescription: "تأسيس شركة في بريطانيا أونلاين لغير المقيمين، وتسجيل شركة في بريطانيا من £450 + £100 رسوم Companies House. عنوان لندن ومستندات رسمية ودعم بالعربية، عن بُعد دون سفر.",
   keywords: [
+    "تأسيس شركة في بريطانيا",
     "تأسيس شركة في بريطانيا لغير المقيمين",
-    "تأسيس شركة في بريطانيا للأجانب",
-    "تأسيس شركة بريطانية عن بعد",
+    "تأسيس شركة بريطانية",
     "فتح شركة في بريطانيا",
     "تسجيل شركة في بريطانيا",
     "تأسيس شركة في لندن",
     "تكلفة تأسيس شركة في بريطانيا",
   ],
   kicker: "تأسيس الشركات البريطانية | UK Limited Company",
-  h1: "تأسيس شركة في بريطانيا للأجانب وغير المقيمين",
+  h1: "تأسيس شركة في بريطانيا",
   subtitle: "أسّس شركتك البريطانية من أي مكان في العالم، وابدأ أعمالك الدولية من خلال شركة Limited مسجّلة رسمياً لدى Companies House، دون الحاجة إلى السفر أو الإقامة في المملكة المتحدة.",
   lead: "تساعدك ETEFORM على تأسيس شركتك في بريطانيا، بداية من اختيار اسم الشركة والنشاط التجاري، وحتى استلام شهادة التأسيس والمستندات الرسمية، مع عنوان مسجّل في لندن ودعم احترافي باللغة العربية والإنجليزية.",
   priceEyebrow: "باقات التأسيس تبدأ من £450",
   priceTotal: "£550",
-  priceNote: "إجمالي التأسيس يبدأ من £550 — يشمل أتعاب باقة البداية ورسوم التسجيل الحكومية £100 والتحقق المشمول لمدير واحد بجواز إلكتروني ذي شريحة. تخضع الحالات الأخرى للرسوم الموضحة قبل الدفع.",
+  priceNote: "إجمالي التأسيس يبدأ من £550 — يشمل أتعاب باقة Essential ورسوم التسجيل الحكومية £100 وتحقق الهوية منفصل (£30 للشخص قياسي أو £60 للشخص مستعجل). تخضع الحالات الأخرى للرسوم الموضحة قبل الدفع.",
   highlights: [
     "تأسيس الشركة عن بُعد بالكامل للحالات المؤهلة",
     "ملكية أجنبية تصل إلى 100%",
@@ -455,9 +455,8 @@ const CONTENT_AR: UkLandingContent = {
   costBreakdown: [
     "أتعاب الباقة (من £450)",
     "رسوم Companies House (£100)",
-    "تحقق هوية مشمول لشخص واحد بجواز ذي شريحة ضمن الباقات القياسية",
-    "£30 لكل شخص إضافي",
-    "£120 للجواز بلا شريحة عند انطباقه",
+    "تحقق الهوية منفصل عن سعر الباقة: £30 للشخص قياسي (مدة تقديرية 3 أيام عمل)",
+    "أو £60 للشخص مستعجل (المدة المستهدفة 30 دقيقة، حسب الأهلية وتوافق المستندات وتوفر الخدمة)",
     "خدمات إضافية اختيارية",
   ],
   costCta: "احسب تكلفة تأسيس شركتك",
@@ -681,7 +680,7 @@ const CONTENT_AR: UkLandingContent = {
     },
     {
       q: "ما التكلفة مع ETEFORM؟",
-      a: "تبدأ أتعاب خدمة التأسيس من £450 بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، فيبدأ الإجمالي الأساسي المؤهل من £550. يختلف السعر النهائي حسب الباقة (Starter/Founder/Business/Premium) واحتياجات التحقق من الهوية والخدمات الاختيارية مثل العنوان المسجّل أو خدمات ما بعد التأسيس. نعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب.",
+      a: "تبدأ أتعاب خدمة التأسيس من £450 بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، فيبدأ الإجمالي الأساسي المؤهل من £550. يختلف السعر النهائي حسب الباقة (Essential / Complete) واحتياجات التحقق من الهوية والخدمات الاختيارية مثل العنوان المسجّل أو خدمات ما بعد التأسيس. نعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب.",
     },
     {
       q: "كم يستغرق التسجيل؟",
@@ -812,24 +811,24 @@ const CONTENT_AR: UkLandingContent = {
 };
 
 const CONTENT_EN: UkLandingContent = {
-  seoTitle: "UK Company Formation for Non-Residents from £450 | ETEFORM",
-  seoDescription: "Form a UK Ltd as a non-resident from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start remotely.",
+  seoTitle: "Register a UK company online | ETEFORM",
+  seoDescription: "Register a UK company online from abroad. UK company formation for non-residents from £450 + £100 Companies House fee, with a London registered office and official documents.",
   keywords: [
+    "UK company formation",
     "UK company formation for non-residents",
     "UK company formation for foreigners",
     "Register a UK company from abroad",
     "UK Ltd company registration",
     "London company formation",
     "UK company formation cost",
-    "UK company formation without residency",
   ],
   kicker: "UK company formation | UK Limited Company",
-  h1: "UK Company Formation for Non-Residents",
-  subtitle: "Form your UK limited company from anywhere in the world with a Companies House–registered Ltd — without travelling to or living in the United Kingdom.",
-  lead: "ETEFORM helps you form your UK company — from name and activity through to the certificate and official documents — with a London registered office and support in Arabic and English.",
+  h1: "Register a UK company",
+  subtitle: "Set up a limited company from anywhere in the world. Company registration is filed with Companies House, without travelling to or living in the United Kingdom.",
+  lead: "ETEFORM helps you register a UK company — from name and activity through to the certificate and official documents — with a London registered office and support in Arabic and English. This is UK company formation for founders who do not live in the UK.",
   priceEyebrow: "Formation packages from £450",
   priceTotal: "£550",
-  priceNote: "Formation totals from £550 — Starter fee, £100 Companies House fee, and included identity verification for one director with a chip e-passport. Other cases follow fees shown before payment.",
+  priceNote: "Formation totals from £550 — Essential fee, £100 Companies House fee, and identity verification charged separately (£30 per person Standard or £60 per person Express). Other cases follow fees shown before payment.",
   highlights: [
     "Fully remote formation for eligible cases",
     "Up to 100% foreign ownership",
@@ -1142,9 +1141,8 @@ const CONTENT_EN: UkLandingContent = {
   costBreakdown: [
     "Package fee (from £450)",
     "Companies House fee (£100)",
-    "Included IDV for one chip-passport person on standard packages",
-    "£30 per additional person",
-    "£120 for non-chip passport verification when applicable",
+    "Identity verification charged separately: £30 per person Standard (estimated 3 working days)",
+    "or £60 per person Express (target 30 minutes, subject to eligibility, document compatibility and service availability)",
     "Optional extras",
   ],
   costCta: "Estimate your formation cost",
@@ -1368,7 +1366,7 @@ const CONTENT_EN: UkLandingContent = {
     },
     {
       q: "How much does it cost with ETEFORM?",
-      a: "Service fees start from £450, plus the £100 Companies House registration fee, so an eligible base total starts from £550. Final pricing depends on the package (Starter, Founder, Business or Premium), identity-verification needs and optional extras. We show government fees separately from service fees before you order.",
+      a: "Service fees start from £450, plus the £100 Companies House registration fee, so an eligible base total starts from £550. Final pricing depends on the package (Essential or Complete), identity-verification needs and optional extras. We show government fees separately from service fees before you order.",
     },
     {
       q: "How long does registration take?",

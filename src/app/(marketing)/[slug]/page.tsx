@@ -19,6 +19,7 @@ import {
   speakableJsonLd,
 } from "@/components/seo/json-ld";
 import { getPriorityCountryCopy } from "@/lib/country-priority-copy";
+import { IdvukReferral } from "@/components/marketing/idvuk-referral";
 
 /** Bump when country GEO body blocks change (Organization author). */
 const COUNTRY_GEO_DATE_MODIFIED = "2026-11-06";
@@ -55,9 +56,11 @@ import {
 import {
   sanitizeOwnedFormationHeadDescription,
   sanitizeOwnedFormationHeadTitle,
+  separateCountryFormationHead,
 } from "@/lib/head-term-sanitize";
 import { FORMATION_FROM_GBP } from "@/lib/pricing";
 import { absoluteUrl, siteConfig, whatsappHref } from "@/lib/site";
+import { BusinessBankingCompact } from "@/components/marketing/business-banking/section";
 import { CountryHashDetails } from "@/components/marketing/country-hash-details";
 import { CountryProcedurePicker } from "@/components/marketing/country-procedure-picker";
 import { EgyptUkFormationPage } from "@/components/marketing/egypt-uk-formation-page";
@@ -185,7 +188,10 @@ async function generateMetadataBase({
     );
     // Use `title` (≠ H1) so Ahrefs/GSC don't flag duplicate title/H1.
     // Non-absolute → root layout appends "| Eteform".
-    const docTitle = sanitizeOwnedFormationHeadTitle(country.title, path, locale);
+    const docTitle = separateCountryFormationHead(
+      sanitizeOwnedFormationHeadTitle(country.title, path, locale),
+      locale,
+    );
     const social = pageSocialMeta({
       title: docTitle,
       description,
@@ -575,7 +581,7 @@ function CountryServicePage({
       label: isEn ? "Stripe path" : "مسار Stripe",
     },
     {
-      href: L("/uk-banking"),
+      href: L("/business-banking"),
       label: isEn ? "UK banking guidance" : "إرشاد بنوك UK",
     },
     {
@@ -593,7 +599,7 @@ function CountryServicePage({
   ].filter(
     (item) =>
       !["tunisia", "algeria", "pakistan", "lebanon", "iraq", "turkey", "palestine", "nigeria", "philippines", "france", "india", "spain", "italy", "singapore", "netherlands", "australia", "canada", "brazil", "mexico", "south-africa", "kenya", "argentina", "chile", "colombia", "peru", "germany", "malaysia", "portugal"].includes(country.slug) ||
-        !item.href.endsWith("/uk-banking"),
+        !item.href.endsWith("/business-banking"),
   );
 
   /** Prefer nearby markets for internal linking (GEO crawl paths). */
@@ -824,7 +830,7 @@ function CountryServicePage({
             <span>{country.name}</span>
           </nav>
           <p className="eteform-svc-kicker">{country.category}</p>
-          <h1 className="eteform-svc-title">{crawl10H1(isEn ? `/en/${country.slug}` : `/${country.slug}`, sanitizeOwnedFormationHeadTitle(country.h1, `/${country.slug}`, locale))}</h1>
+          <h1 className="eteform-svc-title">{separateCountryFormationHead(crawl10H1(isEn ? `/en/${country.slug}` : `/${country.slug}`, sanitizeOwnedFormationHeadTitle(country.h1, `/${country.slug}`, locale)), locale)}</h1>
           {country.slug === "india" ? (
             <p className="mt-2 text-sm">
               {isEn ? (
@@ -959,8 +965,8 @@ function CountryServicePage({
                   href={whatsappHref(
                     exactWaPrefill ??
                     (isEn
-                      ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                      : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`),
+                      ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (identity verification: £30 per person Standard or £60 per person Express, charged separately) + £100 Companies House) work for me?`
+                      : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل عن سعر الباقة) + £100 Companies House)؟`),
                     locale,
                     `/${country.slug}`,
                   )}
@@ -1239,6 +1245,14 @@ function CountryServicePage({
           </ul>
         </nav>
 
+        {country.slug === "saudi" || country.slug === "uae" ? (
+          <IdvukReferral
+            locale={locale}
+            variant="overseas"
+            className="eteform-svc-block"
+          />
+        ) : null}
+
         <PageFaqs
           id="faqs"
           collapsible
@@ -1273,6 +1287,8 @@ function CountryServicePage({
           </Link>
         </p>
 
+        <BusinessBankingCompact locale={locale} />
+
         <ContentCta
           locale={locale}
           primaryHref="/uk-company-formation"
@@ -1297,8 +1313,8 @@ function CountryServicePage({
             exactWaPrefill ??
             (country.slug === "egypt" || country.slug === "saudi"
               ? isEn
-                ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`
+                ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (identity verification: £30 per person Standard or £60 per person Express, charged separately) + £100 Companies House) work for me?`
+                : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل عن سعر الباقة) + £100 Companies House)؟`
               : undefined)
           }
         />
@@ -1380,9 +1396,7 @@ export default async function MarketingSlugPage({
     const packages = await getPackages(locale);
     const tierOrder = [
       "uk-starter",
-      "uk-founder",
       "uk-business",
-      "uk-premium",
     ] as const;
     const packageCards = tierOrder
       .map((pkgSlug) => packages.find((p) => p.slug === pkgSlug))
@@ -1470,5 +1484,24 @@ async function generateMetadataPreCrawl8(
 export async function generateMetadata(
   ...args: Parameters<typeof generateMetadataPreCrawl8>
 ) {
-  return applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const meta = applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const { slug } = await args[0].params;
+  const locale = await getRequestLocale(args[0].searchParams);
+  const country = await resolveOriginCountry(slug, locale);
+  if (!country) return meta;
+  const titleRaw =
+    typeof meta.title === "string"
+      ? meta.title
+      : meta.title && typeof meta.title === "object" && "absolute" in meta.title
+        ? String(meta.title.absolute || "")
+        : "";
+  if (!titleRaw) return meta;
+  const separated = separateCountryFormationHead(titleRaw, locale);
+  if (separated === titleRaw) return meta;
+  return {
+    ...meta,
+    title: separated,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title: separated } : meta.openGraph,
+    twitter: meta.twitter ? { ...meta.twitter, title: separated } : meta.twitter,
+  };
 }

@@ -80,16 +80,16 @@ export type HomeFinalCopy = {
 };
 
 /** ISO date (YYYY-MM-DD) of the last real homepage content change (copy or hero); drives sitemap <lastmod>. */
-export const HOME_CONTENT_UPDATED = "2026-12-07";
+export const HOME_CONTENT_UPDATED = "2026-12-16";
 
 export const HOME_FINAL_EN: HomeFinalCopy = {
   "badge": "UK company formation & international business services",
-  "h1": "UK Company Formation from Anywhere in the World",
-  "lead": "Own your UK company and start global operations without travelling to or living in the United Kingdom.\nETEFORM helps you form a Limited company registered at Companies House, with a London registered office, official formation documents, and services suited to entrepreneurs, investors and digital businesses.\nWhether you are launching your first venture, running an online store or expanding beyond your home market, you can form a UK company and manage it from where you live — with professional support in Arabic and English.",
+  "h1": "UK limited company and international business services",
+  "lead": "Own a UK company without travelling to the UK. You do not need to live there.\nETEFORM forms a Limited company at Companies House. You get a London registered office and the official formation documents.\nThis works for a first business, an online store, or a company you run from home. Support is in Arabic and English.",
   "heroPriceStrip": "Formation packages from £450\nService fees, plus £100 Companies House registration fee.",
   "heroTrustLine": "UK company registered since 2015 | Electronic process | Clear pricing",
   "heroButtons": [
-    "Start your company formation now",
+    "UK company formation",
     "Talk to a formation advisor",
     "Explore formation packages"
   ],
@@ -102,7 +102,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     "Fully remote formation for eligible cases",
     "Up to 100% foreign ownership",
     "London registered office for the first year",
-    "Identity check for one director with an eligible chip passport",
+    "Identity verification: £30 per person Standard or £60 per person Express (separate)",
     "Certificate of incorporation and official documents",
     "Support in Arabic and English"
   ],
@@ -127,20 +127,20 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   ],
   "ukKicker": "UK COMPANY FORMATION PACKAGES",
   "ukTitle": "UK company formation packages",
-  "ukLead": "Choose the package that fits your business — whether you need a new UK company, a professional business address, or an integrated set of administration services.\nETEFORM packages combine formation, addresses, mail handling and business support so you can pick the service level you need.",
-  "ukNote": "The £100 Companies House fee is added to every package. All formation packages include identity verification for one director with an eligible chip passport. Extra checks: £30 per additional person with a chip passport; £120 for a non-chip passport where that path applies. Eligible WorldFirst business-account applications are reviewed independently by the provider.",
+  "ukLead": "Pick the package that fits your business. You may need a new UK company, a business address, or extra admin help.\nEach package covers formation, an address, mail handling, and support. Choose the level you need.",
+  "ukNote": "Every package adds the £100 Companies House fee. Identity checks are extra. Standard is £30 per person and takes about 3 working days. Express is £60 per person and aims for 30 minutes. Express depends on eligibility, the document, and availability. WorldFirst reviews business-account applications on its own.",
   "pkgIntroKicker": "UK Ltd packages",
-  "pkgIntroText": "Card prices are service fees. The Companies House fee is shown separately. Identity verification for one director with an eligible chip passport is included.",
-  "pkgClosing": "Eligible base totals shown with each package include the service fee and the £100 Companies House fee for the basic eligible case; optional services and extra IDV charges are separate. The first Confirmation Statement electronic fee is £50 when due, per package details. Compare everything on the [packages page](/en/packages) and the year-one breakdown on [formation cost](/en/uk-company-formation-cost).",
+  "pkgIntroText": "Card prices are service fees. The Companies House fee is shown separately. Identity verification (£30 per person Standard or £60 per person Express) is charged separately.",
+  "pkgClosing": "The base total is the service fee plus the £100 Companies House fee. Optional services and extra identity checks are separate. The first online Confirmation Statement fee is £50 when it is due. See the [packages page](/en/packages) and the year-one costs on [formation cost](/en/uk-company-formation-cost).",
   "pkgCards": {
     "uk-starter": {
       "description": "Start with the essentials you need to form a UK company and receive official documents plus a London registered office for year one.",
       "price": "£450",
       "priceNotes": [
         "Eligible base total: £550 (package + Companies House £100)",
-        "Extra person IDV: £30 chip / £120 non-chip"
+        "ID verification: £30 per person Standard or £60 per person Express (separate)"
       ],
-      "summary": "UK Ltd formation, one director chip-passport IDV, London registered office for year one and digital formation documents.",
+      "summary": "UK Ltd formation, London registered office for year one, a director service address and digital formation documents. Identity verification is charged separately.",
       "ticks": [
         {
           "mark": "✓",
@@ -148,11 +148,15 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "Identity check for one director (eligible chip passport)"
+          "text": "Identity verification: £30 per person Standard or £60 per person Express (separate)"
         },
         {
           "mark": "✓",
           "text": "London registered office for the first year"
+        },
+        {
+          "mark": "✓",
+          "text": "Director service address"
         },
         {
           "mark": "✓",
@@ -174,7 +178,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
       "price": "£650",
       "priceNotes": [
         "Eligible base total: £750 (package + Companies House £100)",
-        "Extra person IDV: £30 chip / £120 non-chip"
+        "ID verification: £30 per person Standard or £60 per person Express (separate)"
       ],
       "summary": "Formation, registered office, director service address, first Confirmation Statement prep and WorldFirst application help.",
       "ticks": [
@@ -184,7 +188,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "Identity check for one director (eligible chip passport)"
+          "text": "Identity verification: £30 per person Standard or £60 per person Express (separate)"
         },
         {
           "mark": "✓",
@@ -218,7 +222,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
       "price": "£850",
       "priceNotes": [
         "Eligible base total: £950 (package + Companies House £100)",
-        "Extra person IDV: £30 chip / £120 non-chip"
+        "ID verification: £30 per person Standard or £60 per person Express (separate)"
       ],
       "summary": "Formation with director privacy address, virtual business address, WorldFirst help, first Confirmation Statement and Corporation Tax registration help.",
       "ticks": [
@@ -228,7 +232,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "Identity check for one director (eligible chip passport)"
+          "text": "Identity verification: £30 per person Standard or £60 per person Express (separate)"
         },
         {
           "mark": "✓",
@@ -266,7 +270,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
       "price": "£1,600",
       "priceNotes": [
         "Eligible base total: £1,700 (package + Companies House £100)",
-        "Extra person IDV: £30 chip / £120 non-chip"
+        "ID verification: £30 per person Standard or £60 per person Express (separate)"
       ],
       "summary": "Formation, Plus trading address, Silver phone answering, first-year accounts in scope and CT600 within the defined accounting scope.",
       "ticks": [
@@ -276,7 +280,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "Identity check for one director (eligible chip passport)"
+          "text": "Identity verification: £30 per person Standard or £60 per person Express (separate)"
         },
         {
           "mark": "✓",
@@ -313,7 +317,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "tmRemove": "A clearer search before UKIPO fees",
   "tmReplace": "A clearer search and a written report before you pay UKIPO fees.",
   "diyTitle": "Form it yourself, or form it with ETEFORM",
-  "diyLead": "You can register directly at Companies House and manage every requirement yourself, or use ETEFORM for professional support and integrated formation and administration services.",
+  "diyLead": "You can file at Companies House yourself and handle every step. Or you can use ETEFORM for formation, filing, and admin support.",
   "diyLeftTitle": "Direct filing at Companies House",
   "diyRightTitle": "Formation with ETEFORM",
   "diyLeft": [
@@ -333,7 +337,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     "Optional accounting, tax and company administration services"
   ],
   "trustTitle": "Work with a UK company you can verify",
-  "trustLead": "ETEFORM.COM LTD was formed in the UK in 2015 and is registered at Companies House under 09613257. We deliver a clear formation experience combining Companies House requirements, corporate services and support in Arabic and English.",
+  "trustLead": "ETEFORM.COM LTD was formed in the UK in 2015. The Companies House number is 09613257. We handle formation and company services, and we support you in Arabic and English.",
   "trustDoHeading": "What you can verify",
   "trustItems": [
     "Companies House — look up ETEFORM.COM LTD on the official register",
@@ -344,15 +348,15 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "idvHighlight": {
     "kicker": "COMPANIES HOUSE IDENTITY VERIFICATION",
     "title": "Identity verification for forming and managing your UK company",
-    "lead": "Identity verification is a core Companies House requirement for transparency and register integrity. ETEFORM helps you understand what applies to your documents — whether you are forming a new company or completing director or PSC requirements. As a registered ACSP we provide identity verification services under applicable rules.",
+    "lead": "Companies House requires an identity check. This applies when you form a company, and when a director or PSC must verify. We explain which documents you need. As a registered ACSP, we can run the check under the current rules.",
     "points": [
       {
         "title": "Chip passport verification",
-        "body": "Checks using eligible electronic chip passports. One director is included in formation packages."
+        "body": "Standard identity verification: £30 per person, chip or non-chip passport, 3 working days. Charged separately from formation packages."
       },
       {
-        "title": "Non-chip passport path",
-        "body": "Verification options for some non-chip passports where documents and compliance rules allow (£120 where that path applies)."
+        "title": "Express verification",
+        "body": "Express identity verification: £60 per person, target 30 minutes, subject to eligibility, document compatibility and service availability."
       },
       {
         "title": "Companies House Personal Code",
@@ -366,7 +370,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     "secondaryHref": "/en/verify-identity"
   },
   "whyTitle": "Why form a company in the UK?",
-  "whyLead": "The United Kingdom is a leading destination for company formation thanks to its internationally recognised legal framework and electronic registration. You do not need British citizenship or UK residency to form a private limited company — a practical option for founders building internationally. Start on this page; process detail is on [Companies House registration](/en/uk-company-formation).",
+  "whyLead": "The UK is a common place to form a company. Filing is online. You do not need British citizenship or UK residency to form a private limited company. Start here. The filing steps are on [Companies House registration](/en/uk-company-formation).",
   "why": [
     {
       "title": "Full foreign ownership",
@@ -422,7 +426,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     {
       "n": "4",
       "title": "Receive your UK company",
-      "body": "After the application is accepted you receive the certificate of incorporation, company number and official documents digitally. GOV.UK says electronic applications are usually processed within 24 hours of a complete filing — overall timing depends on document readiness and any review."
+      "body": "When the filing is accepted, you get the certificate, the company number, and the official documents online. GOV.UK says a complete online filing is usually processed within 24 hours. Timing still depends on your documents and any review."
     }
   ],
   "stepsButtons": [
@@ -440,23 +444,23 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "faqs": [
     {
       "question": "Can foreigners form a company in the UK?",
-      "answer": "Yes. Foreign nationals can form a UK private limited company without British citizenship or UK residency, provided Companies House registration and identity-verification requirements are met for directors and people with significant control. ETEFORM is a registered ACSP and helps overseas founders file electronically with Arabic and English support."
+      "answer": "Yes. You can form a UK private limited company without British citizenship or UK residency. Directors and people with significant control must meet the Companies House identity rules. ETEFORM is a registered ACSP. We help overseas founders file online, in Arabic or English."
     },
     {
       "question": "Can non-residents form a UK company?",
-      "answer": "Yes. Directors and shareholders do not have to live in the UK. You can form and manage the company from abroad under applicable legal and tax rules, while keeping a UK registered office and meeting ongoing Companies House and HMRC obligations."
+      "answer": "Yes. Directors and shareholders can live outside the UK. You can form and run the company from abroad. The company still needs a UK registered office. It must also meet Companies House and HMRC duties."
     },
     {
       "question": "How much does UK company formation with ETEFORM cost?",
-      "answer": "Starter service fees start at £450, plus £100 Companies House registration, so the eligible base total starts at £550. The overall cost depends on the package, identity-verification needs and optional services. Government fees are shown separately from service fees before you order."
+      "answer": "Essential service fees start at £450. Companies House registration is £100, so the base total starts at £550. The final cost depends on the package, identity checks, and optional services. Government fees are shown apart from our service fees before you order."
     },
     {
       "question": "How long does UK company registration take?",
-      "answer": "Companies House usually processes complete electronic applications within 24 hours. End-to-end timing depends on name readiness, documents and identity verification, and can take longer if further review is needed."
+      "answer": "Companies House usually processes a complete online application within 24 hours. The full timing depends on the name, the documents, and the identity check. A review can take longer."
     },
     {
       "question": "Can I form a UK company without travelling?",
-      "answer": "Yes. Travel is not required to register when remote identity verification and electronic filing requirements can be completed. Official formation documents are delivered digitally after Companies House accepts the filing."
+      "answer": "Yes. You do not need to travel if the identity check and online filing can be done from abroad. After Companies House accepts the filing, the official documents are sent online."
     },
     {
       "question": "Can I own the UK company 100%?",
@@ -500,7 +504,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     },
     {
       "question": "Does ETEFORM help with a business account?",
-      "answer": "Founder, Business and Premium packages include help preparing a WorldFirst business account application within the package scope. Approval is decided by the provider."
+      "answer": "The Complete package includes help preparing a WorldFirst business account application within the package scope. Approval is decided by the provider."
     },
     {
       "question": "Does forming a UK company guarantee Stripe?",
@@ -532,7 +536,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     },
     {
       "question": "How can I verify my identity for Companies House?",
-      "answer": "Eligible individuals can use the official Companies House verification routes or an authorised corporate service provider, subject to applicable requirements. IDVUK provides dedicated identity verification information and services, including options for eligible international customers. [Companies House Identity Verification through IDVUK](https://idvuk.com/)"
+      "answer": "You can verify through Companies House, or through an authorised corporate service provider, if you meet the rules. IDVUK has identity-check information and options for eligible customers abroad. [Companies House Identity Verification through IDVUK](https://idvuk.com/)"
     }
   ],
   "faqButtons": [
@@ -546,17 +550,17 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
     }
   ],
   "finalTitle": "Your global business starts with a UK company",
-  "finalLead": "Geography should not limit your ambitions. With ETEFORM you can take the first step toward a UK company from your country of residence, with formation, addresses, advisory and administration services.\nWhether you run an online store, build apps, or invest in new opportunities, we help you choose the formation path that fits your goals.\nChoose your company name, pick a package and start building your international presence.",
+  "finalLead": "You can start a UK company from the country where you live. ETEFORM helps with formation, addresses, advice, and admin.\nThis works for an online store, an app business, or a new investment.\nCheck the company name, pick a package, and start the order.",
   "finalNote": "Remote formation · London address · Arabic and English support",
   "finalPrimary": "Start your UK company formation now",
   "finalWhatsapp": "Talk to a business advisor",
-  "seoTitle": "UK Company Formation from £450 for International Founders | ETEFORM",
+  "seoTitle": "ETEFORM | UK limited company and international business services",
   "metaDescription": "Form a UK Ltd from abroad from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start online without travel."
 };
 
 export const HOME_FINAL_AR: HomeFinalCopy = {
   "badge": "تأسيس الشركات البريطانية وخدمات الأعمال الدولية",
-  "h1": "تأسيس شركة بريطانية عن بُعد من أي مكان في العالم",
+  "h1": "شركة بريطانية وخدمات الأعمال الدولية",
   "lead": "امتلك شركتك البريطانية وابدأ أعمالك العالمية دون الحاجة إلى السفر أو الإقامة في المملكة المتحدة.\nتساعدك ETEFORM على تأسيس شركة Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن، ومستندات تأسيس رسمية، وخدمات متكاملة تناسب احتياجات رواد الأعمال والمستثمرين وأصحاب المشاريع الرقمية.\nسواء كنت تبدأ مشروعك الأول، أو تدير متجراً إلكترونياً، أو تخطط لتوسيع أعمالك خارج حدود بلدك، يمكنك تأسيس شركتك البريطانية وإدارة أعمالك من مكان إقامتك، مع دعم احترافي باللغة العربية والإنجليزية.",
   "heroPriceStrip": "باقات تأسيس الشركات تبدأ من £450\nأتعاب الخدمة، بالإضافة إلى £100 رسوم التسجيل الحكومية.",
   "heroTrustLine": "شركة بريطانية مسجّلة منذ 2015 | إجراءات إلكترونية | أسعار واضحة",
@@ -574,7 +578,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     "تأسيس شركتك بالكامل عن بُعد.",
     "ملكية أجنبية بنسبة 100%.",
     "عنوان مسجّل في لندن للسنة الأولى.",
-    "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
+    "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)",
     "شهادة تأسيس ومستندات رسمية.",
     "دعم باللغة العربية والإنجليزية."
   ],
@@ -600,9 +604,9 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "ukKicker": "UK COMPANY FORMATION PACKAGES",
   "ukTitle": "باقات تأسيس الشركات البريطانية",
   "ukLead": "اختر الباقة المناسبة لأعمالك، سواء كنت تبحث عن تأسيس شركة بريطانية جديدة، أو تحتاج إلى عنوان تجاري احترافي، أو ترغب في الاستفادة من خدمات متكاملة لإدارة شركتك.\nتجمع باقات ETEFORM بين خدمات التأسيس والعناوين والمراسلات ودعم الأعمال، لتتمكن من اختيار مستوى الخدمة المناسب لاحتياجاتك.",
-  "ukNote": "تُضاف رسوم التسجيل الحكومية لدى Companies House البالغة £100 إلى أتعاب كل باقة. تشمل جميع باقات التأسيس التحقق من هوية مدير واحد بجواز إلكتروني مؤهل يحتوي على شريحة. رسوم التحقق الإضافية: £30 لكل شخص إضافي بجواز إلكتروني مؤهل، و£120 للتحقق من جواز غير مزود بشريحة وفق شروط الخدمة. تخضع طلبات حسابات الأعمال لدى WorldFirst لمراجعة وموافقة مقدم الخدمة.",
+  "ukNote": "تُضاف رسوم التسجيل الحكومية لدى Companies House البالغة £100 إلى أتعاب كل باقة. تحقق الهوية منفصل عن سعر باقات التأسيس: £30 للشخص قياسي (مدة تقديرية 3 أيام عمل) أو £60 للشخص مستعجل (المدة المستهدفة 30 دقيقة، حسب الأهلية وتوافق المستندات وتوفر الخدمة). تخضع طلبات حسابات الأعمال لدى WorldFirst لمراجعة وموافقة مقدم الخدمة.",
   "pkgIntroKicker": "باقات UK Ltd",
-  "pkgIntroText": "السعر على كل بطاقة هو أتعاب الخدمة. رسوم Companies House تظهر منفصلة. التحقق من هوية مدير واحد بجواز إلكتروني مؤهل مشمول.",
+  "pkgIntroText": "السعر على كل بطاقة هو أتعاب الخدمة. رسوم Companies House تظهر منفصلة. تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل).",
   "pkgClosing": "الإجمالي الأساسي المعروض يشمل أتعاب الخدمة ورسوم تسجيل الشركة للحالة الأساسية المؤهلة، ولا يشمل الخدمات الاختيارية أو الرسوم الإضافية. رسوم تقديم أول بيان تأكيد إلكترونياً £50 عند استحقاقها وفق تفاصيل الباقة. قارن على [صفحة الباقات](/packages) وراجع [تكلفة التأسيس](/uk-company-formation-cost).",
   "pkgCards": {
     "uk-starter": {
@@ -610,9 +614,9 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
       "price": "£450",
       "priceNotes": [
         "الإجمالي الأساسي للتأسيس: £550 (الباقة + Companies House £100)",
-        "تحقق إضافي: £30 بجواز شريحة / £120 بلا شريحة"
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
       ],
-      "summary": "تأسيس UK Ltd، تحقق هوية مدير واحد بجواز مؤهل، عنوان مسجّل في لندن للسنة الأولى ومستندات رقمية.",
+      "summary": "تأسيس UK Ltd، عنوان مسجّل في لندن للسنة الأولى، عنوان مراسلات للمدير ومستندات رقمية. تحقق الهوية منفصل عن سعر الباقة.",
       "ticks": [
         {
           "mark": "✓",
@@ -620,11 +624,15 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل"
+          "text": "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
         },
         {
           "mark": "✓",
           "text": "عنوان مسجّل في لندن للسنة الأولى"
+        },
+        {
+          "mark": "✓",
+          "text": "عنوان مراسلات للمدير"
         },
         {
           "mark": "✓",
@@ -646,7 +654,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
       "price": "£650",
       "priceNotes": [
         "الإجمالي الأساسي للتأسيس: £750 (الباقة + Companies House £100)",
-        "تحقق إضافي: £30 بجواز شريحة / £120 بلا شريحة"
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
       ],
       "summary": "تأسيس، عنوان مسجّل، عنوان مراسلات للمدير، أول Confirmation Statement ومساعدة طلب WorldFirst.",
       "ticks": [
@@ -656,7 +664,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل"
+          "text": "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
         },
         {
           "mark": "✓",
@@ -690,7 +698,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
       "price": "£850",
       "priceNotes": [
         "الإجمالي الأساسي للتأسيس: £950 (الباقة + Companies House £100)",
-        "تحقق إضافي: £30 بجواز شريحة / £120 بلا شريحة"
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
       ],
       "summary": "تأسيس مع عنوان خصوصية للمدير وعنوان تجاري ومساعدة WorldFirst وأول Confirmation Statement وتسجيل Corporation Tax.",
       "ticks": [
@@ -700,7 +708,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل"
+          "text": "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
         },
         {
           "mark": "✓",
@@ -738,7 +746,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
       "price": "£1,600",
       "priceNotes": [
         "الإجمالي الأساسي للتأسيس: £1,700 (الباقة + Companies House £100)",
-        "تحقق إضافي: £30 بجواز شريحة / £120 بلا شريحة"
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
       ],
       "summary": "تأسيس، عنوان Plus، رد هاتفي Silver، حسابات السنة الأولى ضمن النطاق وCT600 ضمن النطاق المحاسبي المحدد.",
       "ticks": [
@@ -748,7 +756,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
         },
         {
           "mark": "✓",
-          "text": "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل"
+          "text": "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)"
         },
         {
           "mark": "✓",
@@ -820,11 +828,11 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     "points": [
       {
         "title": "التحقق بالجواز الإلكتروني",
-        "body": "خدمات التحقق باستخدام جوازات السفر المؤهلة التي تحتوي على شريحة إلكترونية. مدير واحد مشمول في باقات التأسيس."
+        "body": "التحقق القياسي من الهوية: £30 للشخص، بجواز بشريحة أو بدونها، خلال 3 أيام عمل. منفصل عن باقات التأسيس."
       },
       {
-        "title": "التحقق بالجواز غير الإلكتروني",
-        "body": "خيارات تحقق لبعض جوازات السفر غير المزودة بشريحة، وفق المستندات المقبولة ومتطلبات الامتثال (£120 عند انطباق هذا المسار)."
+        "title": "التحقق المستعجل",
+        "body": "التحقق المستعجل من الهوية: £60 للشخص، المدة المستهدفة 30 دقيقة حسب الأهلية وتوافق المستندات وتوفر الخدمة."
       },
       {
         "title": "رمز الهوية الشخصي",
@@ -920,7 +928,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     },
     {
       "question": "كم تكلفة تأسيس شركة في بريطانيا مع ETEFORM؟",
-      "answer": "تبدأ أتعاب باقة البداية من £450، بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، ليبدأ الإجمالي الأساسي من £550 للحالة المؤهلة. يختلف الإجمالي حسب الباقة واحتياجات التحقق والخدمات الاختيارية، ونعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب."
+      "answer": "تبدأ أتعاب باقة Essential من £450، بالإضافة إلى £100 رسوم التسجيل الحكومية لدى Companies House، ليبدأ الإجمالي الأساسي من £550 للحالة المؤهلة. يختلف الإجمالي حسب الباقة واحتياجات التحقق والخدمات الاختيارية، ونعرض الرسوم الحكومية منفصلة عن أتعاب الخدمة قبل الطلب."
     },
     {
       "question": "كم يستغرق تأسيس شركة بريطانية؟",
@@ -972,7 +980,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
     },
     {
       "question": "هل تساعد ETEFORM في طلب حساب أعمال؟",
-      "answer": "نعم، تشمل باقات المؤسس والأعمال والمميزة المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst وفق نطاق الخدمة. القرار لدى مقدم الخدمة."
+      "answer": "نعم، تشمل باقة Complete المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst وفق نطاق الخدمة. القرار لدى مقدم الخدمة."
     },
     {
       "question": "هل تأسيس شركة بريطانية يضمن حساب Stripe؟",
@@ -1022,7 +1030,7 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "finalNote": "تأسيس عن بُعد · عنوان في لندن · دعم بالعربية والإنجليزية",
   "finalPrimary": "ابدأ تأسيس شركتك البريطانية الآن",
   "finalWhatsapp": "تحدث مع مستشار أعمال",
-  "seoTitle": "تأسيس شركة بريطانية عن بعد من £450 | ETEFORM",
+  "seoTitle": "ETEFORM | شركة بريطانية وخدمات الأعمال الدولية",
   "metaDescription": "أسّس شركة بريطانية عن بعد من £450 + £100 رسوم Companies House. عنوان مسجّل في لندن، مستندات رسمية، ودعم بالعربية — ابدأ إلكترونياً دون سفر."
 };
 
