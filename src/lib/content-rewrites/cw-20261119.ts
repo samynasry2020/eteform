@@ -17,7 +17,7 @@ const POST_CONTENT: Record<string, Pair[]> = {
       "Companies House uses the SIC code as the company&#8217;s nature of business on the public register. Choose the code that matches what the company actually does.",
     ],
     [
-      "For Arab founders, choosing the right SIC code is not just a formality; it's a critical part of your \"Identity\" that banks like <strong>Wise</strong> and <strong><a href=\"/en/activity/stripe-payment-gateways\">Stripe</a></strong> use to assess your risk profile. In 2026, using a code that accurately reflects your digital business model is the foundation of a healthy compliance status.",
+      "For Arab founders, choosing the right SIC code is not just a formality; it's a critical part of your \"Identity\" that banks like <strong>Wise</strong> and <strong><a href=\"/activity/stripe-payment-gateways\">Stripe</a></strong> use to assess your risk profile. In 2026, using a code that accurately reflects your digital business model is the foundation of a healthy compliance status.",
       "Companies House uses the SIC code as the company's nature of business on the public register. Choose the code that matches what the company actually does.",
     ],
     [
@@ -30,6 +30,10 @@ const POST_CONTENT: Record<string, Pair[]> = {
     ],
     [
       "<p>Banks like <a href=\"/guide/open-wise-revolut-business-uk-guide-2026\">Wise Business and Revolut</a> perform automated reviews. If you choose a code related to financial services (like 64990) or real estate when you are actually selling clothes, you will be flagged as &#8220;High Risk,&#8221; and you will be asked for impossible documentation or rejected outright.</p>",
+      "<p>The SIC code is the nature-of-business code on the Companies House register. If the activity is financial intermediation not elsewhere classified, the condensed list checked on 25 December 2026 uses 64999. The code should describe the activity the company actually carries on.</p>",
+    ],
+    [
+      "<p>Banks like <a href=\"/guide/open-wise-revolut-business-uk-guide-2026\">Wise Business and Revolut</a> perform automated reviews. If you choose a code related to financial services (like 64990) or real estate when you are actually selling clothes, you will be flagged as \"High Risk,\" and you will be asked for impossible documentation or rejected outright.</p>",
       "<p>The SIC code is the nature-of-business code on the Companies House register. If the activity is financial intermediation not elsewhere classified, the condensed list checked on 25 December 2026 uses 64999. The code should describe the activity the company actually carries on.</p>",
     ],
     [
