@@ -7,7 +7,7 @@ import type { VisEnArticle, VisEnMeta, VisEnService } from "./types";
 
 export const VIS_EN_META: Record<string, VisEnMeta> = {
  "/en/about": {
-  "title": "About ETEFORM | UK Company Formation Agent",
+  "title": "About ETEFORM | UK company services",
   "description": "ETEFORM.COM LTD is a UK-registered company established in 2015, helping founders around the world form and manage a UK limited company online."
  },
  "/en/acsp": {
@@ -19,7 +19,7 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "Guides on eteform.com are written by the ETEFORM editorial team and checked against official UK sources such as GOV.UK."
  },
  "/en/why-eteform": {
-  "title": "Why Choose ETEFORM for UK Company Formation | ETEFORM",
+  "title": "Why choose ETEFORM | ETEFORM",
   "description": "A UK company you can check at Companies House, clear fees with government fees shown separately, and support in English and Arabic. See how we work."
  },
  "/en/contact": {
@@ -27,7 +27,7 @@ export const VIS_EN_META: Record<string, VisEnMeta> = {
   "description": "Questions about forming a UK limited company, packages or your existing order? Contact the ETEFORM team by email, WhatsApp or form. We reply in UK business hours."
  },
  "/en/uk-company-formation-cost": {
-  "title": "UK Company Formation Cost in 2026: What You Pay | ETEFORM",
+  "title": "UK company registration cost in 2026 | ETEFORM",
   "description": "What a UK company costs in year one: the package fee, the Companies House fee, identity verification and later yearly costs, shown separately."
  },
  "/en/uk-ltd-for-arabs": {
@@ -465,7 +465,7 @@ export const VIS_EN_ARTICLES: Record<string, VisEnArticle> = {
  },
  "/en/why-eteform": {
   "path": "/en/why-eteform",
-  "h1": "Why choose ETEFORM for your UK company formation?",
+  "h1": "Why choose ETEFORM?",
   "lead": "Choosing a formation agent is a business decision. This page shows what you can check, what we do, and what we do not promise.",
   "faqs": [
    {
@@ -695,7 +695,7 @@ export const VIS_EN_ARTICLES: Record<string, VisEnArticle> = {
  },
  "/en/uk-company-formation-cost": {
   "path": "/en/uk-company-formation-cost",
-  "h1": "UK company formation cost in 2026",
+  "h1": "UK company registration cost in 2026",
   "lead": "This page shows what you pay in year one. It explains what our package fee covers, what Companies House charges separately, and what later costs to expect.",
   "faqs": [
    {
