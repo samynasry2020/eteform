@@ -78,6 +78,8 @@ function isPrivateAppPath(pathname: string): boolean {
     bare.startsWith("/reset-password") ||
     bare.startsWith("/invite") ||
     bare.startsWith("/verify-email") ||
+    bare === "/verify" ||
+    bare.startsWith("/verify/") ||
     bare.startsWith("/sign") ||
     bare.startsWith("/pay") ||
     bare === "/order" ||

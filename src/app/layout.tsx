@@ -174,9 +174,10 @@ export default async function RootLayout({
   let isVerify = false;
   try {
     const pathname = (await headers()).get("x-pathname") ?? "";
+    const barePath = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
     isHome = pathname === "/" || pathname === "/en";
-    isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
-    isVerify = pathname === "/verify" || pathname.startsWith("/verify/");
+    isAdmin = barePath === "/admin" || barePath.startsWith("/admin/");
+    isVerify = barePath === "/verify" || barePath.startsWith("/verify/");
   } catch {
     // build / static shell
   }
