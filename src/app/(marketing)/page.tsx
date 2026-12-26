@@ -47,9 +47,9 @@ type PageProps = {
 
 const HOME_FAQS_EN = [
   {
-    question: "What does this page help me choose?",
+    question: "What can ETEFORM help with?",
     answer:
-      "It is the ETEFORM services hub. Use it to reach formation, identity verification, a London registered office, trademarks, apostille, certified translation, and services for a company that already exists. Each service page explains its own documents, steps, and price.",
+      "ETEFORM forms UK companies and helps with identity verification, a London registered office, trademarks, apostille, certified translation, and later filings for a company that already exists. Each service page lists the documents, the steps, and the price.",
   },
   {
     question: "Do I have to live in the UK to be a director?",
@@ -276,17 +276,17 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="eteform-section" aria-labelledby="home-services-heading">
         <div className="eteform-section-inner">
           <h2 id="home-services-heading" className="eteform-h2">
-            Choose the service that matches the job
+            Services for a UK company
           </h2>
           <p className="eteform-lead">
-            Each page below owns one job. Open the page for the documents, the steps, and the price of that service.
+            Open a service to see what it includes, which documents you need, and what it costs.
           </p>
           <div className="eteform-home-feature-grid">
             {[
               {
                 href: "/en/uk-company-formation",
                 title: "Register a UK company",
-                body: "Use this page when you need a new company filed at Companies House, including the requirements, documents, and timing.",
+                body: "For a new company filed at Companies House, including the requirements, the documents, and the timing.",
               },
               {
                 href: "/en/packages",
@@ -296,32 +296,32 @@ export default async function HomePage({ searchParams }: PageProps) {
               {
                 href: "/en/identity-verification",
                 title: "Companies House identity verification",
-                body: "Use this page for the identity check of a director or a person with significant control. Standard is £30 and Express is £60 per person.",
+                body: "Identity check for a director or a person with significant control. Standard is £30 and Express is £60 per person.",
               },
               {
                 href: "/en/service/registered-office",
                 title: "Registered office address service",
-                body: "A UK company needs a registered office. This page is the London address service, separate from the formation filing page.",
+                body: "A UK company needs a registered office. This service provides a London address for that requirement.",
               },
               {
                 href: "/en/uk-trademark-application",
                 title: "UK trademark registration",
-                body: "Use this page to prepare and file a UK trademark. A company name check is not a trademark search.",
+                body: "Prepare and file a UK trademark with UKIPO. Checking a company name is a different search.",
               },
               {
                 href: "/en/document-legalisation",
                 title: "Apostille and document legalisation",
-                body: "Use this page when a UK document needs an apostille or further legalisation for use outside the UK.",
+                body: "Apostille and further legalisation when a UK document will be used outside the UK.",
               },
               {
                 href: "/en/certified-translation",
                 title: "Certified translation UK",
-                body: "Use this page for a certified translation of an official or company document for UKVI, a university, or an embassy.",
+                body: "Certified translation of an official or company document for UKVI, a university, or an embassy.",
               },
               {
                 href: "/en/uk-business-immigration",
                 title: "UK business setup and work visas",
-                body: "Use this page for Expansion Worker and Skilled Worker support. Forming a company does not grant a visa.",
+                body: "Support for the Expansion Worker and Skilled Worker routes. Forming a company does not grant a visa.",
               },
               {
                 href: "/en/services/uk",
@@ -413,11 +413,11 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="eteform-section eteform-section--muted" aria-labelledby="home-start-heading">
         <div className="eteform-section-inner eteform-home-prose">
           <h2 id="home-start-heading" className="eteform-h2">
-            How to start from this page
+            How to start
           </h2>
           <ol className="eteform-body-checks">
             {[
-              "Check the proposed company name in the search on this page. The result is indicative. Companies House decides the name when the filing is made.",
+              "Check the proposed company name in the search above. The result is indicative. Companies House decides the name when the filing is made.",
               "If you need a new company, open the formation page and read the requirements before you order.",
               "Choose Essential or Complete on the packages page. Add identity verification for each person who needs the check.",
               "If the company already exists, skip formation and open the service page for the address, the identity check, or the filing you need.",
@@ -447,7 +447,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="eteform-section eteform-section--muted" aria-labelledby="home-faq-heading">
         <div className="eteform-section-inner eteform-home-prose">
           <h2 id="home-faq-heading" className="eteform-h2">
-            Questions about this page
+            Common questions
           </h2>
           {HOME_FAQS_EN.map((item) => (
             <article key={item.question}>

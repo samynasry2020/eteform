@@ -85,7 +85,7 @@ export const HOME_CONTENT_UPDATED = "2026-12-25";
 export const HOME_FINAL_EN: HomeFinalCopy = {
   "badge": "UK company and business services",
   "h1": "UK company and business services for founders abroad",
-  "lead": "ETEFORM.COM LTD is a UK company, registered at Companies House since 2015 under number 09613257. It is an approved Authorised Corporate Service Provider.\nThis page is the starting point. Use it to choose formation, identity verification, a London address, trademarks, document legalisation, translation, or support for a company you already have.\nThe filing steps for a new company are on the formation page. Support is in Arabic and English.",
+  "lead": "ETEFORM.COM LTD is a UK company, registered at Companies House since 2015 under number 09613257. It is an approved Authorised Corporate Service Provider.\nWe form UK companies for founders who live abroad, and we help with identity verification, a London address, trademarks, document legalisation, and translation.\nIf you already have a UK company, we can also help with its later filings. Support is in Arabic and English.",
   "heroPriceStrip": "Formation packages from £450\nService fees, plus the £100 Companies House registration fee.",
   "heroTrustLine": "Companies House 09613257 | Approved ACSP | Arabic and English",
   "heroButtons": [
@@ -549,8 +549,8 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
       "href": "/en/contact"
     }
   ],
-  "finalTitle": "Choose the service, then open its page",
-  "finalLead": "If you need a new company, start on the formation page.\nIf the company already exists, choose identity verification, an address, a filing, or another service from this page.\nAsk on WhatsApp if you are not sure which page matches your case.",
+  "finalTitle": "Tell us what you need",
+  "finalLead": "If you need a new UK company, you can start the order or compare the packages.\nIf the company already exists, ask for identity verification, an address, or a filing.\nWhatsApp is open if you want to describe your case first.",
   "finalNote": "Companies House 09613257 · Approved ACSP · Arabic and English",
   "finalPrimary": "Start an order",
   "finalWhatsapp": "Ask on WhatsApp",
@@ -561,7 +561,7 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
 export const HOME_FINAL_AR: HomeFinalCopy = {
   "badge": "خدمات الشركات والأعمال البريطانية",
   "h1": "خدمات الشركات والأعمال البريطانية للمقيمين خارج بريطانيا",
-  "lead": "ETEFORM.COM LTD شركة بريطانية مسجّلة لدى Companies House منذ 2015 برقم 09613257، وهي مزود ACSP معتمد.\nهذه الصفحة نقطة البداية. منها تختار التأسيس، أو التحقق من الهوية، أو عنواناً في لندن، أو العلامة التجارية، أو توثيق المستندات، أو الترجمة، أو خدمة لشركة قائمة.\nخطوات تقديم طلب شركة جديدة موجودة في صفحة التأسيس. الدعم بالعربية والإنجليزية.",
+  "lead": "ETEFORM.COM LTD شركة بريطانية مسجّلة لدى Companies House منذ 2015 برقم 09613257، وهي مزود ACSP معتمد.\nنؤسس الشركات البريطانية للمقيمين خارج بريطانيا، ونساعد في التحقق من الهوية والعنوان في لندن والعلامة التجارية وتوثيق المستندات والترجمة.\nوإذا كانت لديك شركة قائمة، نساعد في إيداعاتها اللاحقة. الدعم بالعربية والإنجليزية.",
   "heroPriceStrip": "باقات تأسيس الشركات تبدأ من £450\nأتعاب الخدمة، بالإضافة إلى £100 رسوم التسجيل الحكومية.",
   "heroTrustLine": "شركة بريطانية مسجّلة منذ 2015 | إجراءات إلكترونية | أسعار واضحة",
   "heroButtons": [

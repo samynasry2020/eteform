@@ -12,7 +12,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "core",
     title: "خدمات الشركات والأعمال البريطانية للمقيمين خارج بريطانيا",
-    desc: "ETEFORM.COM LTD مزود ACSP معتمد. من هذه الصفحة تختار الخدمة، ثم تفتح صفحتها للمستندات والخطوات والسعر.",
+    desc: "ETEFORM.COM LTD مزود ACSP معتمد. تأسيس الشركات البريطانية، والتحقق من الهوية، والعناوين، وخدمات المستندات.",
     ctas: [
       { label: "افتح صفحة التأسيس", href: "/uk-company-formation" },
       { label: "قارن الباقات", href: "/packages" },

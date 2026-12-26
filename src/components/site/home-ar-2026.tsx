@@ -322,14 +322,14 @@ export function HomeAr2026Page() {
 
       <section id="services" className="hm26-section" aria-labelledby="services-heading">
         <div className="hm26-inner">
-          <SectionHead title="اختر الخدمة حسب حاجتك" en="Services" id="services" />
-          <p className="hm26-p">كل صفحة أدناه تملك عملاً واحداً. افتح الصفحة لترى المستندات والخطوات والسعر.</p>
+          <SectionHead title="خدمات الشركة البريطانية" en="Services" id="services" />
+          <p className="hm26-p">افتح الخدمة لترى ما تشمله، والمستندات المطلوبة، والتكلفة.</p>
           <div className="hm26-packages">
             {[
               {
                 title: "تأسيس شركة في بريطانيا",
                 href: "/uk-company-formation",
-                body: ["هذه صفحة تسجيل شركة جديدة لدى Companies House: المتطلبات والمستندات والمدة."],
+                body: ["لتسجيل شركة جديدة لدى Companies House، مع المتطلبات والمستندات والمدة."],
               },
               {
                 title: "باقات التأسيس",
@@ -344,7 +344,7 @@ export function HomeAr2026Page() {
               {
                 title: "خدمة العنوان المسجّل",
                 href: "/service/registered-office",
-                body: ["الشركة تحتاج عنواناً مسجّلاً في بريطانيا. هذه صفحة عنوان لندن، وهي منفصلة عن صفحة التسجيل."],
+                body: ["الشركة تحتاج عنواناً مسجّلاً في بريطانيا. هذه الخدمة توفر عنواناً في لندن لهذا الشرط."],
               },
               {
                 title: "تسجيل علامة تجارية في بريطانيا",
@@ -423,10 +423,10 @@ export function HomeAr2026Page() {
 
       <section id="start" className="hm26-section hm26-section--muted" aria-labelledby="start-heading">
         <div className="hm26-inner">
-          <SectionHead title="كيف تبدأ من هذه الصفحة" id="start" />
+          <SectionHead title="كيف تبدأ" id="start" />
           <List
             items={[
-              "افحص اسم الشركة المقترح في أداة البحث في هذه الصفحة. النتيجة إرشادية، وCompanies House تقرر الاسم عند تقديم الطلب.",
+              "افحص اسم الشركة المقترح في أداة البحث أعلاه. النتيجة إرشادية، وCompanies House تقرر الاسم عند تقديم الطلب.",
               "إذا كنت تحتاج شركة جديدة، افتح صفحة التأسيس واقرأ المتطلبات قبل الطلب.",
               "اختر Essential أو Complete من صفحة الباقات. وأضف التحقق من الهوية لكل شخص يحتاج الفحص.",
               "إذا كانت الشركة قائمة، تجاوز التأسيس وافتح صفحة العنوان أو فحص الهوية أو الإيداع الذي تحتاجه.",
@@ -445,7 +445,7 @@ export function HomeAr2026Page() {
 
       <section id="faq" className="hm26-section hm26-section--muted" aria-labelledby="faq-heading">
         <div className="hm26-inner">
-          <SectionHead title="أسئلة عن هذه الصفحة" id="faq" />
+          <SectionHead title="أسئلة شائعة" id="faq" />
           {c.faq.items.slice(0, 8).map((item) => (
             <article key={item.q}>
               <h3>{item.q}</h3>
@@ -458,8 +458,8 @@ export function HomeAr2026Page() {
       <section id="closing" className="hm26-section" aria-labelledby="closing-heading">
         <div className="hm26-inner">
           <div className="hm26-closing">
-            <h2 id="closing-heading">اختر الخدمة، ثم افتح صفحتها</h2>
-            <p className="hm26-p">إذا كنت تحتاج شركة جديدة فابدأ من صفحة التأسيس. وإذا كانت الشركة قائمة فاختر التحقق من الهوية أو العنوان أو الإيداع من هذه الصفحة.</p>
+            <h2 id="closing-heading">أخبرنا بما تحتاجه</h2>
+            <p className="hm26-p">إذا كنت تحتاج شركة جديدة يمكنك بدء الطلب أو مقارنة الباقات. وإذا كانت الشركة قائمة فاطلب التحقق من الهوية أو العنوان أو الإيداع.</p>
             <CtaRow
               items={[
                 { label: "افتح صفحة التأسيس", href: "/uk-company-formation" },
