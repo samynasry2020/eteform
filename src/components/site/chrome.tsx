@@ -52,7 +52,7 @@ function NavDropdown({
   className = "",
 }: {
   id: string;
-  label: string;
+  label: React.ReactNode;
   wide?: boolean;
   mega?: boolean;
   children: React.ReactNode;
@@ -251,7 +251,7 @@ function SiteHeaderInner() {
 
               <NavDropdown
                 id="navbarFormationDropdown"
-                label={t.companyFormation}
+                label={<NavLabel full={t.companyFormation} short={t.companyFormationShort} />}
                 mobileOpen={mobileOpen}
                 className={`eteform-formation-dd${formationActive ? " is-active-branch" : ""}`}
               >
@@ -314,7 +314,7 @@ function SiteHeaderInner() {
 
               <NavDropdown
                 id="navbarAcquisitionDropdown"
-                label={t.acquisitionNav}
+                label={<NavLabel full={t.acquisitionNav} short={t.acquisitionNavShort} />}
                 mobileOpen={mobileOpen}
               >
                 <div className="eteform-activities-dd" style={{ minWidth: 300 }}>
@@ -347,7 +347,7 @@ function SiteHeaderInner() {
 
               <NavDropdown
                 id="navbarPackagesDropdown"
-                label={t.packages}
+                label={<NavLabel full={t.packages} short={t.packagesShort} />}
                 mobileOpen={mobileOpen}
               >
                 <div className="eteform-activities-dd">
@@ -378,7 +378,7 @@ function SiteHeaderInner() {
 
               <NavDropdown
                 id="navbarActivityPackagesDropdown"
-                label={t.activityPackages}
+                label={<NavLabel full={t.activityPackages} short={t.activityPackagesShort} />}
                 mobileOpen={mobileOpen}
               >
                 <div className="eteform-activities-dd">
@@ -404,8 +404,38 @@ function SiteHeaderInner() {
               </NavDropdown>
 
               <NavDropdown
+                id="navbarToolsDropdown"
+                label={<NavLabel full={t.toolsNav} short={t.toolsNavShort} />}
+                mobileOpen={mobileOpen}
+              >
+                <div className="eteform-activities-dd">
+                  <Link href={`${L("/")}#name-check`} className="dropdown-item">
+                    {locale === "en" ? "Company name check" : "فحص اسم الشركة"}
+                  </Link>
+                  <Link href={L("/calculator")} className="dropdown-item">
+                    {locale === "en" ? "Formation cost calculator" : "حاسبة تكلفة التأسيس"}
+                  </Link>
+                  <Link href={L("/uk-company-formation-cost")} className="dropdown-item">
+                    {locale === "en" ? "Formation cost" : "تكلفة التأسيس"}
+                  </Link>
+                  <Link href={L("/packages")} className="dropdown-item">
+                    {locale === "en" ? "Compare formation packages" : "مقارنة باقات التأسيس"}
+                  </Link>
+                  <Link href={L("/guide")} className="dropdown-item">
+                    {locale === "en" ? "Guides" : "الأدلة"}
+                  </Link>
+                  <Link href={L("/blog")} className="dropdown-item">
+                    {locale === "en" ? "Blog" : "المدونة"}
+                  </Link>
+                  <Link href={L("/faq")} className="dropdown-item">
+                    {locale === "en" ? "FAQ" : "الأسئلة الشائعة"}
+                  </Link>
+                </div>
+              </NavDropdown>
+
+              <NavDropdown
                 id="navbarUkServicesDropdown"
-                label={t.services}
+                label={<NavLabel full={t.services} short={t.servicesShort} />}
                 mega
                 mobileOpen={mobileOpen}
                 className="eteform-services-dd"
@@ -456,14 +486,26 @@ function SiteHeaderInner() {
                 </div>
               </NavDropdown>
 
-              <li className="nav-item eteform-nav-optional">
-                <Link
-                  href={L("/about")}
-                  className={`nav-link ${isActive("/about") ? "active" : ""}`}
-                >
-                  {t.about}
-                </Link>
-              </li>
+              <NavDropdown
+                id="navbarAboutDropdown"
+                label={<NavLabel full={t.about} short={t.aboutShort} />}
+                mobileOpen={mobileOpen}
+              >
+                <div className="eteform-activities-dd">
+                  <Link href={L("/about")} className="dropdown-item">
+                    {t.about}
+                  </Link>
+                  <Link href={L("/why-eteform")} className="dropdown-item">
+                    {t.companyWhy}
+                  </Link>
+                  <Link href={L("/acsp")} className="dropdown-item">
+                    {locale === "en" ? "Company register and ACSP" : "سجل الشركة وACSP"}
+                  </Link>
+                  <Link href={L("/contact")} className="dropdown-item">
+                    {t.contact}
+                  </Link>
+                </div>
+              </NavDropdown>
 
               <li className="nav-item">
                 <Link
@@ -498,6 +540,11 @@ function SiteHeaderInner() {
                 <li className="nav-item">
                   <Link href={L("/login")} className="nav-link eteform-nav-login">
                     {t.login}
+                  </Link>
+                </li>
+                <li className="nav-item eteform-nav-register">
+                  <Link href={L("/register")} className="nav-link">
+                    {locale === "en" ? "Create account" : "إنشاء حساب"}
                   </Link>
                 </li>
                 <li className="nav-item eteform-nav-cta-wrap">
@@ -535,7 +582,9 @@ function SiteFooterInner() {
   const legal = getFooterLegal(locale);
   const L = (href: string) => withLocalePrefix(href, locale);
   const description =
-    locale === "en" ? siteConfig.descriptionEn : siteConfig.description;
+    locale === "en"
+      ? "ETEFORM.COM LTD is a UK company that provides company formation and international business services, and helps founders register UK companies and manage their business needs with specialist solutions and Arabic and English support."
+      : "ETEFORM.COM LTD شركة بريطانية تقدم خدمات تأسيس الشركات وإدارة الأعمال الدولية، وتساعد رواد الأعمال على تسجيل شركاتهم البريطانية وإدارة احتياجاتهم التجارية من خلال حلول متخصصة ودعم باللغة العربية والإنجليزية.";
   /** Footer shell stays LTR (address/phone); Arabic copy needs rtl so mixed AR+EN labels don't reverse. */
   const copyDir = locale === "en" ? "ltr" : "rtl";
   const waSrc = stripLocalePrefix(pathname) || "/";
@@ -545,6 +594,9 @@ function SiteFooterInner() {
       <div className="site-footer-inner site-footer-main">
         <div className="site-footer-brand">
           <BrandLogo className="site-footer-logo" width={180} height={32} />
+          <p className="site-footer-description" dir={copyDir}>
+            {description}
+          </p>
 
           <address className="site-footer-contact">
             <OfficesSection locale={locale} variant="footer" />
@@ -569,7 +621,7 @@ function SiteFooterInner() {
             </h2>
             <ul className="site-footer-links site-footer-links--explore">
               {group.links.map((item) => (
-                <li key={item.href}>
+                <li key={`${item.href}-${item.label}`}>
                   <Link href={L(item.href)} dir={copyDir}>
                     {item.label}
                   </Link>

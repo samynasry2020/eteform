@@ -45,12 +45,12 @@ async function generateMetadataPreUiLang({
   const locale = await getRequestLocale(searchParams);
   const isEn = locale === "en";
   const title = isEn
-    ? "Order UK Ltd formation — ACSP from £450"
+    ? "Order UK Ltd formation — ACSP from \u2066£450\u2069"
     : "اطلب تأسيس UK Ltd — ACSP من £450";
   const description = ensureMetaDescription(
     isEn
-      ? "Complete your UK Ltd formation order online with Eteform: four service packages from £450, a separate £100 Companies House fee, ACSP verification and secure payment."
-      : "أكمل طلب تأسيس UK Ltd أونلاين مع Eteform: أربع باقات خدمة من £450، تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) ورسوم Companies House £100 منفصلة، تحقق ACSP ودفع آمن.", locale, { formation: true });
+      ? "Complete your UK Ltd formation order online with Eteform: two service packages from \u2066£450\u2069, a separate \u2066£100\u2069 Companies House fee, ACSP verification and secure payment."
+      : "أكمل طلب تأسيس UK Ltd أونلاين مع Eteform: باقتا خدمة من £450، تحقق الهوية (\u2066£30\u2069 للشخص قياسي أو \u2066£60\u2069 للشخص مستعجل، منفصل عن سعر الباقة) ورسوم Companies House \u2066£100\u2069 منفصلة، تحقق ACSP ودفع آمن.", locale, { formation: true });
   const social = pageSocialMeta({
     title,
     description,
@@ -86,7 +86,7 @@ async function generateMetadataPreUiLang({
   return {
     title,
     description,
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: true },
     ...social,
   };
 }
@@ -122,7 +122,7 @@ export default async function OrderPage({ searchParams }: PageProps) {
   });
 
   return (
-    <main className="eteform-page">
+    <main className="eteform-page eteform-order-page">
       <JsonLdScript
         data={[
           breadcrumbJsonLd([
@@ -143,8 +143,8 @@ export default async function OrderPage({ searchParams }: PageProps) {
         lead={
           shell?.homeLead ||
           (isEn
-            ? "Complete your UK Ltd formation order online: four packages from £450, a separate £100 Companies House fee, ACSP verification and secure payment."
-            : "أكمل طلب تأسيس UK Ltd أونلاين: أربع باقات من £450، تحقق الهوية (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) ورسوم Companies House £100 منفصلة، تحقق ACSP ودفع آمن.")
+            ? "Complete your UK Ltd formation order online: two packages from \u2066£450\u2069, a separate \u2066£100\u2069 Companies House fee, ACSP verification and secure payment."
+            : "أكمل طلب تأسيس UK Ltd أونلاين: باقتان من \u2066£450\u2069، تحقق الهوية (\u2066£30\u2069 للشخص قياسي أو \u2066£60\u2069 للشخص مستعجل، منفصل عن سعر الباقة) ورسوم Companies House \u2066£100\u2069 منفصلة، تحقق ACSP ودفع آمن.")
         }
         image={{
           src: pageMedia.order.src,
