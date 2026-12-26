@@ -96,6 +96,164 @@ const POST_CONTENT: Record<string, Pair[]> = {
       "<h2>What is the Confirmation Statement?</h2>",
       "<h2>What is a confirmation statement?</h2>",
     ],
+    [
+      "<h1>How to File Your UK Confirmation Statement (CS01) — 2026 Guide</h1>",
+      "",
+    ],
+    [
+      "<h2>How to File Your UK Confirmation Statement (CS01) — 2026 Guide</h2>",
+      "",
+    ],
+    [
+      "In 2026, the process is fully digital and takes less than 5 minutes if your records are organized.",
+      "You can file online or by post. Online filing costs £50. Filing form CS01 by post costs £110. Source: <a href=\"https://www.gov.uk/running-a-limited-company/confirmation-statement\">GOV.UK confirmation statement guidance</a>, checked 25 December 2026.",
+    ],
+    [
+      "You must file a Confirmation Statement at least <strong>once every 12 months</strong>. You have a 14-day \"grace period\" after the anniversary of your incorporation to submit it.",
+      "You must review the company records and file at least <strong>one confirmation statement every 12 months</strong>. The review period ends 12 months after the confirmation statement date on the last statement, or 12 months after incorporation if this is the first statement. You can file up to 14 days after the review period ends. You must file even if the company is dormant or nothing has changed.",
+    ],
+    [
+      "<strong>Warning:</strong> Missing the CS01 deadline is a criminal offense. Companies House will eventually assume the company is no longer trading and will start the process to dissolve it forcibly.",
+      "<strong>Warning:</strong> GOV.UK says you can be fined up to £5,000 and the company may be struck off if you do not file the confirmation statement.",
+    ],
+    [
+      "If details have changed, you must file the update forms (like AD01 for address or AP01 for directors) <strong>before</strong> or at the same time as the CS01.",
+      "A confirmation statement can report some changes, such as the SIC code, the statement of capital, and shareholder information. Other changes, such as a registered office change on <a href=\"/en/guide/change-registered-office-ad01\">form AD01</a> or a director appointment on AP01, must be filed separately. See the <a href=\"/en/guide/how-to-change-uk-company-directors-2026\">director appointment and removal guide</a>.",
+    ],
+    [
+      "There is a small annual filing fee paid to Companies House. At <strong>Eteform</strong>, we include this fee in our <a href=\"/service/confirmation_statement\">CS01 Filing Service</a>.",
+      "The Companies House fee is £50 online or £110 by post. The <a href=\"/en/service/confirmation-statement\">confirmation statement filing service</a> is £189 a year and includes the Companies House filing fee.",
+    ],
+    [
+      "<p>A: Unlike accounts, there is no automatic \"monetary fine\" for a late CS01, but the threat of company strike-off is very real and happens quickly.</p>",
+      "<p>A: GOV.UK says you can be fined up to £5,000 and the company may be struck off if the confirmation statement is not filed.</p>",
+    ],
+    [
+      "<p>A: Yes! Our <strong>Renewal Packages</strong> include the automatic filing of your Confirmation Statement so you never have to worry about missing the deadline.</p>",
+      "<p>A: The <a href=\"/en/service/confirmation-statement\">confirmation statement filing service</a> prepares and files the CS01 for £189 a year, including the Companies House filing fee.</p>",
+    ],
+    [
+      /<h2>Who is a "Person with Significant Control" \(PSC\)\?<\/h2>[\s\S]*$/,
+      "<h2>Persons with significant control</h2>\n<p>The confirmation statement includes people with significant control. Who counts as a PSC, and what the register records, is explained in the <a href=\"/en/guide/psc-register-uk\">UK PSC register guide</a>.</p>",
+    ],
+  ],
+  "en:uk-corporation-tax-guide-2026": [
+    ["<h1>Understanding UK Corporation Tax — A Founder's Guide 2026</h1>", ""],
+    ["<h2>Understanding UK Corporation Tax — A Founder's Guide 2026</h2>", ""],
+    [
+      "Paying your taxes on time and maintaining clean accounts is what allows you to maintain premium services like <strong><a href=\"/activity/stripe-payment-gateways\">Stripe</a></strong> and <strong>Wise</strong>. It is the price of participating in the world's most trusted economy.",
+      "Corporation tax is charged on the company's profits. The Company Tax Return is due 12 months after the accounting period ends. Payment is usually due 9 months and 1 day after the accounting period ends. If you need the return prepared and filed, see the <a href=\"/en/service/ct600-filing\">CT600 Corporation Tax return</a> service. Registration and the company UTR are covered on the <a href=\"/en/service/corporation-tax\">Corporation Tax registration</a> page.",
+    ],
+    [
+      "\"headline\": \"Understanding UK Corporation Tax — A Founder's Guide 2026\"",
+      "\"headline\": \"Corporation tax: UK rates and deadlines\"",
+    ],
+  ],
+  "en:uk-paye-and-hiring-guide-2026": [
+    ["<h1>PAYE and Hiring Your First UK Employee from the Gulf — 2026 Guide</h1>", ""],
+    ["<h2>PAYE and Hiring Your First UK Employee from the Gulf — 2026 Guide</h2>", ""],
+    [
+      "You must register as an employer if your employee earns more than <strong>£123 per week</strong> (2026 figures). Even if the employee works part-time, the responsibility lies with the UK company.",
+      "PAYE is HMRC's system for collecting Income Tax and National Insurance from employment. GOV.UK says you must register for PAYE if, in the current tax year, an employee is paid £96 or more a week, gets expenses and benefits, gets a pension, has had another job, or has received Jobseeker's Allowance, Employment and Support Allowance or Incapacity Benefit. You normally must register before the first payday. You cannot register more than 2 months before you start paying people. A limited company must register even if it is only paying a director. Sources: <a href=\"https://www.gov.uk/paye-for-employers\">PAYE and payroll for employers</a> and <a href=\"https://www.gov.uk/register-employer\">Register as an employer</a>, checked 25 December 2026.",
+    ],
+    [
+      "Neglecting this can lead to fines of up to £60,000 per worker.",
+      "GOV.UK says a civil penalty can be up to £60,000 for each illegal worker if the correct right to work checks were not made. Source: <a href=\"https://www.gov.uk/penalties-for-employing-illegal-workers\">Penalties for employing illegal workers</a>, checked 25 December 2026.",
+    ],
+    [
+      "<strong>Eteform</strong> can assist you with <a href=\"/service/paye_setup\">PAYE registration service</a>. You will receive an Employer Reference Number (ERN) to use in all correspondence.",
+      "If you need the company registered as an employer, see <a href=\"/en/service/paye-setup\">PAYE registration and employer setup</a>. HMRC sends the employer PAYE reference after registration.",
+    ],
+    [
+      "<strong>Eteform</strong> can assist you with <a href=\"/en/service/paye-setup\">PAYE registration service</a>. You will receive an Employer Reference Number (ERN) to use in all correspondence.",
+      "If you need the company registered as an employer, see <a href=\"/en/service/paye-setup\">PAYE registration and employer setup</a>. HMRC sends the employer PAYE reference after registration.",
+    ],
+    [
+      /<strong>Eteform<\/strong> can assist you with <a href="[^"]+">PAYE registration service<\/a>\. You will receive an Employer Reference Number \(ERN\) to use in all correspondence\./,
+      "If you need the company registered as an employer, see <a href=\"/en/service/paye-setup\">PAYE registration and employer setup</a>. HMRC sends the employer PAYE reference after registration.",
+    ],
+    ["~13.8% (above a certain threshold)", "15% on earnings above £96 a week for 2026 to 2027"],
+    ["3% of qualifying earnings", "Employer contribution for eligible staff"],
+    ["£150 - £300 per year", "Depends on the insurer"],
+    [
+      "<h2>Employee vs. Independent Contractor (Freelancer)</h2>",
+      "<p>GOV.UK says an employer must enrol staff aged 22 to State Pension age who earn at least £10,000 a year and normally work in the UK, and must pay an employer contribution. Employers' liability insurance is usually required once you employ staff. The insurance cost depends on the insurer.</p>\n<h2>Employee vs. Independent Contractor (Freelancer)</h2>",
+    ],
+    [
+      "If your team is located in the Arab world and you are just paying them via <strong>Wise</strong> or <strong>Deel</strong>, you are NOT a UK employer. These rules only apply if you hire people who are tax-resident in the UK.",
+      "PAYE applies when the company pays employees. It does not apply only because the company pays a contractor who works outside the UK.",
+    ],
+    [
+      "\"headline\": \"PAYE and Hiring Your First UK Employee from the Gulf — 2026 Guide\"",
+      "\"headline\": \"PAYE for employers\"",
+    ],
+  ],
+  "uk-paye-and-employment-guide-for-arab-founders-2026": [
+    ["<h1>نظام PAYE وتوظيف أول موظف في بريطانيا وأنت في الخليج — دليل 2026</h1>", ""],
+    ["<h2>نظام PAYE وتوظيف أول موظف في بريطانيا وأنت في الخليج — دليل 2026</h2>", ""],
+    [
+      "يجب عليك التسجيل كصاحب عمل (Employer) إذا كان موظفك يتقاضى أكثر من <strong>£123 أسبوعياً</strong> (أرقام 2026).",
+      "نظام PAYE هو نظام HMRC لتحصيل ضريبة الدخل والتأمين الوطني من أجر الموظف. وفق GOV.UK يجب التسجيل إذا كان الموظف، في سنة الضريبة الحالية، يتقاضى £96 أو أكثر أسبوعياً، أو يحصل على مصروفات ومزايا، أو معاش، أو كانت له وظيفة أخرى، أو حصل على بعض الإعانات المذكورة في الدليل الرسمي. المصدر: <a href=\"https://www.gov.uk/paye-for-employers\">PAYE and payroll for employers</a>، وتم التحقق في 25 ديسمبر 2026.",
+    ],
+    ["~13.8% (فوق حد معين)", "15% على الأجر فوق £96 أسبوعياً لسنة 2026 إلى 2027"],
+    ["3% من الراتب المؤهل", "مساهمة صاحب العمل للموظفين المؤهلين"],
+    ["£150 - £300 سنوياً", "تعتمد على شركة التأمين"],
+    [
+      "<h2>الفرق بين \"الموظف\" و \"المقاول المستقل\" (Freelancer)</h2>",
+      "<p>يقول GOV.UK إن صاحب العمل يجب أن يسجل الموظفين بين سن 22 وسن معاش الدولة الذين يتقاضون £10,000 سنوياً على الأقل ويعملون عادة في بريطانيا، وأن يدفع مساهمة صاحب العمل. تأمين مسؤولية صاحب العمل مطلوب عادة عند توظيف عامل، وتكلفته تعتمد على شركة التأمين.</p>\n<h2>الفرق بين \"الموظف\" و \"المقاول المستقل\" (Freelancer)</h2>",
+    ],
+  ],
+  "en:how-to-change-uk-company-name-2026": [
+    ["<h1>How to Change Your UK Company Name — Step-by-Step Guide 2026</h1>", ""],
+    ["<h2>How to Change Your UK Company Name — Step-by-Step Guide 2026</h2>", ""],
+    [
+      "In 2026, maintaining consistency across all digital platforms is vital for <strong><a href=\"/activity/stripe-payment-gateways\">Stripe</a></strong> and bank stability.",
+      "The company number stays the same. The new name takes effect only when Companies House registers it.",
+    ],
+    [
+      "<p>The process involves filing form <strong>NM01</strong> and requires the following:</p>",
+      "<p>A company can change its name by a special resolution, or by a method set out in its articles of association. The name must follow the Companies House rules for company names. The name does not officially change until Companies House registers it. Source: <a href=\"https://www.gov.uk/make-changes-to-your-limited-company/company-name\">GOV.UK company name guidance</a>, checked 25 December 2026.</p>\n<p>If the change is by special resolution, the paper notice is form <strong>NM01</strong>. If the articles allow the change without that resolution, the paper form is NM04.</p>",
+    ],
+    [
+      "<li><strong>Government Fees:</strong> Fees vary depending on whether you choose standard or <a href=\"/service/same_day\">same-day</a> processing.</li>",
+      "<li><strong>Companies House fees:</strong> Filing a change of name online costs £20. Filing the paper form costs £30. Two GOV.UK pages showed different same-day fees on 25 December 2026, so check the fee on the filing service before you pay. Sources: <a href=\"https://www.gov.uk/government/publications/change-a-company-name-nm01\">NM01</a> and the company name guidance.</li>",
+    ],
+    [
+      "<h2>How to Change Your Name with Eteform (How-To)</h2>",
+      "<h2>How to change the company name</h2>",
+    ],
+    [
+      "<p>We ensure your new name is available and does not infringe on registered trademarks. See our <a href=\"/guide\">Naming Guidelines</a>.</p>",
+      "<p>Check that the proposed name is available and that it follows the naming rules. See the <a href=\"/en/guide/uk-company-name-guidelines-2026\">UK company name guidelines</a>.</p>",
+    ],
+    [
+      "<p>We file the name change electronically for speed. The \"Certificate of Incorporation on Change of Name\" is usually issued within 24-48 hours.</p>",
+      "<p>File the change with Companies House. The online service is for a change of name by special resolution. Companies House issues a certificate of incorporation on change of name when it registers the new name.</p>",
+    ],
+    [
+      "<li><strong>Banks (Wise / Revolut):</strong> Your account may be frozen if the bank detects a mismatch with Companies House.</li>\n<li><strong>Stripe / PayPal:</strong> To ensure uninterrupted payment processing.</li>\n<li><strong>HMRC:</strong> To update your tax and VAT records.</li>",
+      "<li><strong>Banks and payment providers:</strong> Update the company name on the accounts and payment profiles after the certificate is issued.</li>\n<li><strong>HMRC:</strong> Update the company name on the tax and VAT records.</li>",
+    ],
+    [
+      /<h2>Estimated Costs Table 2026<\/h2>[\s\S]*?<\/table>/,
+      "<h2>Companies House fees</h2>\n<p>Online filing of a change of name by special resolution costs £20. The paper NM01 or NM04 fee is £30. These are Companies House fees, checked on 25 December 2026. This page does not list an ETEFORM fee for a name change, because that filing is not a listed service.</p>",
+    ],
+    [
+      "The <strong>Eteform.com</strong> team is ready to handle all legal formalities on your behalf.",
+      "After the certificate is issued, update the records that still show the old name.",
+    ],
+    [
+      "<p><strong>Ready to rebrand?</strong> <a href=\"/services\" class=\"btn btn-gold\">Order Company Detail Update Now</a>.</p>",
+      "<p>For other company filings, see the <a href=\"/en/services\">services</a> page.</p>",
+    ],
+    [
+      /<p><strong>Ready to rebrand\?<\/strong> <a href="[^"]+" class="btn btn-gold">Order Company Detail Update Now<\/a>\.<\/p>/,
+      "<p>For other company filings, see the <a href=\"/en/services\">services</a> page.</p>",
+    ],
+    [
+      "\"headline\": \"How to Change Your UK Company Name — Step-by-Step Guide 2026\"",
+      "\"headline\": \"Change a UK company name\"",
+    ],
   ],
   // batch 1 C2 [16] (CONTENT-FINAL delete; the 12 Nov op text no longer matched after the Founder price rewrite)
   "uk-dissolution-vs-liquidation-2026": [

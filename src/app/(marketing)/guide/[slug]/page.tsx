@@ -223,13 +223,29 @@ export default async function GuideArticlePage({
     return true;
   });
 
+  const guideHeading =
+    ({
+      "how-to-file-cs01-guide-2026": "Confirmation statement filing with Companies House",
+      "uk-corporation-tax-guide-2026": "Corporation tax: UK rates and deadlines",
+      "uk-paye-and-hiring-guide-2026": "PAYE for employers",
+      "how-to-change-uk-company-name-2026": "Change a UK company name",
+      "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
+      "uk-company-dissolution": "Strike off a company with form DS01",
+      "how-to-change-uk-company-directors-2026": "Add or remove a UK director: AP01 and TM01",
+      "change-registered-office-ad01": "Change a registered office with form AD01",
+      "psc-register-uk": "Persons with significant control: UK PSC register",
+      "memorandum-and-articles-of-association-guide-2026": "Articles of association and the UK memorandum",
+      "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
+      "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
+    } as Record<string, string>)[post.slug] ?? post.title;
+
   const schemas: (
     | ReturnType<typeof articleJsonLd>
     | ReturnType<typeof breadcrumbJsonLd>
     | ReturnType<typeof faqJsonLd>
   )[] = [
     articleJsonLd({
-      title: post.title,
+      title: guideHeading,
       description: post.excerpt || post.title,
       url: L(`/guide/${post.slug}`),
       datePublished: post.date,
@@ -240,13 +256,13 @@ export default async function GuideArticlePage({
     breadcrumbJsonLd([
       { name: isEn ? "Home" : "الرئيسية", url: L("/") },
       { name: isEn ? "Guide" : "الدليل", url: L("/guide") },
-      { name: post.title, url: L(`/guide/${post.slug}`) },
+      { name: guideHeading, url: L(`/guide/${post.slug}`) },
     ]),
   ];
   if (post.faqs?.length) schemas.push(faqJsonLd(post.faqs));
   const howTo = post.howToSteps?.length
     ? howToJsonLd({
-        name: post.title,
+        name: guideHeading,
         description: post.excerpt || post.title,
         url: L(`/guide/${post.slug}`),
         steps: post.howToSteps,
@@ -273,7 +289,7 @@ export default async function GuideArticlePage({
         <span className="mx-2" aria-hidden>
           /
         </span>
-        <span className="text-[var(--eteform-text)]">{post.title}</span>
+        <span className="text-[var(--eteform-text)]">{guideHeading}</span>
       </nav>
       <p className="mt-4 text-sm text-[var(--eteform-muted)]">
         {isEn ? "By" : "بقلم"}{" "}
@@ -293,26 +309,13 @@ export default async function GuideArticlePage({
         ) : null}
       </p>
       <h1 className="mt-2 text-4xl leading-snug font-extrabold">
-        {separateCountryFormationHead(
-          ({
-            "how-to-file-cs01-guide-2026": "How to file a confirmation statement with Companies House",
-            "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
-            "uk-company-dissolution": "Strike off a company with form DS01",
-            "how-to-change-uk-company-directors-2026": "Add or remove a UK director: AP01 and TM01",
-            "change-registered-office-ad01": "Change a registered office with form AD01",
-            "psc-register-uk": "Persons with significant control: UK PSC register",
-            "memorandum-and-articles-of-association-guide-2026": "Articles of association and the UK memorandum",
-            "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
-            "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
-          } as Record<string, string>)[post.slug] ?? post.title,
-          isEn ? "en" : "ar",
-        )}
+        {separateCountryFormationHead(guideHeading, isEn ? "en" : "ar")}
       </h1>
       {post.image ? (
         <div className="mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-[rgba(8,16,32,0.9)]">
           <img
             src={post.image}
-            alt={post.imageAlt || post.title}
+            alt={post.imageAlt || guideHeading}
             className="h-full w-full object-cover"
             loading="eager"
             decoding="async"
