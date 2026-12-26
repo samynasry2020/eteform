@@ -1,12 +1,30 @@
-import Link from "next/link";
 import { HomeNameChecker } from "@/components/marketing/home-name-checker";
+import { HomeTrackLink } from "@/components/marketing/home-track-link";
 import { homeRedesignAr, homeRedesignEn } from "@/lib/home-redesign-copy";
 import { faqJsonLd, JsonLdScript, webpageJsonLd } from "@/components/seo/json-ld";
 
+function TrustIcon({ index }: { index: number }) {
+  const paths = [
+    "M4 18V8l8-4 8 4v10H4zm4-2h8",
+    "M5 12h14M12 5v14",
+    "M4 20V9l8-5 8 5v11H4z",
+    "M5 7h14v10H5zM8 11h8",
+    "M6 12h12M12 6v12",
+  ];
+  return (
+    <svg className="hr-trust-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+      <path d={paths[index] ?? paths[0]} fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
   const copy = locale === "en" ? homeRedesignEn : homeRedesignAr;
-  const L = (href: string) => (locale === "en" && href.startsWith("/") ? `/en${href === "/" ? "" : href}` : href);
+  const L = (href: string) =>
+    locale === "en" && href.startsWith("/") ? `/en${href === "/" ? "" : href}` : href;
   const order = L("/order");
+  const essentialHref = `${order}?package=uk-starter`;
+  const completeHref = `${order}?package=uk-business`;
 
   return (
     <main className="hr-home" dir={locale === "en" ? "ltr" : "rtl"}>
@@ -14,12 +32,35 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         data={[
           webpageJsonLd({
             name: copy.h1,
-            description: copy.heroLead,
+            description: locale === "en" ? homeRedesignEn.heroLead : homeRedesignAr.heroLead,
             url: locale === "en" ? "/en" : "/",
             dateModified: "2026-12-26",
             locale,
           }),
           faqJsonLd(copy.faqs.map((item) => ({ question: item.q, answer: item.a }))),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: locale === "en" ? "UK company formation" : "تأسيس شركة في بريطانيا",
+            provider: { "@id": "https://eteform.com/#organization" },
+            areaServed: "GB",
+            offers: [
+              {
+                "@type": "Offer",
+                name: copy.essentialName,
+                price: "450",
+                priceCurrency: "GBP",
+                url: `https://eteform.com${essentialHref}`,
+              },
+              {
+                "@type": "Offer",
+                name: copy.completeName,
+                price: "850",
+                priceCurrency: "GBP",
+                url: `https://eteform.com${completeHref}`,
+              },
+            ],
+          },
         ]}
       />
 
@@ -30,12 +71,17 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
           <p>{copy.heroSupport}</p>
           <p className="hr-price">{copy.priceHighlight}</p>
           <div className="hr-actions">
-            <Link className="hr-btn hr-btn-primary" href={order}>
+            <HomeTrackLink
+              className="hr-btn hr-btn-primary"
+              href={order}
+              event="begin_application"
+              eventParams={{ source: "hero" }}
+            >
               {copy.primaryCta}
-            </Link>
-            <Link className="hr-btn" href={L("/packages")}>
+            </HomeTrackLink>
+            <HomeTrackLink className="hr-btn" href={L("/packages")} event="formation_package_view" eventParams={{ source: "hero" }}>
               {copy.secondaryCta}
-            </Link>
+            </HomeTrackLink>
           </div>
         </div>
         <HomeNameChecker locale={locale} />
@@ -43,8 +89,11 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
 
       <section className="hr-trust" aria-label={copy.trust[0]}>
         <ul>
-          {copy.trust.map((item) => (
-            <li key={item}>{item}</li>
+          {copy.trust.map((item, index) => (
+            <li key={item}>
+              <TrustIcon index={index} />
+              <span>{item}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -53,37 +102,51 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <h2 id="packages-heading">{copy.packagesTitle}</h2>
         <p>{copy.packagesLead}</p>
         <div className="hr-grid hr-grid-2">
-          <article className="hr-card">
+          <article className="hr-card hr-card-featured">
             <h3>{copy.essentialName}</h3>
-            <p className="hr-amount">{copy.essentialPrice}</p>
+            <p className="hr-amount" dir="ltr">
+              {copy.essentialPrice}
+            </p>
             <p>{copy.essentialLead}</p>
             <ul>
               {copy.essentialFeatures.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link className="hr-btn hr-btn-primary" href={order}>
+            <HomeTrackLink
+              className="hr-btn hr-btn-primary"
+              href={essentialHref}
+              event="formation_package_select"
+              eventParams={{ package_id: "uk-starter" }}
+            >
               {copy.essentialCta}
-            </Link>
+            </HomeTrackLink>
           </article>
           <article className="hr-card">
             <h3>{copy.completeName}</h3>
-            <p className="hr-amount">{copy.completePrice}</p>
+            <p className="hr-amount" dir="ltr">
+              {copy.completePrice}
+            </p>
             <p>{copy.completeLead}</p>
             <ul>
               {copy.completeFeatures.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link className="hr-btn hr-btn-primary" href={order}>
+            <HomeTrackLink
+              className="hr-btn hr-btn-primary"
+              href={completeHref}
+              event="formation_package_select"
+              eventParams={{ package_id: "uk-business" }}
+            >
               {copy.completeCta}
-            </Link>
+            </HomeTrackLink>
           </article>
         </div>
         <p className="hr-disclaimer">{copy.packagesDisclaimer}</p>
-        <Link className="hr-btn" href={L("/packages")}>
+        <HomeTrackLink className="hr-btn" href={L("/packages")} event="formation_package_view" eventParams={{ source: "packages" }}>
           {copy.packagesCompare}
-        </Link>
+        </HomeTrackLink>
       </section>
 
       <section className="hr-section" aria-labelledby="activities-heading">
@@ -94,13 +157,15 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
             <article className="hr-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <Link href={L(item.href)}>{item.cta}</Link>
+              <HomeTrackLink href={L(item.href)} event="formation_package_view" eventParams={{ source: "activity" }}>
+                {item.cta}
+              </HomeTrackLink>
             </article>
           ))}
         </div>
-        <Link className="hr-btn" href={L("/packages#activities")}>
+        <HomeTrackLink className="hr-btn" href={L("/packages#activities")} event="formation_package_view" eventParams={{ source: "activities_all" }}>
           {copy.activitiesAll}
-        </Link>
+        </HomeTrackLink>
       </section>
 
       <section className="hr-section" aria-labelledby="services-heading">
@@ -109,15 +174,16 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <div className="hr-grid hr-grid-4">
           {copy.services.map((item) => (
             <article className="hr-card" key={item.title}>
-              <h3>{item.title}</h3>
+              <h3>
+                <a href={L(item.href)}>{item.title}</a>
+              </h3>
               <p>{item.body}</p>
-              <Link href={L(item.href)}>{item.title}</Link>
             </article>
           ))}
         </div>
-        <Link className="hr-btn" href={L("/services/uk")}>
+        <a className="hr-btn" href={L("/services/uk")}>
           {copy.servicesAll}
-        </Link>
+        </a>
       </section>
 
       <section className="hr-section hr-split" aria-labelledby="nonresident-heading">
@@ -126,37 +192,47 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
           {copy.nonresidentBody.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <ul>
+          <ul className="hr-benefits">
             {copy.nonresidentBenefits.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <Link className="hr-btn" href={L("/uk-company-formation")}>
+          <a className="hr-btn" href={L("/uk-company-formation")}>
             {copy.nonresidentCta}
-          </Link>
+          </a>
         </div>
         <img
-          src="/generated/home-ar/home-ar-hero-global.webp"
-          alt="رسم يوضح الأعمال الدولية ومعالم لندن دون أشخاص أو مكتب لشركة ETEFORM"
+          src="/generated/home-redesign/london-tower-bridge.webp"
+          srcSet="/generated/home-redesign/london-tower-bridge-960.webp 960w, /generated/home-redesign/london-tower-bridge.webp 1600w"
+          sizes="(max-width: 900px) 100vw, 480px"
+          alt={
+            locale === "en"
+              ? "Tower Bridge on the River Thames in London, with no people or office interior"
+              : "جسر البرج على نهر التايمز في لندن، دون أشخاص أو مكتب"
+          }
           width={1600}
-          height={819}
+          height={900}
           loading="lazy"
+          decoding="async"
         />
       </section>
 
       <section className="hr-section" aria-labelledby="process-heading">
         <h2 id="process-heading">{copy.processTitle}</h2>
         <ol className="hr-steps">
-          {copy.steps.map((step) => (
+          {copy.steps.map((step, index) => (
             <li key={step.title}>
+              <span className="hr-step-index" aria-hidden>
+                {index + 1}
+              </span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </li>
           ))}
         </ol>
-        <Link className="hr-btn hr-btn-primary" href={order}>
+        <HomeTrackLink className="hr-btn hr-btn-primary" href={order} event="begin_application" eventParams={{ source: "process" }}>
           {copy.processCta}
-        </Link>
+        </HomeTrackLink>
       </section>
 
       <section className="hr-section" aria-labelledby="why-heading">
@@ -171,28 +247,29 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         </div>
       </section>
 
-      <section className="hr-section" aria-labelledby="company-heading">
+      <section className="hr-section hr-company" aria-labelledby="company-heading">
         <h2 id="company-heading">{copy.companyTitle}</h2>
         <p>{copy.companyBody}</p>
         <p>
-          <strong>{copy.companyNumberLabel}</strong> {copy.companyNumber}
+          <strong>{copy.companyNumberLabel}</strong> <span dir="ltr">{copy.companyNumber}</span>
         </p>
         <p>
-          <strong>{copy.companyAddressLabel}</strong>{" "}
-          <span dir="ltr">{copy.companyAddress}</span>
+          <strong>{copy.companyAddressLabel}</strong> <span dir="ltr">{copy.companyAddress}</span>
         </p>
         <p>{copy.companyNote}</p>
         <div className="hr-actions">
           <a
             className="hr-btn"
             href="https://find-and-update.company-information.service.gov.uk/company/09613257"
+            rel="noopener noreferrer"
           >
             {copy.companyRegister}
           </a>
-          <Link className="hr-btn" href={L("/about")}>
+          <a className="hr-btn" href={L("/about")}>
             {copy.companyAbout}
-          </Link>
-          <Link href={L("/acsp")}>ACSP</Link>
+          </a>
+          <a href={L("/acsp")}>{locale === "en" ? "Company register and ACSP" : "سجل الشركة وACSP"}</a>
+          <a href={L("/why-eteform")}>{locale === "en" ? "Why Eteform" : "لماذا Eteform"}</a>
         </div>
       </section>
 
@@ -203,7 +280,7 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
             <article className="hr-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <Link href={item.href.startsWith("#") ? item.href : L(item.href)}>{item.title}</Link>
+              <a href={item.href.startsWith("#") ? item.href : L(item.href)}>{item.title}</a>
             </article>
           ))}
         </div>
@@ -214,7 +291,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <div className="hr-faq">
           {copy.faqs.map((item) => (
             <details key={item.q}>
-              <summary>{item.q}</summary>
+              <summary>
+                <h3>{item.q}</h3>
+              </summary>
               <p>{item.a}</p>
             </details>
           ))}
@@ -225,12 +304,17 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <h2 id="final-heading">{copy.finalTitle}</h2>
         <p>{copy.finalBody}</p>
         <div className="hr-actions">
-          <Link className="hr-btn hr-btn-primary" href={order}>
+          <HomeTrackLink
+            className="hr-btn hr-btn-primary"
+            href={order}
+            event="begin_application"
+            eventParams={{ source: "final" }}
+          >
             {copy.finalPrimary}
-          </Link>
-          <Link className="hr-btn hr-btn-light" href={L("/contact")}>
+          </HomeTrackLink>
+          <a className="hr-btn hr-btn-light" href={L("/contact")}>
             {copy.finalSecondary}
-          </Link>
+          </a>
         </div>
       </section>
     </main>
