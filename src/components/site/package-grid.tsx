@@ -146,7 +146,7 @@ export async function PackageGrid({
                 href={orderHref}
                 className="btn btn-gold"
               >
-                {isEn ? "Start" : "ابدأ"}
+                {isEn ? "Order this package" : "اطلب هذه الباقة"}
               </Link>
               <WhatsAppClickLink
                 href={whatsappHref(undefined, locale, "/packages")}
@@ -287,7 +287,7 @@ export async function PackageGrid({
                       href={L(formationPackageOrderUrl(pkg.slug))}
                       className="btn btn-gold eteform-packages-table-btn"
                     >
-                      {isEn ? "Start" : "ابدأ"}
+                      {isEn ? "Order this package" : "اطلب هذه الباقة"}
                     </Link>
                   </td>
                 ))}
@@ -299,8 +299,8 @@ export async function PackageGrid({
 
       <p className="eteform-pkg-bank-note">
         {isEn
-          ? "Essential covers formation, a London registered office and a director service address, without WorldFirst application help. The Complete package includes help with a WorldFirst application. WorldFirst decides approval, and it is not guaranteed."
-          : "باقة Essential تشمل التأسيس والعنوان المسجّل وعنوان مراسلات للمدير، بدون مساعدة طلب WorldFirst. باقة Complete تشمل مساعدة في طلب WorldFirst. قرار القبول يعود إلى WorldFirst، وهو غير مضمون."}
+          ? "Essential covers formation, a London registered office and a director service address, without WorldFirst application help. The Complete package includes help with a WorldFirst application."
+          : "باقة Essential تشمل التأسيس والعنوان المسجّل وعنوان مراسلات للمدير، بدون مساعدة طلب WorldFirst. باقة Complete تشمل مساعدة في طلب WorldFirst."}
       </p>
 
       {embedded ? null : (

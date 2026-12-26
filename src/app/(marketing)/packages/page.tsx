@@ -112,7 +112,7 @@ export default async function PackagesPage({ searchParams }: PageProps) {
 
   const recommended =
     packages.find((p) => p.isFeatured) ||
-    packages.find((p) => p.slug === "uk-founder") ||
+    packages.find((p) => p.slug === "uk-business") ||
     packages.find((p) => p.slug === "privacy") ||
     packages[0] ||
     null;
@@ -172,13 +172,13 @@ export default async function PackagesPage({ searchParams }: PageProps) {
         eyebrow={isEn ? "Eteform" : "Eteform"}
         title={
           isEn
-            ? "UK Ltd packages from £450"
-            : "باقات شركة Ltd من £450"
+            ? "UK Ltd packages from \u2066£450\u2069"
+            : "باقات شركة Ltd من \u2066£450\u2069"
         }
         lead={
           isEn
-            ? "Four packages from £450: Starter, Founder, Business, and Premium. Each includes a London registered office. From Founder upward, WorldFirst application help is included. WorldFirst decides approval, and it is not guaranteed. Checkout also adds [identity verification](/en/identity-verification) (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) and a separate £100 Companies House fee. For the commercial overview start on the [homepage](/en); this page is the tier comparison only."
-            : "أربع باقات من £450: البداية والمؤسس والأعمال وبريميوم. كل باقة تشمل عنواناً مسجّلاً في لندن. من باقة المؤسس فصاعداً تشمل الباقة مساعدة طلب WorldFirst. قرار القبول يعود إلى WorldFirst، وهو غير مضمون. عند الدفع يُضاف [تحقق الهوية](/identity-verification) (تحقق مدير واحد بجواز ذي شريحة مشمول في الباقة؛ £30 لكل شخص إضافي، و£120 للجواز بلا شريحة) و£100 رسوم Companies House منفصلة. للعرض التجاري ابدأ من [الرئيسية](/)؛ هذه الصفحة لمقارنة المستويات فقط."
+            ? "Essential is \u2066£450\u2069 and Complete is \u2066£850\u2069. Both include a London registered office. Complete also includes help with a WorldFirst application. Checkout adds [identity verification](/en/identity-verification): \u2066£30\u2069 per person Standard or \u2066£60\u2069 per person Express, plus the \u2066£100\u2069 Companies House fee."
+            : "Essential بـ \u2066£450\u2069 وComplete بـ \u2066£850\u2069. كل باقة تشمل عنواناً مسجّلاً في لندن. باقة Complete تضيف مساعدة طلب WorldFirst. عند الدفع يُضاف [تحقق الهوية](/identity-verification): \u2066£30\u2069 للشخص قياسي أو \u2066£60\u2069 للشخص مستعجل، ورسوم Companies House \u2066£100\u2069."
         }
         locale={locale}
         markdownLinks
@@ -190,14 +190,26 @@ export default async function PackagesPage({ searchParams }: PageProps) {
         }}
       />
 
+      <div className="eteform-pkg-hero-actions">
+        <a className="btn btn-gold" href="#tiers">
+          {isEn ? "Compare packages" : "قارن الباقات"}
+        </a>
+        <Link className="btn btn-outline-gold" href={L("/order")}>
+          {isEn ? "Start order" : "ابدأ الطلب"}
+        </Link>
+      </div>
+
       <div className="eteform-pkg-summary">
         <div className="eteform-pkg-summary-card">
           <div className="eteform-pkg-summary-item">
-            <strong>{isEn ? "From £450" : "من £450"}</strong>
+            <strong>
+              {isEn ? "From " : "من "}
+              <bdi dir="ltr">£450</bdi>
+            </strong>
             <span>
               {isEn
-                ? "Eteform service fee for the Starter package."
-                : "أتعاب خدمة Eteform لباقة البداية."}
+                ? "Eteform service fee for the Essential package."
+                : "أتعاب خدمة Eteform لباقة Essential."}
             </span>
           </div>
           <div className="eteform-pkg-summary-item">
@@ -218,61 +230,6 @@ export default async function PackagesPage({ searchParams }: PageProps) {
           </div>
         </div>
       </div>
-
-      <PackagePathChooser locale={locale} />
-
-      {recommended ? (
-        <section
-          id="recommended"
-          className="eteform-pkg-section"
-          aria-labelledby="pkg-rec-heading"
-        >
-          <p className="eteform-pkg-kicker">
-            {isEn ? "Most requested" : "الأكثر طلباً"}
-          </p>
-          <h2 id="pkg-rec-heading" className="eteform-h2">
-            {recommended.name}
-          </h2>
-          <article className="eteform-pkg-rec">
-            <div>
-              <p className="eteform-pkg-rec-price">{recommended.priceLabel}</p>
-              <p className="eteform-pkg-rec-note">
-                {isEn
-                  ? `+ identity verification (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) · + £100 Companies House fee`
-                  : `+ £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) · + £100 رسوم Companies House`}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-[var(--eteform-muted)]">
-                {packageAudience(recommended.slug, locale)}
-              </p>
-              <div className="eteform-pkg-rec-actions">
-                <Link
-                  href={L(`/order?package=${recommended.slug}`)}
-                  className="btn btn-gold inline-flex"
-                >
-                  {isEn ? "Order this package" : "اطلب هذه الباقة"}
-                </Link>
-                <Link
-                  href={L("/packages#tiers")}
-                  className="btn btn-outline-gold inline-flex text-sm"
-                >
-                  {isEn ? "All packages" : "كل الباقات"}
-                </Link>
-              </div>
-            </div>
-            <div className="eteform-pkg-rec-media">
-              <Image
-                src={versionedAsset(TIERS_IMG)}
-                alt={
-                  isEn ? "Eteform package tiers" : "مستويات باقات Eteform"
-                }
-                width={640}
-                height={640}
-                sizes="(max-width: 800px) 100vw, 240px"
-              />
-            </div>
-          </article>
-        </section>
-      ) : null}
 
       {packages.length > 0 ? (
         <section
@@ -306,7 +263,11 @@ export default async function PackagesPage({ searchParams }: PageProps) {
             </Link>
             {" · "}
             <Link
-              href={L("/guide/cheapest-company-formation-europe-2026")}
+              href={
+                isEn
+                  ? "/en/guide/uk-ltd-vs-ireland-estonia"
+                  : "/guide/cheapest-company-formation-europe-2026"
+              }
               className="link-gold underline"
             >
               {isEn
@@ -314,6 +275,61 @@ export default async function PackagesPage({ searchParams }: PageProps) {
                 : "دليل أرخص تأسيس شركة في أوروبا"}
             </Link>
           </p>
+        </section>
+      ) : null}
+
+      <PackagePathChooser locale={locale} />
+
+      {recommended ? (
+        <section
+          id="recommended"
+          className="eteform-pkg-section"
+          aria-labelledby="pkg-rec-heading"
+        >
+          <p className="eteform-pkg-kicker">
+            {isEn ? "Package details" : "تفاصيل الباقة"}
+          </p>
+          <h2 id="pkg-rec-heading" className="eteform-h2">
+            {recommended.name}
+          </h2>
+          <article className="eteform-pkg-rec">
+            <div>
+              <p className="eteform-pkg-rec-price">{recommended.priceLabel}</p>
+              <p className="eteform-pkg-rec-note">
+                {isEn
+                  ? `+ identity verification (£30 per person Standard or £60 per person Express, charged separately) · + £100 Companies House fee`
+                  : `+ تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل عن سعر الباقة) · + £100 رسوم Companies House`}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--eteform-muted)]">
+                {packageAudience(recommended.slug, locale)}
+              </p>
+              <div className="eteform-pkg-rec-actions">
+                <Link
+                  href={L(`/order?package=${recommended.slug}`)}
+                  className="btn btn-gold inline-flex"
+                >
+                  {isEn ? "Order this package" : "اطلب هذه الباقة"}
+                </Link>
+                <Link
+                  href={L("/packages#tiers")}
+                  className="btn btn-outline-gold inline-flex text-sm"
+                >
+                  {isEn ? "All packages" : "كل الباقات"}
+                </Link>
+              </div>
+            </div>
+            <div className="eteform-pkg-rec-media">
+              <Image
+                src={versionedAsset(TIERS_IMG)}
+                alt={
+                  isEn ? "Eteform package tiers" : "مستويات باقات Eteform"
+                }
+                width={640}
+                height={640}
+                sizes="(max-width: 800px) 100vw, 240px"
+              />
+            </div>
+          </article>
         </section>
       ) : null}
 
@@ -362,7 +378,7 @@ export default async function PackagesPage({ searchParams }: PageProps) {
               : "افتح جدول المقارنة التفصيلي، أو تابع الطلب بعد اختيار الباقة."}
           </p>
           <div className="eteform-pkg-rec-actions">
-            <Link href={L("/compare-packages")} className="btn btn-outline-gold">
+            <Link href="#pkg-tiers-heading" className="btn btn-outline-gold">
               {isEn ? "Comparison table" : "جدول المقارنة"}
             </Link>
             <Link href={L("/order")} className="btn btn-gold">
