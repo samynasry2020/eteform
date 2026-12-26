@@ -113,7 +113,7 @@ export function HomeNameChecker({ locale }: { locale: "ar" | "en" }) {
     <section id="name-check" className="hr-checker" aria-labelledby="name-check-heading">
       <h2 id="name-check-heading">{copy.checkerTitle}</h2>
       <p>{copy.checkerLead}</p>
-      <form onSubmit={onSubmit} noValidate>
+      <form onSubmit={onSubmit} noValidate aria-busy={status === "loading"}>
         <label htmlFor="home-company-name">{copy.checkerLabel}</label>
         <input
           ref={inputRef}
@@ -135,11 +135,11 @@ export function HomeNameChecker({ locale }: { locale: "ar" | "en" }) {
           {copy.checkerHelper}
         </p>
         <button type="submit" className="hr-btn hr-btn-primary" disabled={status === "loading"}>
-          {copy.checkerButton}
+          {status === "loading" ? copy.loadingTitle : copy.checkerButton}
         </button>
       </form>
       <p className="hr-helper">{copy.checkerSupport}</p>
-      <div className="hr-result" aria-live="polite">
+      <div className="hr-result" data-status={status} aria-live="polite">
         {status === "loading" ? (
           <>
             <strong>{copy.loadingTitle}</strong>
@@ -194,7 +194,7 @@ export function HomeNameChecker({ locale }: { locale: "ar" | "en" }) {
             </button>
           </>
         ) : null}
-        {status === "invalid" ? <p>{copy.invalid}</p> : null}
+        {status === "invalid" ? <p role="alert">{copy.invalid}</p> : null}
       </div>
       <p className="hr-disclaimer">{copy.checkerDisclaimer}</p>
     </section>

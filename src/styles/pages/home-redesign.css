@@ -6,6 +6,7 @@
 .hr-hero,
 .hr-section,
 .hr-trust,
+.hr-jump,
 .hr-final {
   width: min(1180px, calc(100% - 32px));
   margin-inline: auto;
@@ -60,9 +61,15 @@
   border-radius: 12px;
   padding: 10px 14px;
 }
+.hr-fee-label {
+  margin: 0;
+  color: #3d4b5c;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
 .hr-amount {
   font-size: 2rem;
-  margin: 4px 0 8px;
+  margin: 2px 0 8px;
   text-align: start;
 }
 .hr-actions {
@@ -188,6 +195,9 @@
   border-radius: 10px;
   font-size: 1rem;
 }
+.hr-checker input[aria-invalid="true"] {
+  border-color: #9b2c2c;
+}
 .hr-checker form .hr-btn {
   margin-top: 12px;
   width: 100%;
@@ -199,6 +209,20 @@
   padding: 12px;
   border-radius: 12px;
   background: #f6f4ef;
+}
+.hr-result[data-status="available"] {
+  background: #eef7f2;
+  border: 1px solid #cfe6d8;
+}
+.hr-result[data-status="unavailable"],
+.hr-result[data-status="invalid"],
+.hr-result[data-status="error"] {
+  background: #fdf2f2;
+  border: 1px solid #f0cfcf;
+}
+.hr-result[data-status="review"] {
+  background: #fff8eb;
+  border: 1px solid #ead7a8;
 }
 .hr-result .hr-btn {
   margin-top: 10px;
@@ -214,6 +238,28 @@
 .hr-result strong {
   display: block;
   color: #0b1f3a;
+}
+.hr-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0 14px;
+}
+.hr-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d9d3c7;
+  background: #fff;
+  color: #0b1f3a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.hr-jump a:hover {
+  border-color: #0f7a4a;
 }
 .hr-trust {
   padding: 8px 0 12px;
@@ -244,7 +290,7 @@
 }
 .hr-section {
   padding: 34px 0;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 108px;
 }
 .hr-grid {
   display: grid;
@@ -262,7 +308,8 @@
   padding-inline-start: 1.1rem;
 }
 .hr-card a,
-.hr-company a {
+.hr-company a,
+.hr-steps a {
   color: #0b4f8a;
   font-weight: 700;
 }
@@ -274,6 +321,10 @@
 .hr-company a.hr-btn-primary,
 .hr-home a.hr-btn-primary {
   color: #fff;
+}
+.hr-card-link h3,
+.hr-card-link p {
+  color: inherit;
 }
 .hr-split {
   display: grid;
@@ -385,7 +436,7 @@
   align-items: start;
   background: #fff;
   padding: 28px;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 108px;
 }
 .hr-company-head {
   grid-column: 1 / -1;
@@ -473,8 +524,11 @@
 .hr-company .hr-btn-primary {
   color: #fff;
 }
-#name-check {
-  scroll-margin-top: 96px;
+#name-check,
+#packages,
+#process,
+#faq {
+  scroll-margin-top: 108px;
 }
 .site-footer-description {
   margin: 12px 0 0;
@@ -487,6 +541,29 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 640px) {
+  .hr-hero {
+    padding: 18px 0 10px;
+    gap: 16px;
+  }
+  .hr-home h1 {
+    font-size: 1.7rem;
+  }
+  .hr-hero-copy > p,
+  .hr-section > p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .hr-price {
+    padding: 8px 12px;
+  }
+  .hr-hero .hr-actions {
+    margin-top: 12px;
+    padding-inline: 3.5rem;
+    padding-bottom: 1.25rem;
+  }
+}
+
 @media (max-width: 900px) {
   .hr-hero,
   .hr-grid-2,
@@ -537,8 +614,12 @@
   .hr-hero,
   .hr-section,
   .hr-trust,
+  .hr-jump,
   .hr-final {
     width: min(1180px, calc(100% - 24px));
+  }
+  .hr-home {
+    padding-bottom: 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

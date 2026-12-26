@@ -542,7 +542,7 @@ function SiteHeaderInner() {
                     {t.login}
                   </Link>
                 </li>
-                <li className="nav-item">
+                <li className="nav-item eteform-nav-register">
                   <Link href={L("/register")} className="nav-link">
                     {locale === "en" ? "Create account" : "إنشاء حساب"}
                   </Link>

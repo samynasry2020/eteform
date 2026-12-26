@@ -18,6 +18,20 @@ function TrustIcon({ index }: { index: number }) {
   );
 }
 
+function IsolateGbp({ text }: { text: string }) {
+  const parts = text.split(/(£\d[\d,]*(?:\.\d+)?)/);
+  if (parts.length === 1) return text;
+  return parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <bdi key={`${part}-${index}`} dir="ltr">
+        {part}
+      </bdi>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
   const copy = locale === "en" ? homeRedesignEn : homeRedesignAr;
   const L = (href: string) =>
@@ -69,7 +83,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
           <h1>{copy.h1}</h1>
           <p>{copy.heroLead}</p>
           <p>{copy.heroSupport}</p>
-          <p className="hr-price">{copy.priceHighlight}</p>
+          <p className="hr-price">
+            <IsolateGbp text={copy.priceHighlight} />
+          </p>
           <div className="hr-actions">
             <HomeTrackLink
               className="hr-btn hr-btn-primary"
@@ -87,6 +103,13 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <HomeNameChecker locale={locale} />
       </section>
 
+      <nav className="hr-jump" aria-label={copy.jumpLabel}>
+        <a href="#packages">{copy.jumpPackages}</a>
+        <a href="#name-check">{copy.jumpName}</a>
+        <a href="#process">{copy.jumpSteps}</a>
+        <a href="#faq">{copy.jumpFaq}</a>
+      </nav>
+
       <section className="hr-trust" aria-label={copy.trust[0]}>
         <ul>
           {copy.trust.map((item, index) => (
@@ -98,13 +121,14 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         </ul>
       </section>
 
-      <section className="hr-section" aria-labelledby="packages-heading">
+      <section className="hr-section" id="packages" aria-labelledby="packages-heading">
         <h2 id="packages-heading">{copy.packagesTitle}</h2>
         <p>{copy.packagesLead}</p>
         <div className="hr-grid hr-grid-2">
           <article className="hr-card hr-card-featured hr-package">
             <h3>{copy.essentialName}</h3>
-            <p className="hr-amount">
+            <p className="hr-fee-label">{copy.packageFeeLabel}</p>
+            <p className="hr-amount" dir="ltr">
               {copy.essentialPrice}
             </p>
             <p>{copy.essentialLead}</p>
@@ -124,7 +148,8 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
           </article>
           <article className="hr-card hr-package">
             <h3>{copy.completeName}</h3>
-            <p className="hr-amount">
+            <p className="hr-fee-label">{copy.packageFeeLabel}</p>
+            <p className="hr-amount" dir="ltr">
               {copy.completePrice}
             </p>
             <p>{copy.completeLead}</p>
@@ -143,13 +168,15 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
             </HomeTrackLink>
           </article>
         </div>
-        <p className="hr-disclaimer">{copy.packagesDisclaimer}</p>
+        <p className="hr-disclaimer">
+          <IsolateGbp text={copy.packagesDisclaimer} /> {copy.packageFeeNote}
+        </p>
         <HomeTrackLink className="hr-btn" href={L("/packages")} event="formation_package_view" eventParams={{ source: "packages" }}>
           {copy.packagesCompare}
         </HomeTrackLink>
       </section>
 
-      <section className="hr-section" aria-labelledby="activities-heading">
+      <section className="hr-section" id="activities" aria-labelledby="activities-heading">
         <h2 id="activities-heading">{copy.activitiesTitle}</h2>
         <p>{copy.activitiesLead}</p>
         <div className="hr-grid hr-grid-3">
@@ -172,7 +199,7 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         </HomeTrackLink>
       </section>
 
-      <section className="hr-section" aria-labelledby="services-heading">
+      <section className="hr-section" id="services" aria-labelledby="services-heading">
         <h2 id="services-heading">{copy.servicesTitle}</h2>
         <p>{copy.servicesLead}</p>
         <div className="hr-grid hr-grid-4">
@@ -220,7 +247,7 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         />
       </section>
 
-      <section className="hr-section" aria-labelledby="process-heading">
+      <section className="hr-section" id="process" aria-labelledby="process-heading">
         <h2 id="process-heading">{copy.processTitle}</h2>
         <ol className="hr-steps">
           {copy.steps.map((step, index) => (
@@ -228,7 +255,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
               <span className="hr-step-index" aria-hidden>
                 {index + 1}
               </span>
-              <h3>{step.title}</h3>
+              <h3>
+                {index === 0 ? <a href="#name-check">{step.title}</a> : step.title}
+              </h3>
               <p>{step.body}</p>
             </li>
           ))}
@@ -328,7 +357,7 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         </div>
       </section>
 
-      <section className="hr-section" aria-labelledby="faq-heading">
+      <section className="hr-section" id="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">{copy.faqTitle}</h2>
         <div className="hr-faq">
           {copy.faqs.map((item) => (
@@ -337,7 +366,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
                 <h3>{item.q}</h3>
                 <span className="hr-faq-icon" aria-hidden="true" />
               </summary>
-              <p>{item.a}</p>
+              <p>
+                <IsolateGbp text={item.a} />
+              </p>
             </details>
           ))}
         </div>
