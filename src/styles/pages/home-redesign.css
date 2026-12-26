@@ -177,6 +177,15 @@
   color: #0b4f8a;
   font-weight: 700;
 }
+.hr-card a.hr-btn,
+.hr-company a.hr-btn {
+  color: #0b1f3a;
+}
+.hr-card a.hr-btn-primary,
+.hr-company a.hr-btn-primary,
+.hr-home a.hr-btn-primary {
+  color: #fff;
+}
 .hr-split {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
