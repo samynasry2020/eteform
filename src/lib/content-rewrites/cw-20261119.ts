@@ -199,6 +199,10 @@ const POST_CONTENT: Record<string, Pair[]> = {
     ["3% من الراتب المؤهل", "مساهمة صاحب العمل للموظفين المؤهلين"],
     ["£150 - £300 سنوياً", "تعتمد على شركة التأمين"],
     [
+      "ستحصل على رقم مرجعي (Employer Reference Number) تستخدمه في كافة المراسلات.",
+      "بعد التسجيل ترسل HMRC رقم PAYE الخاص بصاحب العمل.",
+    ],
+    [
       "<h2>الفرق بين \"الموظف\" و \"المقاول المستقل\" (Freelancer)</h2>",
       "<p>يقول GOV.UK إن صاحب العمل يجب أن يسجل الموظفين بين سن 22 وسن معاش الدولة الذين يتقاضون £10,000 سنوياً على الأقل ويعملون عادة في بريطانيا، وأن يدفع مساهمة صاحب العمل. تأمين مسؤولية صاحب العمل مطلوب عادة عند توظيف عامل، وتكلفته تعتمد على شركة التأمين.</p>\n<h2>الفرق بين \"الموظف\" و \"المقاول المستقل\" (Freelancer)</h2>",
     ],
@@ -253,6 +257,42 @@ const POST_CONTENT: Record<string, Pair[]> = {
     [
       "\"headline\": \"How to Change Your UK Company Name — Step-by-Step Guide 2026\"",
       "\"headline\": \"Change a UK company name\"",
+    ],
+  ],
+  "en:is-company-secretary-mandatory-uk-2026": [
+    ["<h1>Do You Need a Company Secretary for Your UK Ltd? — 2026 Guide</h1>", ""],
+    ["<h2>Do You Need a Company Secretary for Your UK Ltd? — 2026 Guide</h2>", ""],
+    [
+      "<h2>Company Secretarial Services from Eteform</h2>\n<p>At <strong>Eteform.com</strong>, we provide \"Professional Company Secretarial\" services for our Arab clients. We act as your legal secretary to ensure your company always remains in good standing. Explore our <a href=\"/pricing\">Comprehensive Compliance Packages</a>.</p>",
+      "<h2>Who does the work if there is no secretary</h2>\n<p>GOV.UK says that even if the company has a secretary, the directors are legally responsible for the company. A private company does not need a secretary unless its articles require one. Source: <a href=\"https://www.gov.uk/limited-company-formation/appoint-directors-and-company-secretaries\">Appoint directors and a company secretary</a>, checked 25 December 2026.</p>",
+    ],
+    [
+      /<h2>Company Secretarial Services from Eteform<\/h2>\s*<p>At <strong>Eteform\.com<\/strong>, we provide "Professional Company Secretarial" services[\s\S]*?<\/p>/,
+      "<h2>Who does the work if there is no secretary</h2>\n<p>GOV.UK says that even if the company has a secretary, the directors are legally responsible for the company. A private company does not need a secretary unless its articles require one. Source: <a href=\"https://www.gov.uk/limited-company-formation/appoint-directors-and-company-secretaries\">Appoint directors and a company secretary</a>, checked 25 December 2026.</p>",
+    ],
+    [
+      "<strong>Q: Must the Secretary be a UK resident?</strong>\n<p>A: No. There are no nationality or residency requirements, though it is helpful if they are familiar with English law and Companies House procedures.</p>",
+      "",
+    ],
+    [
+      "<strong>Q: Does not having a secretary affect opening a Wise or Revolut account?</strong>\n<p>A: No. Digital banks understand the simple structure of startups (sole director) and do not require a secretary to approve a business account.</p>",
+      "",
+    ],
+    [
+      "<p>If your company is a startup managed solely by you, there is no need to complicate things by appointing a secretary. However, as your business grows, utilizing professional secretarial services is a wise step to protect your legal entity. </p>",
+      "<p>A private limited company does not need a company secretary unless its articles of association require one. The directors remain responsible for the company.</p>",
+    ],
+    [
+      "<p><strong>Want to delegate administrative tasks to experts?</strong> <a href=\"/contact\" class=\"btn btn-gold\">Talk to us about Company Management Services</a> from <strong>Eteform.com</strong>.</p>",
+      "<p>Yearly filings are covered on the <a href=\"/en/guide/file-company-accounts-uk\">company accounts guide</a> and the <a href=\"/en/service/confirmation-statement\">confirmation statement service</a>.</p>",
+    ],
+    [
+      /<p><strong>Want to delegate administrative tasks to experts\?<\/strong> <a href="[^"]+" class="btn btn-gold">Talk to us about Company Management Services<\/a> from <strong>Eteform\.com<\/strong>\.<\/p>/,
+      "<p>Yearly filings are covered on the <a href=\"/en/guide/file-company-accounts-uk\">company accounts guide</a> and the <a href=\"/en/service/confirmation-statement\">confirmation statement service</a>.</p>",
+    ],
+    [
+      "\"headline\": \"Do You Need a Company Secretary for Your UK Ltd? — 2026 Guide\"",
+      "\"headline\": \"Company secretary for a UK Ltd\"",
     ],
   ],
   // batch 1 C2 [16] (CONTENT-FINAL delete; the 12 Nov op text no longer matched after the Founder price rewrite)
