@@ -1,23 +1,22 @@
 /**
  * White-label identity verification landing page.
  *
- * The client visits eteform.com/verify/persona/inq_XXX, we render an Eteform-
- * branded shell with the Persona embedded flow inside. The URL bar stays on
- * eteform.com — Persona only appears as the flow's provider footer (starter
- * plan limitation; enterprise plans allow full removal).
- *
- * The inquiry is looked up by id server-side to confirm it exists before we
- * hand off to the client-side SDK. Session token from ?s= is passed only when
- * the inquiry has already been started (needed to resume).
+ * The client visits eteform.com/verify/persona/inq_XXX. The session token is
+ * created on the server and passed to the embedded flow. It is not read from
+ * the query string and it is not written into emailed links.
  */
 
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { getInquiry, getPersonaConfig } from "@/server/services/persona";
+import {
+  getInquiry,
+  getPersonaConfig,
+  resumeInquirySession,
+} from "@/server/services/persona";
 import { PersonaEmbeddedClient } from "./persona-embedded-client";
 
 type PageProps = {
   params: Promise<{ inquiryId: string }>;
-  searchParams: Promise<{ s?: string }>;
 };
 
 export const dynamic = "force-dynamic";
@@ -28,16 +27,45 @@ export const metadata = {
   description:
     "Secure identity verification for your UK company incorporation.",
   robots: { index: false, follow: false },
+  referrer: "no-referrer" as const,
 };
 
-export default async function PersonaVerifyPage({
-  params,
-  searchParams,
-}: PageProps) {
-  const { inquiryId } = await params;
-  const { s: sessionToken } = await searchParams;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_LOOKUPS = 20;
+const lookups = new Map<string, { count: number; resetAt: number }>();
 
-  if (!inquiryId.startsWith("inq_")) notFound();
+function allowLookup(ip: string): boolean {
+  const now = Date.now();
+  const current = lookups.get(ip);
+  if (!current || current.resetAt <= now) {
+    lookups.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return true;
+  }
+  if (current.count >= MAX_LOOKUPS) return false;
+  current.count += 1;
+  return true;
+}
+
+export default async function PersonaVerifyPage({ params }: PageProps) {
+  const { inquiryId } = await params;
+
+  if (!/^inq_[A-Za-z0-9]+$/.test(inquiryId)) notFound();
+
+  const headerStore = await headers();
+  const ip =
+    headerStore.get("cf-connecting-ip") ||
+    headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  if (!allowLookup(ip)) {
+    return (
+      <VerifyShell>
+        <ErrorState
+          title="Too many verification attempts"
+          message="Please wait a few minutes and open the link again."
+        />
+      </VerifyShell>
+    );
+  }
 
   const cfg = await getPersonaConfig();
   if (!cfg.configured) {
@@ -52,18 +80,15 @@ export default async function PersonaVerifyPage({
   }
 
   let inquiryStatus = "unknown";
-  let continueHref = "/dashboard";
   try {
     const inquiry = await getInquiry(inquiryId);
     inquiryStatus = inquiry.status;
-    const match = /^order:([^:]+):dir:\d+$/.exec(inquiry.referenceId || "");
-    if (match) continueHref = `/dashboard/orders/${match[1]}/identity`;
   } catch {
     return (
       <VerifyShell>
         <ErrorState
           title="This verification link is invalid or has expired"
-          message="Please request a fresh link from your Eteform account manager."
+          message="Please request a fresh link from your Eteform account."
         />
       </VerifyShell>
     );
@@ -75,14 +100,16 @@ export default async function PersonaVerifyPage({
     inquiryStatus === "declined" ||
     inquiryStatus === "needs_review";
 
+  const sessionToken = alreadyDone ? null : await resumeInquirySession(inquiryId);
+
   return (
     <VerifyShell>
       {alreadyDone ? (
-        <DoneState status={inquiryStatus} continueHref={continueHref} />
+        <DoneState />
       ) : (
         <PersonaEmbeddedClient
           inquiryId={inquiryId}
-          sessionToken={sessionToken || null}
+          sessionToken={sessionToken}
           environmentId={cfg.environmentId || null}
           environment={cfg.environment}
         />
@@ -154,35 +181,18 @@ function ErrorState({ title, message }: { title: string; message: string }) {
   );
 }
 
-function DoneState({
-  status,
-  continueHref,
-}: {
-  status: string;
-  continueHref: string;
-}) {
-  const isApproved = status === "approved" || status === "completed";
+function DoneState() {
   return (
     <div className="py-8 text-center">
-      <h2
-        className={
-          "text-lg font-bold " +
-          (isApproved ? "text-[var(--success)]" : "text-[var(--warning)]")
-        }
-      >
-        {isApproved
-          ? "Thank you — your verification is complete."
-          : status === "declined"
-            ? "Verification was declined."
-            : "Verification is being reviewed."}
+      <h2 className="text-lg font-bold text-[var(--success)]">
+        Thank you — this verification step is finished.
       </h2>
       <p className="mt-2 text-sm text-[var(--text-secondary)]">
-        {isApproved
-          ? "We will proceed with your Companies House filing shortly."
-          : "Our team will be in touch shortly to help you complete the next step."}
+        If another person on the order still needs to verify, open the order
+        from your Eteform account.
       </p>
       <p className="mt-4">
-        <a href={continueHref} className="text-[var(--primary)] underline">
+        <a href="/dashboard" className="text-[var(--primary)] underline">
           Continue
         </a>
       </p>

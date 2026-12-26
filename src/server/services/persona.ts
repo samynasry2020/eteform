@@ -396,13 +396,41 @@ export async function verifyWebhookSignature(opts: {
 export function buildEmbeddedFlowUrl(
   publicOrigin: string,
   inquiryId: string,
-  sessionToken?: string | null,
+  _sessionToken?: string | null,
 ): string {
   const base = publicOrigin.replace(/\/$/, "");
-  const qs = new URLSearchParams();
-  if (sessionToken) qs.set("s", sessionToken);
-  const suffix = qs.toString() ? `?${qs.toString()}` : "";
-  return `${base}/verify/persona/${encodeURIComponent(inquiryId)}${suffix}`;
+  // Session tokens stay off the URL. The verify page resumes the inquiry server-side.
+  return `${base}/verify/persona/${encodeURIComponent(inquiryId)}`;
+}
+
+/** Create a fresh embedded-flow session. The token is returned to the page, never put in a link. */
+export async function resumeInquirySession(inquiryId: string): Promise<string | null> {
+  if (!inquiryId?.startsWith("inq_")) {
+    throw new Error("inquiryId must start with inq_");
+  }
+  const key = await apiKey();
+  const res = await fetch(`${PERSONA_API_BASE}/inquiries/${inquiryId}/resume`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "Persona-Version": PERSONA_API_VERSION,
+      "Key-Inflection": "kebab",
+    },
+    body: JSON.stringify({}),
+  });
+  const json: unknown = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    console.warn("[persona] resume failed", res.status);
+    return null;
+  }
+  const meta =
+    json && typeof json === "object" && "meta" in json
+      ? ((json as { meta?: Record<string, unknown> }).meta ?? null)
+      : null;
+  return meta && typeof meta["session-token"] === "string"
+    ? (meta["session-token"] as string)
+    : null;
 }
 
 /** For unit tests only — reset the memoised secrets file. */

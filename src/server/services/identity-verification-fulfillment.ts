@@ -6,6 +6,7 @@
 
 import type { Prisma } from "@prisma/client";
 import { absoluteUrl } from "@/lib/site";
+import { escapeHtml } from "@/lib/html-helpers";
 import { prisma } from "@/server/db/prisma";
 import { notifyAdmin, sendTransactionalEmail } from "@/server/services/email";
 import { splitPersonName } from "@/server/services/companies-house/person";
@@ -26,6 +27,21 @@ type DirectorRecord = Record<string, unknown>;
 
 function referenceIdFor(orderId: string, directorIndex: number): string {
   return `order:${orderId}:dir:${directorIndex}`;
+}
+
+/** Keep verification links on eteform.com and drop any session token query. */
+function publicVerifyUrl(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  try {
+    const url = new URL(value, "https://eteform.com");
+    if (url.protocol !== "https:") return null;
+    if (url.hostname !== "eteform.com" && url.hostname !== "www.eteform.com") return null;
+    if (!/^\/verify\/persona\/inq_[A-Za-z0-9]+$/.test(url.pathname)) return null;
+    return `https://eteform.com${url.pathname}`;
+  } catch {
+    return null;
+  }
 }
 
 function countryToIso(raw: string | null | undefined): string {
@@ -184,7 +200,7 @@ export async function getOrderIdentityState(orderId: string): Promise<{
   const needed = orderNeedsPersona(order) && order.kycStatus !== "VERIFIED";
   const people = directorList(order).map((director, index) => {
     const status = String(director.persona_status || "") || null;
-    const verifyUrl = String(director.persona_verify_url || "").trim() || null;
+    const verifyUrl = publicVerifyUrl(String(director.persona_verify_url || ""));
     const skipped = hasPersonalCode(director);
     return {
       index,
@@ -223,7 +239,7 @@ export async function fulfillIdentityVerificationAfterPayment(
     .filter(({ director }) => !personDone(director));
   if (pending.length === 0) return null;
 
-  const existing = pending.find(({ director }) => String(director.persona_verify_url || "").trim());
+  const existing = pending.find(({ director }) => publicVerifyUrl(String(director.persona_verify_url || "")));
   const missing = pending.filter(({ director }) => !String(director.persona_inquiry_id || "").trim());
 
   if (missing.length > 0) {
@@ -240,7 +256,7 @@ export async function fulfillIdentityVerificationAfterPayment(
       return existing
         ? {
             inquiryId: String(existing.director.persona_inquiry_id),
-            verifyUrl: String(existing.director.persona_verify_url),
+            verifyUrl: publicVerifyUrl(String(existing.director.persona_verify_url)) || "",
           }
         : null;
     }
@@ -315,19 +331,21 @@ export async function fulfillIdentityVerificationAfterPayment(
 
   const ready = directors
     .map((director, index) => ({ director, index }))
-    .find(({ director }) => !personDone(director) && String(director.persona_verify_url || "").trim());
+    .find(({ director }) => !personDone(director) && publicVerifyUrl(String(director.persona_verify_url || "")));
   if (!ready) return null;
 
-  const verifyUrl = String(ready.director.persona_verify_url);
+  const verifyUrl = publicVerifyUrl(String(ready.director.persona_verify_url));
+  if (!verifyUrl) return null;
   const inquiryId = String(ready.director.persona_inquiry_id);
   const firstCreate = missing.length > 0;
   if (firstCreate) {
     const links = directors
-      .filter((director) => !personDone(director) && director.persona_verify_url)
-      .map(
-        (director) =>
-          `<p style="line-height:1.8;"><strong style="color:#E8D49A;">${String(director.name || "")}</strong><br/><a href="${String(director.persona_verify_url)}" style="color:#E8D49A;word-break:break-all;">${String(director.persona_verify_url)}</a></p>`,
-      )
+      .filter((director) => !personDone(director) && publicVerifyUrl(String(director.persona_verify_url || "")))
+      .map((director) => {
+        const href = publicVerifyUrl(String(director.persona_verify_url || "")) || "";
+        const name = escapeHtml(String(director.name || ""));
+        return `<p style="line-height:1.8;"><strong style="color:#E8D49A;">${name}</strong><br/><a href="${escapeHtml(href)}" style="color:#E8D49A;word-break:break-all;">${escapeHtml(href)}</a></p>`;
+      })
       .join("");
     await prisma.notification.create({
       data: {
@@ -345,9 +363,9 @@ export async function fulfillIdentityVerificationAfterPayment(
       subject: `تحقق الهوية — ${order.orderNumber}`,
       title: "تحقق الهوية",
       htmlBody: `
-        <p style="line-height:1.8;color:#9CA3AF;">مرحباً ${order.clientName}،</p>
+        <p style="line-height:1.8;color:#9CA3AF;">مرحباً ${escapeHtml(order.clientName)}،</p>
         <p style="line-height:1.8;color:#9CA3AF;">
-          تم استلام الدفع لطلب <strong style="color:#E8D49A;">#${order.orderNumber}</strong>.
+          تم استلام الدفع لطلب <strong style="color:#E8D49A;">#${escapeHtml(order.orderNumber)}</strong>.
           الخطوة التالية مباشرة هي تحقق الهوية عبر Persona على موقع Eteform:
         </p>
         ${links}

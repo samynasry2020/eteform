@@ -171,10 +171,12 @@ export default async function RootLayout({
   const isEn = locale === "en";
   let isHome = false;
   let isAdmin = false;
+  let isVerify = false;
   try {
     const pathname = (await headers()).get("x-pathname") ?? "";
     isHome = pathname === "/" || pathname === "/en";
     isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+    isVerify = pathname === "/verify" || pathname.startsWith("/verify/");
   } catch {
     // build / static shell
   }
@@ -207,7 +209,7 @@ export default async function RootLayout({
         {CLARITY_GUARD_INLINE ? (
           <script dangerouslySetInnerHTML={{ __html: CLARITY_GUARD_INLINE }} />
         ) : null}
-        {!isAdmin ? (
+        {!isAdmin && !isVerify ? (
           <>
             {/* GA4 G-TZV3C1VDXR — Google snippet order: library first, then config */}
             <script
@@ -231,12 +233,12 @@ export default async function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="flex min-h-full flex-col antialiased">
-        {!isAdmin ? <GaPageview /> : null}
-        {!isAdmin ? <MetaPageview /> : null}
+        {!isAdmin && !isVerify ? <GaPageview /> : null}
+        {!isAdmin && !isVerify ? <MetaPageview /> : null}
         {/* GTM extras (Conversion Linker, etc.) — pause GA4 tag inside GTM; native GA4 above owns pageviews */}
-        <DeferredGtm />
-        {!isAdmin ? <DeferredMetaSdk /> : null}
-        <DeferredClarity />
+        {!isVerify ? <DeferredGtm /> : null}
+        {!isAdmin && !isVerify ? <DeferredMetaSdk /> : null}
+        {!isVerify ? <DeferredClarity /> : null}
         <DeferredCSS />
         {children}
       </body>
