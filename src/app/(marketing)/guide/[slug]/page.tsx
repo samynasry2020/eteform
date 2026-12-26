@@ -233,6 +233,8 @@ export default async function GuideArticlePage({
       "what-is-a-limited-company": "What is a limited company",
       "file-company-accounts-uk": "File company accounts with Companies House",
       "micro-entity-accounts-uk": "Micro-entity accounts for a UK company",
+      "skilled-worker-visa-uk": "Skilled Worker visa for a UK company",
+      "skilled-worker-visa-uk-guide-for-employers-2026": "تأشيرة Skilled Worker لشركة بريطانية",
       "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
       "uk-company-dissolution": "Strike off a company with form DS01",
       "how-to-change-uk-company-directors-2026": "Add or remove a UK director: AP01 and TM01",
