@@ -1,0 +1,212 @@
+/* HOME-AR-001 (11 Dec 2026): Arabic home page redesign (owner text + illustrations). All selectors scoped under .hm26. */
+.hm26 { color: var(--eteform-ink, #0f172a); }
+.hm26-hero {
+  border-bottom: 1px solid var(--eteform-border-strong, #CBD5E1);
+  background:
+    radial-gradient(ellipse 70% 80% at 15% 0%, rgba(184, 146, 74, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--eteform-band, #EEF2F7) 0%, var(--eteform-page, #F8F9FC) 60%, #ffffff 100%);
+}
+.hm26-hero-inner { margin-inline: auto; max-width: 74rem; padding: 2.75rem 1.5rem 3rem; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 1000px) { .hm26-hero-inner { grid-template-columns: 1.05fr 1fr; gap: 2.5rem; } }
+.hm26-brand { margin: 0; font-weight: 800; color: var(--eteform-gold, #b8924a); font-size: 0.98rem; }
+.hm26-overline { display: inline-block; margin: 0.6rem 0 0; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid rgba(184, 146, 74, 0.4); background: rgba(184, 146, 74, 0.08); font-size: 0.86rem; font-weight: 700; color: #6b5527; }
+.hm26-title { margin: 0.9rem 0 0; font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 800; line-height: 1.35; }
+.hm26-tagline { margin: 0.8rem 0 0; font-weight: 800; font-size: 1.15rem; color: var(--eteform-gold, #b8924a); }
+.hm26-p { margin: 0.85rem 0 0; color: var(--eteform-muted, #475569); font-size: 1.02rem; line-height: 1.95; }
+.hm26-note { font-size: 0.93rem; font-style: italic; }
+.hm26-list { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem 1.5rem; }
+@media (min-width: 760px) { .hm26-hero .hm26-list, .hm26-section > .hm26-inner > .hm26-list { grid-template-columns: 1fr 1fr; } }
+.hm26-list li { position: relative; padding-inline-start: 1.5rem; line-height: 1.8; }
+.hm26-list li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; font-weight: 800; color: var(--eteform-gold, #b8924a); }
+.hm26-pricebox { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 0.9rem; background: #fff; border: 1px solid var(--eteform-border-strong, #CBD5E1); border-inline-start: 4px solid var(--eteform-gold, #b8924a); }
+.hm26-pricebox-title { margin: 0; font-weight: 800; font-size: 1.15rem; }
+.hm26-pricebox-note { margin: 0.35rem 0 0; color: var(--eteform-muted, #475569); font-size: 0.95rem; }
+.hm26-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; align-items: center; }
+.hm26-cta { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.hm26-btn { text-decoration: none; }
+.hm26-domain { font-size: 0.85rem; font-weight: 700; color: var(--eteform-gold, #b8924a); text-decoration: none; }
+.hm26-domain:hover { text-decoration: underline; }
+.hm26-figure { margin: 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.45); border: 1px solid var(--eteform-border-strong, #CBD5E1); background: #fff; }
+.hm26-img { display: block; width: 100%; height: auto; }
+.hm26-section { padding: 3rem 0; }
+.hm26-section--muted { background: var(--eteform-band, #EEF2F7); }
+.hm26-inner { margin-inline: auto; max-width: 74rem; padding-inline: 1.5rem; }
+.hm26-head h2 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; line-height: 1.4; }
+.hm26-head h2::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: 0.6rem; border-radius: 3px; background: var(--eteform-gold, #b8924a); }
+.hm26-en { margin: 0.55rem 0 0; font-weight: 700; color: var(--eteform-gold, #b8924a); font-size: 0.95rem; text-align: right; }
+.hm26-split { display: grid; gap: 1.5rem; align-items: center; margin-bottom: 0.5rem; }
+@media (min-width: 960px) { .hm26-split { grid-template-columns: 1.1fr 1fr; gap: 2.25rem; } }
+.hm26-cards { display: grid; gap: 1rem; margin-top: 1.4rem; }
+@media (min-width: 700px) { .hm26-cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .hm26-cards--3 { grid-template-columns: repeat(3, 1fr); } }
+.hm26-card { padding: 1.2rem 1.3rem; border-radius: 0.9rem; background: #fff; border: 1px solid var(--eteform-border-strong, #CBD5E1); border-top: 3px solid var(--eteform-gold, #b8924a); }
+.hm26-card h3 { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.5; text-align: start; }
+.hm26-card h3 a { color: inherit; text-decoration: none; }
+.hm26-card h3 a:hover { color: var(--eteform-gold, #b8924a); text-decoration: underline; }
+.hm26-card-en { margin: 0.25rem 0 0 !important; font-size: 0.85rem !important; font-weight: 700; color: var(--eteform-gold, #b8924a) !important; text-align: right; }
+.hm26-card p { margin: 0.5rem 0 0; color: var(--eteform-muted, #475569); line-height: 1.85; font-size: 0.97rem; }
+.hm26-card-ctas { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hm26-search { background: linear-gradient(135deg, #0f1f3d 0%, #13294f 60%, #1b3566 100%); color: #fff; }
+.hm26-search .hm26-head h2, .hm26-search .hm26-p { color: #fff; }
+.hm26-search .hm26-p { color: rgba(255, 255, 255, 0.86); }
+.hm26-search-inner { max-width: 56rem; }
+.hm26-example { margin: 0.9rem 0 0; font-weight: 700; color: var(--eteform-gold, #d4af6a); }
+.hm26-search-box { margin-top: 1.1rem; }
+.marketing-shell .hm26 .eteform-company-search-head { display: none; }
+.marketing-shell .hm26 .eteform-company-search-form { margin-top: 0; }
+.marketing-shell .hm26 .eteform-company-search__results { position: static; left: auto; right: auto; top: auto; margin-top: 0.85rem; padding: 0.8rem 0.9rem; background: #fff; box-shadow: none; }
+.hm26-trustline { font-weight: 700; }
+.hm26-packages { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 820px) { .hm26-packages { grid-template-columns: 1fr 1fr; } }
+.hm26-package { display: flex; flex-direction: column; padding: 1.6rem 1.5rem; border-radius: 1.1rem; background: #fff; border: 1px solid var(--eteform-border-strong, #CBD5E1); box-shadow: 0 16px 36px -28px rgba(15, 23, 42, 0.5); }
+.hm26-package--accent { border: 2px solid var(--eteform-gold, #b8924a); }
+.hm26-package-name { margin: 0; font-size: 1.5rem; font-weight: 800; text-align: right; }
+.hm26-package-tagline { margin: 0.35rem 0 0; color: var(--eteform-muted, #475569); font-weight: 600; }
+.hm26-package-price { margin: 0.9rem 0 0; font-size: 2.2rem; font-weight: 800; color: var(--eteform-gold, #b8924a); }
+.hm26-package-total { margin: 0.2rem 0 0; font-size: 0.93rem; color: var(--eteform-muted, #475569); }
+.hm26-package-label { margin: 1rem 0 0; font-weight: 800; }
+.hm26-package .hm26-ctas { margin-top: auto; padding-top: 1.25rem; }
+.hm26-idv { margin-top: 1.5rem; padding: 1.3rem 1.4rem; border-radius: 1rem; background: var(--eteform-band, #EEF2F7); border: 1px solid var(--eteform-border-strong, #CBD5E1); }
+.hm26-idv h3 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.hm26-faq { margin-top: 1.4rem; display: grid; gap: 0.7rem; }
+.hm26-faq-item { border-radius: 0.8rem; background: #fff; border: 1px solid var(--eteform-border-strong, #CBD5E1); padding: 0.95rem 1.15rem; }
+.hm26-faq-item summary { cursor: pointer; font-weight: 800; line-height: 1.6; list-style: none; }
+.hm26-faq-item summary::-webkit-details-marker { display: none; }
+.hm26-faq-item summary::after { content: "+"; float: left; font-weight: 800; color: var(--eteform-gold, #b8924a); }
+.hm26-faq-item[open] summary::after { content: "−"; }
+.hm26-faq-item p { margin: 0.7rem 0 0; color: var(--eteform-muted, #475569); line-height: 1.9; }
+.hm26-closing { padding: 2.4rem 1.75rem; border-radius: 1.1rem; text-align: center; color: #fff; background: linear-gradient(135deg, #0f1f3d 0%, #13294f 60%, #1b3566 100%); }
+.hm26-closing h2 { margin: 0; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 800; }
+.hm26-closing .hm26-en { text-align: center; color: var(--eteform-gold, #d4af6a); }
+.hm26-closing .hm26-p { color: rgba(255, 255, 255, 0.86); }
+.hm26-closing .hm26-ctas { justify-content: center; }
+.hm26-closing-price { margin: 1.2rem 0 0; font-size: 1.35rem; font-weight: 800; color: var(--eteform-gold, #d4af6a); }
+.hm26-closing-brand { margin: 1.6rem 0 0; font-weight: 800; letter-spacing: 0.08em; text-align: center; }
+.hm26-closing-slogan { margin: 0.25rem 0 0; color: var(--eteform-gold, #d4af6a); font-weight: 700; text-align: center; }
+.hm26-contact { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.hm26-contact a { display: inline-block; padding: 0.55rem 1.05rem; border-radius: 999px; border: 1px solid var(--eteform-gold, #b8924a); color: #fff; font-weight: 700; text-decoration: none; }
+.hm26-contact a:hover { background: var(--eteform-gold, #b8924a); }
+
+/* HOME-AR-001 v2 (11 Dec 2026): mobile layout fixes found in the headless-Chrome review. */
+@media (max-width: 767px) {
+  .hm26-section { padding: 2.25rem 0; }
+  .hm26-inner, .hm26-hero-inner { padding-inline: 1rem; }
+  .hm26-hero-inner { padding-top: 1.75rem; padding-bottom: 2rem; }
+  .hm26-ctas { flex-direction: column; align-items: stretch; }
+  .hm26-ctas .hm26-cta { width: 100%; align-items: stretch; }
+  .hm26-ctas .hm26-btn, .hm26-card-ctas .hm26-btn { display: block; width: 100%; text-align: center; box-sizing: border-box; }
+  .hm26-card-ctas { flex-direction: column; }
+  .hm26-card-ctas .hm26-cta { width: 100%; align-items: stretch; }
+  .hm26-domain { text-align: center; }
+  .hm26-package { padding: 1.25rem 1.1rem; }
+  .hm26-closing { padding: 1.75rem 1.1rem; }
+  .hm26-contact { flex-direction: column; align-items: stretch; }
+  .hm26-contact a { display: block; text-align: center; width: 100%; box-sizing: border-box; }
+  .hm26-en { text-align: start; }
+  /* name-check box: input on its own full-width row, button full width below (was a squashed one-line field) */
+  .marketing-shell .hm26 .eteform-company-search { padding: 0.9rem; }
+  .marketing-shell .hm26 .eteform-company-search-console { flex-wrap: wrap; padding: 0.5rem; gap: 0.5rem; }
+  .marketing-shell .hm26 .eteform-company-search-console .eteform-company-search-input-wrap { flex: 1 1 calc(100% - 2rem); }
+  .marketing-shell .hm26 .eteform-company-search-console .eteform-company-search-btn { flex: 1 1 100%; width: 100%; }
+}
+
+/* HOME-AR-001 v4 (11 Dec 2026): hero slider, text overlaid on the image, automatic crossfade, no visible controls. */
+.hm26-slider { position: relative; background: #0a142d; color: #fff; border-bottom: 3px solid var(--eteform-gold, #b8924a); overflow: hidden; }
+.hm26-slides { position: relative; display: grid; height: clamp(600px, 82svh, 780px); }
+.hm26-slide { grid-area: 1 / 1; position: relative; display: none; overflow: hidden; }
+.hm26-slide.is-active { display: block; z-index: 2; animation: hm26-fade-in 0.9s ease both; }
+.hm26-slide.is-leaving { display: block; z-index: 1; pointer-events: none; animation: hm26-fade-out 0.9s ease both; }
+@keyframes hm26-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hm26-fade-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .hm26-slide.is-active, .hm26-slide.is-leaving { animation: none; } .hm26-slide.is-leaving { display: none; } }
+.hm26-slide-media { position: absolute; inset: 0; background: #0a142d; }
+.hm26-slide-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-m, 75% 50%); }
+.hm26-slide-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10, 20, 45, 0.94) 0%, rgba(10, 20, 45, 0.9) 45%, rgba(10, 20, 45, 0.35) 100%); }
+.hm26-slide-text { position: absolute; inset-inline: 0; bottom: 0; z-index: 1; padding: 1.25rem 1.1rem 1.75rem; text-align: right; }
+.marketing-shell .hm26 .hm26-slider .hm26-slide-title, .hm26 .hm26-slider .hm26-slide-title { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1.4; color: #fff !important; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+.hm26-slide-desc { margin: 0.7rem 0 0; font-size: 1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9); }
+.hm26-slide-ctas { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.15rem; }
+.hm26-sbtn { display: block; box-sizing: border-box; width: 100%; padding: 0.8rem 1.25rem; border-radius: 0.7rem; text-align: center; font-weight: 800; font-size: 1rem; line-height: 1.4; text-decoration: none; border: 2px solid var(--eteform-gold, #b8924a); }
+.hm26-sbtn--primary { background: var(--eteform-gold, #b8924a); color: #0a142d; }
+.hm26-sbtn--primary:hover { background: #cfa85c; border-color: #cfa85c; }
+.hm26-sbtn--ghost { background: rgba(10, 20, 45, 0.35); color: #fff; border-color: #fff; }
+.hm26-sbtn--ghost:hover { background: rgba(255, 255, 255, 0.16); }
+.hm26-sbtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (min-width: 769px) {
+  .hm26-slides { height: min(78vh, 680px); min-height: 520px; }
+  .hm26-slide-media img { object-position: var(--pos-d, 70% 40%); }
+  .hm26-slide-shade { background: linear-gradient(to right, rgba(10, 20, 45, 0.9) 0%, rgba(10, 20, 45, 0.82) 36%, rgba(10, 20, 45, 0.45) 50%, transparent 62%); }
+  .hm26-slide-text { inset-inline: auto; left: clamp(1.5rem, 4vw, 4rem); top: 0; bottom: 0; width: min(520px, 42vw); max-width: 520px; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+  .marketing-shell .hm26 .hm26-slider .hm26-slide-title, .hm26 .hm26-slider .hm26-slide-title { font-size: clamp(2rem, 3vw, 2.7rem); }
+  .hm26-slide-desc { font-size: 1.05rem; }
+  .hm26-slide-ctas { flex-direction: row; flex-wrap: wrap; }
+  .hm26-sbtn { width: auto; min-width: 10.5rem; }
+}
+
+/* HOME-AR-001 v4 (11 Dec 2026): palette + readability pass. Navy headings on light, white on dark, dark gold ink for gold text on light backgrounds (the brand gold is only ~2.2:1 there), bright gold only on navy. */
+.hm26 { --hm26-gold-ink: #7a5a12; --hm26-gold-light: #e3c56f; word-spacing: 0.14em; }
+.hm26-brand, .hm26-tagline, .hm26-domain, .hm26-en, .hm26-package-price { color: var(--hm26-gold-ink); }
+.hm26-card-en { color: var(--hm26-gold-ink) !important; }
+.hm26-list li::before, .hm26-faq-item summary::after { color: var(--hm26-gold-ink); }
+.hm26-card h3 a:hover { color: var(--hm26-gold-ink); }
+.hm26-search .hm26-en, .hm26-example, .hm26-closing .hm26-en, .hm26-closing-price, .hm26-closing-slogan { color: var(--hm26-gold-light); }
+.marketing-shell .hm26 .hm26-search .hm26-head h2, .marketing-shell .hm26 .hm26-closing h2, .hm26 .hm26-closing h2 { color: #fff; }
+.hm26-closing-brand { color: #fff; }
+.hm26-closing .hm26-p { max-width: 40rem; margin-inline: auto; }
+@media (min-width: 900px) {
+  .hm26-inner > .hm26-p, .hm26-inner > .hm26-head + .hm26-p { max-width: 40rem; }
+}
+
+/* HOME-AR-001 v5 (11 Dec 2026): intro section layout (Samy 10:47 PM). Layout only, text and order unchanged. */
+.hm26-trust { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; }
+.hm26-chip { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; border: 1px solid rgba(184, 146, 74, 0.45); background: rgba(184, 146, 74, 0.09); font-size: 0.82rem; font-weight: 700; line-height: 1.55; color: #5c4410; }
+.hm26-trust .hm26-sep { display: none; }
+.hm26-hero .hm26-list li::before { line-height: inherit; }
+.hm26-hero .hm26-list li { padding-inline-start: 1.65rem; }
+.hm26-hero .hm26-figure .hm26-img { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+/* below 1024: one column; the illustration follows the heading block (brand, chips, title, tagline), before the long paragraphs */
+@media (max-width: 1023px) {
+  .hm26-hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hm26-hero-text { display: contents; }
+  .hm26-hero-text > .hm26-brand, .hm26-hero-text > .hm26-trust, .hm26-hero-text > .hm26-title, .hm26-hero-text > .hm26-tagline { order: 1; }
+  .hm26-hero-inner > .hm26-figure { order: 2; margin: 1.25rem 0 0.25rem; }
+  .hm26-hero-text > .hm26-p, .hm26-hero-text > .hm26-list, .hm26-hero-text > .hm26-pricebox, .hm26-hero-text > .hm26-ctas { order: 3; }
+}
+@media (min-width: 700px) and (max-width: 1023px) { .hm26-hero-inner { max-width: 46rem; } }
+@media (min-width: 768px) {
+  .hm26-hero .hm26-ctas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; align-items: stretch; }
+  .hm26-hero .hm26-cta { display: flex; flex-direction: column; align-items: stretch; }
+  .hm26-hero .hm26-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 3rem; box-sizing: border-box; text-align: center; padding-inline: 0.5rem; font-size: 0.94rem; }
+}
+@media (min-width: 1024px) {
+  .hm26-hero-inner { grid-template-columns: 11fr 9fr; gap: 2.5rem; align-items: start; }
+  .hm26-hero-inner > .hm26-figure { align-self: start; position: sticky; top: 6.5rem; }
+  .hm26-hero .hm26-figure .hm26-img { aspect-ratio: 10 / 11; object-position: 58% 50%; }
+}
+
+/* HOME-AR-001 v6 (11 Dec 2026): name-check section layout (Samy 11:44 PM). Layout only; text, order and the checker component are untouched. */
+.hm26-search-inner { max-width: 50rem; }
+.hm26-search .hm26-head + .hm26-p { margin-top: 1rem; font-size: 1.2rem; font-weight: 700; line-height: 1.7; color: #fff; }
+.hm26-search .hm26-example { display: table; margin: 1rem 0 0; padding: 0.3rem 1.1rem; border: 1px solid rgba(227, 197, 111, 0.5); border-radius: 999px; background: rgba(227, 197, 111, 0.08); unicode-bidi: isolate; }
+.hm26-search .hm26-search-box { margin: 1.4rem auto 0; max-width: 44rem; }
+.marketing-shell .hm26 .eteform-company-search--hero { padding: 1.25rem 1.35rem; }
+.marketing-shell .hm26 .eteform-company-search-console { min-height: 3.5rem; }
+.marketing-shell .hm26 .eteform-company-search-console .eteform-company-search-btn { min-height: 2.75rem; min-width: 9.5rem; font-size: 0.95rem; }
+.marketing-shell .hm26 .eteform-company-search-note { margin-top: 1rem; font-size: 0.9rem; line-height: 1.9; color: #334155; }
+.marketing-shell .hm26 .eteform-company-search-trust { margin-top: 1rem; }
+.marketing-shell .hm26 .eteform-ch-available { color: #6b5210; }
+.marketing-shell .hm26 .hm26-search .eteform-company-search-btn.btn-gold:hover, .marketing-shell .hm26 .hm26-search .eteform-company-search-btn.btn-gold:focus-visible { background: #7a5a12 !important; color: #fff !important; }
+.hm26-search .hm26-trustline { margin-top: 1.4rem; color: #fff; }
+.hm26-search .hm26-note { margin-top: 0.5rem; font-style: normal; font-size: 0.93rem; color: rgba(255, 255, 255, 0.84); }
+@media (min-width: 768px) {
+  .hm26-search .hm26-head { text-align: center; }
+  .hm26-search .hm26-head h2::after { margin-inline: auto; }
+  .hm26-search .hm26-en { text-align: center; }
+  .hm26-search .hm26-search-inner > .hm26-p { max-width: 40rem; margin-inline: auto; text-align: center; }
+  .hm26-search .hm26-example { margin-inline: auto; }
+  .marketing-shell .hm26 .eteform-company-search-trust { justify-content: center; }
+}
+@media (max-width: 539px) {
+  .marketing-shell .hm26 .eteform-company-search-console .eteform-company-search-btn { min-width: 0; }
+}
+.hm26-section { scroll-margin-top: 5rem; }

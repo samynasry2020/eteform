@@ -80,18 +80,18 @@ export type HomeFinalCopy = {
 };
 
 /** ISO date (YYYY-MM-DD) of the last real homepage content change (copy or hero); drives sitemap <lastmod>. */
-export const HOME_CONTENT_UPDATED = "2026-12-16";
+export const HOME_CONTENT_UPDATED = "2026-12-25";
 
 export const HOME_FINAL_EN: HomeFinalCopy = {
-  "badge": "UK company formation & international business services",
-  "h1": "UK limited company and international business services",
-  "lead": "Own a UK company without travelling to the UK. You do not need to live there.\nETEFORM forms a Limited company at Companies House. You get a London registered office and the official formation documents.\nThis works for a first business, an online store, or a company you run from home. Support is in Arabic and English.",
-  "heroPriceStrip": "Formation packages from £450\nService fees, plus £100 Companies House registration fee.",
-  "heroTrustLine": "UK company registered since 2015 | Electronic process | Clear pricing",
+  "badge": "UK company and business services",
+  "h1": "UK company and business services for founders abroad",
+  "lead": "ETEFORM.COM LTD is a UK company, registered at Companies House since 2015 under number 09613257. It is an approved Authorised Corporate Service Provider.\nThis page is the starting point. Use it to choose formation, identity verification, a London address, trademarks, document legalisation, translation, or support for a company you already have.\nThe filing steps for a new company are on the formation page. Support is in Arabic and English.",
+  "heroPriceStrip": "Formation packages from £450\nService fees, plus the £100 Companies House registration fee.",
+  "heroTrustLine": "Companies House 09613257 | Approved ACSP | Arabic and English",
   "heroButtons": [
-    "UK company formation",
-    "Talk to a formation advisor",
-    "Explore formation packages"
+    "Open the formation page",
+    "Talk to the team",
+    "Compare packages"
   ],
   "searchKicker": "Official UK register",
   "searchLabel": "Check your UK company name before you order",
@@ -99,11 +99,11 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
   "searchCta": "Check the name",
   "searchNote": "This result is indicative. The final decision comes when the incorporation is filed. So we can follow up, send us your email, your preferred language (Arabic or English) and when you need the company, on WhatsApp or at start@eteform.com.",
   "heroTicks": [
-    "Fully remote formation for eligible cases",
-    "Up to 100% foreign ownership",
-    "London registered office for the first year",
-    "Identity verification: £30 per person Standard or £60 per person Express (separate)",
-    "Certificate of incorporation and official documents",
+    "Directors do not have to live in the UK",
+    "A UK registered office is required",
+    "London registered office for the first year on formation packages",
+    "Identity verification: £30 Standard or £60 Express per person, charged separately",
+    "Online Companies House registration fee: £100",
     "Support in Arabic and English"
   ],
   "accKicker": "Trust and transparency",
@@ -549,19 +549,19 @@ export const HOME_FINAL_EN: HomeFinalCopy = {
       "href": "/en/contact"
     }
   ],
-  "finalTitle": "Your global business starts with a UK company",
-  "finalLead": "You can start a UK company from the country where you live. ETEFORM helps with formation, addresses, advice, and admin.\nThis works for an online store, an app business, or a new investment.\nCheck the company name, pick a package, and start the order.",
-  "finalNote": "Remote formation · London address · Arabic and English support",
-  "finalPrimary": "Start your UK company formation now",
-  "finalWhatsapp": "Talk to a business advisor",
-  "seoTitle": "ETEFORM | UK limited company and international business services",
-  "metaDescription": "Form a UK Ltd from abroad from £450 + £100 Companies House fee. London registered office, official documents, Arabic and English support — start online without travel."
+  "finalTitle": "Choose the service, then open its page",
+  "finalLead": "If you need a new company, start on the formation page.\nIf the company already exists, choose identity verification, an address, a filing, or another service from this page.\nAsk on WhatsApp if you are not sure which page matches your case.",
+  "finalNote": "Companies House 09613257 · Approved ACSP · Arabic and English",
+  "finalPrimary": "Start an order",
+  "finalWhatsapp": "Ask on WhatsApp",
+  "seoTitle": "ETEFORM | UK company and business services for founders abroad",
+  "metaDescription": "ETEFORM.COM LTD is an approved ACSP. Choose UK company formation, identity verification, a London address, trademarks, apostille, or translation. Formation packages from £450 plus the £100 Companies House fee."
 };
 
 export const HOME_FINAL_AR: HomeFinalCopy = {
-  "badge": "تأسيس الشركات البريطانية وخدمات الأعمال الدولية",
-  "h1": "شركة بريطانية وخدمات الأعمال الدولية",
-  "lead": "امتلك شركتك البريطانية وابدأ أعمالك العالمية دون الحاجة إلى السفر أو الإقامة في المملكة المتحدة.\nتساعدك ETEFORM على تأسيس شركة Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن، ومستندات تأسيس رسمية، وخدمات متكاملة تناسب احتياجات رواد الأعمال والمستثمرين وأصحاب المشاريع الرقمية.\nسواء كنت تبدأ مشروعك الأول، أو تدير متجراً إلكترونياً، أو تخطط لتوسيع أعمالك خارج حدود بلدك، يمكنك تأسيس شركتك البريطانية وإدارة أعمالك من مكان إقامتك، مع دعم احترافي باللغة العربية والإنجليزية.",
+  "badge": "خدمات الشركات والأعمال البريطانية",
+  "h1": "خدمات الشركات والأعمال البريطانية للمقيمين خارج بريطانيا",
+  "lead": "ETEFORM.COM LTD شركة بريطانية مسجّلة لدى Companies House منذ 2015 برقم 09613257، وهي مزود ACSP معتمد.\nهذه الصفحة نقطة البداية. منها تختار التأسيس، أو التحقق من الهوية، أو عنواناً في لندن، أو العلامة التجارية، أو توثيق المستندات، أو الترجمة، أو خدمة لشركة قائمة.\nخطوات تقديم طلب شركة جديدة موجودة في صفحة التأسيس. الدعم بالعربية والإنجليزية.",
   "heroPriceStrip": "باقات تأسيس الشركات تبدأ من £450\nأتعاب الخدمة، بالإضافة إلى £100 رسوم التسجيل الحكومية.",
   "heroTrustLine": "شركة بريطانية مسجّلة منذ 2015 | إجراءات إلكترونية | أسعار واضحة",
   "heroButtons": [
@@ -1030,8 +1030,8 @@ export const HOME_FINAL_AR: HomeFinalCopy = {
   "finalNote": "تأسيس عن بُعد · عنوان في لندن · دعم بالعربية والإنجليزية",
   "finalPrimary": "ابدأ تأسيس شركتك البريطانية الآن",
   "finalWhatsapp": "تحدث مع مستشار أعمال",
-  "seoTitle": "ETEFORM | شركة بريطانية وخدمات الأعمال الدولية",
-  "metaDescription": "أسّس شركة بريطانية عن بعد من £450 + £100 رسوم Companies House. عنوان مسجّل في لندن، مستندات رسمية، ودعم بالعربية — ابدأ إلكترونياً دون سفر."
+  "seoTitle": "ETEFORM | خدمات الشركات والأعمال البريطانية للمقيمين خارج بريطانيا",
+  "metaDescription": "ETEFORM.COM LTD مزود ACSP معتمد. اختر تأسيس الشركة، أو التحقق من الهوية، أو العنوان في لندن، أو العلامة التجارية، أو الأبوستيل، أو الترجمة. باقات التأسيس من £450 إضافة إلى رسوم Companies House البالغة £100."
 };
 
 export function getHomeFinalCopy(locale: string): HomeFinalCopy {

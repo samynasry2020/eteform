@@ -11,10 +11,10 @@ export type HeroSlide = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "core",
-    title: "شركة بريطانية وخدمات الأعمال الدولية",
-    desc: "تأسيس الشركات البريطانية لغير المقيمين، مع التحقق من الهوية والعناوين المسجّلة وخدمات الأعمال الدولية.",
+    title: "خدمات الشركات والأعمال البريطانية للمقيمين خارج بريطانيا",
+    desc: "ETEFORM.COM LTD مزود ACSP معتمد. من هذه الصفحة تختار الخدمة، ثم تفتح صفحتها للمستندات والخطوات والسعر.",
     ctas: [
-      { label: "تأسيس شركة في بريطانيا", href: "/uk-company-formation" },
+      { label: "افتح صفحة التأسيس", href: "/uk-company-formation" },
       { label: "قارن الباقات", href: "/packages" },
     ],
     img: {
@@ -26,11 +26,11 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "non-residents",
-    title: "تأسيس شركة في بريطانيا",
-    desc: "لا تحتاج إلى الإقامة في المملكة المتحدة لتأسيس شركتك. نساعدك على التسجيل وإتمام الإجراءات عن بُعد بخطوات واضحة واحترافية.",
+    title: "للمقيمين خارج المملكة المتحدة",
+    desc: "المدير لا يشترط أن يقيم في بريطانيا. الشركة تحتاج عنواناً مسجّلاً داخل المملكة المتحدة. خطوات التسجيل في صفحة التأسيس.",
     ctas: [
-      { label: "تأسيس شركة في بريطانيا", href: "/uk-company-formation" },
-      { label: "تأسيس من الخارج", href: "/uk-company-formation" },
+      { label: "افتح صفحة التأسيس", href: "/uk-company-formation" },
+      { label: "متطلبات المدير", href: "/uk-company-formation" },
     ],
     img: {
       base: "/generated/home-ar/slide-2-global-team",

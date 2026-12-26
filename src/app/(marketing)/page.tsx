@@ -4,50 +4,24 @@ import Link from "next/link";
 import {
   JsonLdScript,
   faqJsonLd,
-  serviceJsonLd,
   webpageJsonLd,
 } from "@/components/seo/json-ld";
 import { CompanyNameSearch } from "@/components/marketing/company-name-search";
 import { HeroSlideshow } from "@/components/marketing/hero-slideshow";
-import { HomeCountryServices } from "@/components/marketing/home-country-services";
-import { HomeFaqAccordion } from "@/components/marketing/home-faq-accordion";
 import { HomeFinalCta } from "@/components/marketing/home-final-cta";
-import { HomeStepsSection } from "@/components/marketing/home-steps-section";
-import { HomeTrustScope } from "@/components/marketing/home-trust-scope";
-import { HomeIdvHighlight } from "@/components/marketing/home-idv-highlight";
-import { HomeFromCountry } from "@/components/marketing/home-from-country";
 import { AccreditationsStrip } from "@/components/marketing/accreditations-strip";
-import {
-  HomeAccountingTaxSection,
-  HomeBusinessAccountsSection,
-  HomeCorporateServicesSection,
-  HomeIncorporationDocumentsSection,
-  HomeIndustrySection,
-  HomeInternationalSection,
-  HomeKnowledgeCenterSection,
-  HomeLondonAddressSection,
-  HomeNonResidentSection,
-  HomePostIncorporationSection,
-  HomeRequiredDocumentsSection,
-  HomeRequirementsSection,
-  HomeReviewsSection,
-  HomeWhyEteformSection,
-} from "@/components/marketing/home-commercial/sections";
 import { getHomeContent } from "@/lib/content";
-import { getHomeCountrySections } from "@/lib/home-country-services";
 import { getRequestLocale, getUiLang, withLocalePrefix } from "@/lib/i18n";
 import { getShellCopy } from "@/lib/ui-lang";
-import { linkifyMarkdownAndPaths } from "@/lib/linkify-internal-paths";
 import { pageSocialMeta } from "@/lib/seo";
 import { getHomeFinalCopy, HOME_CONTENT_UPDATED } from "@/lib/home-final-copy";
 import { whatsappHref } from "@/lib/site";
 import { organizationRef } from "@/components/seo/json-ld";
 import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
-import {
-  HEAD_TERM_HERO_ANSWER,
-  HEAD_TERM_HERO_ANSWER_ENABLED,
-  HEAD_TERM_HOME_SECTIONS,
-} from "@/lib/head-term-cw-copy-2026-11-25";
+import { applyVisEnMeta } from "@/lib/vis-en";
+import "@/styles/pages/home-ar-2026.css";
+import { HomeAr2026Page } from "@/components/site/home-ar-2026";
+import { homeAr2026 } from "@/lib/home-ar-2026-content";
 
 /**
  * Wrap "£450"-style amounts in an LTR bidi isolate so Arabic (RTL) text shows
@@ -71,13 +45,45 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+const HOME_FAQS_EN = [
+  {
+    question: "What does this page help me choose?",
+    answer:
+      "It is the ETEFORM services hub. Use it to reach formation, identity verification, a London registered office, trademarks, apostille, certified translation, and services for a company that already exists. Each service page explains its own documents, steps, and price.",
+  },
+  {
+    question: "Do I have to live in the UK to be a director?",
+    answer:
+      "No. GOV.UK says directors do not have to live in the UK. The company must have a UK registered office address. Source: GOV.UK, directors and their duties, checked 25 December 2026.",
+  },
+  {
+    question: "How much does formation cost with ETEFORM?",
+    answer:
+      "The Essential package is £450 and the Complete package is £850. Those amounts are service fees. Companies House charges £100 to register a company online. Identity verification is separate: £30 per person for Standard, or £60 per person for Express. The packages page lists what each package includes.",
+  },
+  {
+    question: "How long does online registration take?",
+    answer:
+      "GOV.UK says a company is usually registered within 24 hours when you use the online service. The full time still depends on the name, the documents, and the identity check. A postal application costs £124 and takes 8 to 10 days.",
+  },
+  {
+    question: "Does registering a company give me the right to live or work in the UK?",
+    answer:
+      "No. A Companies House registration creates the company. It does not grant a visa, residence, or the right to work in the UK.",
+  },
+  {
+    question: "Is ETEFORM an approved ACSP?",
+    answer:
+      "Yes. ETEFORM.COM LTD is an approved Authorised Corporate Service Provider. The company number is 09613257. You can look the company up on the Companies House register.",
+  },
+];
+
 async function generateMetadataPreCrawl8({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const locale = await getRequestLocale(searchParams);
   const c = getHomeContent(locale);
   const title = c.seoTitle;
-  // Item I: exact meta description from drafts/formation-ar/meta.final.md.
   const description = getHomeFinalCopy(locale).metaDescription;
   return {
     title: { absolute: title },
@@ -102,12 +108,6 @@ async function generateMetadataPreCrawl8({
   };
 }
 
-/**
- * SEO #5: Next.js metadata always strips the trailing slash from a root URL
- * (https://eteform.com/ -> https://eteform.com), so the homepage canonical,
- * hreflang, and og:url are rendered as <link>/<meta> tags (React hoists them
- * into <head>) instead of through `alternates` / openGraph.url.
- */
 function homeSocialMetaWithoutAlternates(
   title: string,
   description: string,
@@ -120,8 +120,6 @@ function homeSocialMetaWithoutAlternates(
     locale,
   });
   void _alternates;
-  // Drop openGraph.url — Next strips the homepage trailing slash and that
-  // mismatches the manual canonical. HomeCanonicalLinks emits og:url.
   if (openGraph && typeof openGraph === "object") {
     const { url: _ogUrl, ...ogRest } = openGraph as Record<string, unknown>;
     void _ogUrl;
@@ -151,8 +149,6 @@ export default async function HomePage({ searchParams }: PageProps) {
   const uiLang = await getUiLang();
   const shell = getShellCopy(uiLang);
   const base = getHomeContent(locale);
-  // Keep hero H1/lead on the page locale (AR/EN). UI-lang shell only
-  // overlays chrome CTAs — never swap Spanish/French H1 onto Arabic copy.
   const c = shell
     ? {
         ...base,
@@ -160,52 +156,50 @@ export default async function HomePage({ searchParams }: PageProps) {
         ctaSecondary: shell.ctaPackages,
       }
     : base;
-  const countrySections = getHomeCountrySections(locale);
   const isEn = locale === "en";
   const L = (path: string) => withLocalePrefix(path, locale);
   const f = getHomeFinalCopy(locale);
-  const homeUrl = isEn ? "https://eteform.com/en" : "https://eteform.com/";
-  // Head-term CW copy (P1-A01/E01, P1-A02/E02).
-  const heroAnswer = HEAD_TERM_HERO_ANSWER[isEn ? "en" : "ar"];
-  // Non-resident head-term folded into HomeNonResidentSection to avoid duplication.
-  const headTermSections = HEAD_TERM_HOME_SECTIONS[isEn ? "en" : "ar"].filter(
-    (s) => s.id !== "home-nonresident",
-  );
+
+  if (!isEn) {
+    return (
+      <>
+        <HomeCanonicalLinks locale="ar" />
+        <JsonLdScript
+          data={[
+            webpageJsonLd({
+              url: "/",
+              name: homeAr2026.meta.title,
+              description: homeAr2026.meta.description,
+              dateModified: HOME_CONTENT_UPDATED,
+              locale: "ar",
+              speakableCssSelectors: [".hm26-slide-title", ".hm26-title"],
+            }),
+            {
+              ...faqJsonLd(homeAr2026.faq.items.map((item) => ({ question: item.q, answer: item.a }))),
+              publisher: organizationRef(),
+            },
+          ]}
+        />
+        <HomeAr2026Page />
+      </>
+    );
+  }
 
   return (
     <main>
-      <HomeCanonicalLinks locale={locale === "en" ? "en" : "ar"} />
+      <HomeCanonicalLinks locale="en" />
       <JsonLdScript
         data={[
           webpageJsonLd({
-            url: isEn ? "/en" : "/",
+            url: "/en",
             name: f.seoTitle || c.h1,
             description: f.metaDescription,
             dateModified: HOME_CONTENT_UPDATED,
-            locale: isEn ? "en" : "ar",
-            speakableCssSelectors: [
-              ".eteform-hero-answer",
-              ".eteform-home-faq-q",
-              ".eteform-home-faq-a",
-            ],
+            locale: "en",
+            speakableCssSelectors: [".eteform-hero h1"],
           }),
-          ...countrySections.slice(0, 5).map((section) =>
-            serviceJsonLd({
-              name: section.title,
-              description: section.lead,
-              url: L(section.ctaHref),
-            }),
-          ),
           {
-            ...faqJsonLd(
-              f.faqs.map((item) => ({
-                question: item.question,
-                answer: item.answer.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1"),
-              })),
-            ),
-            "@id": `${isEn ? homeUrl : "https://eteform.com/"}#faq`,
-            url: homeUrl,
-            inLanguage: locale,
+            ...faqJsonLd(HOME_FAQS_EN),
             publisher: organizationRef(),
           },
         ]}
@@ -220,18 +214,6 @@ export default async function HomePage({ searchParams }: PageProps) {
               <Link href={L("/acsp")}>{c.badge}</Link>
             </p>
             <h1 className="font-extrabold tracking-tight">{isolateGbp(c.h1)}</h1>
-            {HEAD_TERM_HERO_ANSWER_ENABLED ? (
-              <>
-                <p className="eteform-hero-answer">
-                  <strong>{heroAnswer.strong}</strong>{" "}
-                  {linkifyMarkdownAndPaths(heroAnswer.rest, locale)}
-                </p>
-                <p className="eteform-hero-answer-link">
-                  {linkifyMarkdownAndPaths(heroAnswer.link, locale)}
-                </p>
-                <p className="eteform-hero-legal">{f.heroTrustLine}</p>
-              </>
-            ) : null}
             <div className="eteform-hero-lead">
               {c.lead
                 .split(/\n+/)
@@ -243,7 +225,7 @@ export default async function HomePage({ searchParams }: PageProps) {
                   </p>
                 ))}
             </div>
-            <ul className="eteform-hero-price-strip" aria-label={isEn ? "Fees" : "تفاصيل الرسوم"}>
+            <ul className="eteform-hero-price-strip" aria-label="Fees">
               {f.heroPriceStrip
                 .split(/\n+/)
                 .map((line) => line.trim())
@@ -255,11 +237,11 @@ export default async function HomePage({ searchParams }: PageProps) {
                 ))}
             </ul>
             <div className="eteform-hero-ctas">
-              <Link href={L("/order")} className="btn btn-gold">
+              <Link href={L("/uk-company-formation")} className="btn btn-gold">
                 {f.heroButtons[0]}
               </Link>
               <Link href={L("/packages")} className="btn btn-outline-gold">
-                {f.heroButtons[2] || (isEn ? "Explore formation packages" : "استكشف باقات التأسيس")}
+                {f.heroButtons[2]}
               </Link>
               <a
                 href={whatsappHref(undefined, locale, "/")}
@@ -270,9 +252,7 @@ export default async function HomePage({ searchParams }: PageProps) {
                 {f.heroButtons[1]}
               </a>
             </div>
-            {HEAD_TERM_HERO_ANSWER_ENABLED ? null : (
-              <p className="eteform-hero-legal">{f.heroTrustLine}</p>
-            )}
+            <p className="eteform-hero-legal">{f.heroTrustLine}</p>
           </div>
 
           <div className="eteform-hero-search fade-up-delay">
@@ -293,35 +273,89 @@ export default async function HomePage({ searchParams }: PageProps) {
 
       <AccreditationsStrip locale={locale} />
 
-      <section className="eteform-section" aria-labelledby="home-ltd-heading">
+      <section className="eteform-section" aria-labelledby="home-services-heading">
+        <div className="eteform-section-inner">
+          <h2 id="home-services-heading" className="eteform-h2">
+            Choose the service that matches the job
+          </h2>
+          <p className="eteform-lead">
+            Each page below owns one job. Open the page for the documents, the steps, and the price of that service.
+          </p>
+          <div className="eteform-home-feature-grid">
+            {[
+              {
+                href: "/en/uk-company-formation",
+                title: "Register a UK company",
+                body: "Use this page when you need a new company filed at Companies House, including the requirements, documents, and timing.",
+              },
+              {
+                href: "/en/packages",
+                title: "Formation packages",
+                body: "Essential is £450 and Complete is £850. Both are service fees. The £100 Companies House fee is separate.",
+              },
+              {
+                href: "/en/identity-verification",
+                title: "Companies House identity verification",
+                body: "Use this page for the identity check of a director or a person with significant control. Standard is £30 and Express is £60 per person.",
+              },
+              {
+                href: "/en/service/registered-office",
+                title: "Registered office address service",
+                body: "A UK company needs a registered office. This page is the London address service, separate from the formation filing page.",
+              },
+              {
+                href: "/en/uk-trademark-application",
+                title: "UK trademark registration",
+                body: "Use this page to prepare and file a UK trademark. A company name check is not a trademark search.",
+              },
+              {
+                href: "/en/document-legalisation",
+                title: "Apostille and document legalisation",
+                body: "Use this page when a UK document needs an apostille or further legalisation for use outside the UK.",
+              },
+              {
+                href: "/en/certified-translation",
+                title: "Certified translation UK",
+                body: "Use this page for a certified translation of an official or company document for UKVI, a university, or an embassy.",
+              },
+              {
+                href: "/en/uk-business-immigration",
+                title: "UK business setup and work visas",
+                body: "Use this page for Expansion Worker and Skilled Worker support. Forming a company does not grant a visa.",
+              },
+              {
+                href: "/en/services/uk",
+                title: "Services for a company you already have",
+                body: "Addresses, VAT, PAYE, Corporation Tax, confirmation statements, and other filings for an existing UK company.",
+              },
+            ].map((item) => (
+              <article key={item.href} className="eteform-feature">
+                <h3>
+                  <Link href={item.href}>{item.title}</Link>
+                </h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="eteform-section eteform-section--muted" aria-labelledby="home-who-heading">
         <div className="eteform-section-inner eteform-home-prose">
-          <h2 id="home-ltd-heading" className="eteform-h2">
-            {isEn ? "What is a UK Limited company?" : "ما هي الشركة البريطانية Limited؟"}
+          <h2 id="home-who-heading" className="eteform-h2">
+            Who these services are for
           </h2>
           <p className="eteform-lead eteform-home-prose-lead">
-            {isEn
-              ? "A UK private company limited by shares (Ltd) is an independent legal entity registered at Companies House. It can trade, contract, invoice and own assets in its own name. One natural-person director and one shareholder are enough, and UK residency is not required to form the company."
-              : "الشركة البريطانية الخاصة المحدودة بالأسهم، المعروفة باسم UK Limited Company أو Ltd، هي كيان قانوني مستقل يُسجّل لدى Companies House. تستطيع ممارسة الأنشطة المسموح بها وإبرام العقود وإصدار الفواتير وامتلاك الأصول باسمها. ويجوز أن يكون للشركة مدير واحد ومساهم واحد، ولا يُشترط أن يقيم المدير أو المساهم داخل المملكة المتحدة."}
+            The services are for founders and owners who live outside the UK, and for people who already have a UK company and need a later filing or address.
           </p>
           <ul className="eteform-body-checks">
-            {(isEn
-              ? [
-                  "Legal form: Private Limited Company",
-                  "Register: Companies House",
-                  "Foreign ownership: up to 100%",
-                  "Minimum: one natural-person director and one shareholder",
-                  "UK residency: not required to incorporate",
-                  "Registered office: required in the UK jurisdiction of registration",
-                ]
-              : [
-                  "الشكل القانوني: Private Limited Company",
-                  "جهة التسجيل: Companies House",
-                  "الملكية الأجنبية: تصل إلى 100%",
-                  "الحد الأدنى: مدير واحد من الأشخاص الطبيعيين ومساهم واحد",
-                  "الإقامة البريطانية: ليست شرطاً للتأسيس",
-                  "العنوان المسجّل: مطلوب داخل الاختصاص البريطاني",
-                ]
-            ).map((line) => (
+            {[
+              "A director does not have to live in the UK. GOV.UK states this on the directors page, checked 25 December 2026.",
+              "The company still needs a UK registered office address.",
+              "You need at least one director and, for a company limited by shares, at least one shareholder. The same person can hold both roles.",
+              "Directors must keep company records, file a confirmation statement, and file accounts and tax returns.",
+              "A limited company is legally separate from the people who own it. Owners are responsible for business debts only up to the value of their financial investment.",
+            ].map((line) => (
               <li key={line}>
                 <span className="eteform-body-checks__mark" aria-hidden>
                   ✓
@@ -330,182 +364,139 @@ export default async function HomePage({ searchParams }: PageProps) {
               </li>
             ))}
           </ul>
-          <div className="eteform-home-steps-actions">
-            <Link href={L("/order")} className="btn btn-gold">
-              {isEn ? "Start your Limited company" : "ابدأ تأسيس شركتك Limited"}
-            </Link>
-          </div>
+          <p className="eteform-lead">
+            Source:{" "}
+            <a href="https://www.gov.uk/limited-company-formation">GOV.UK limited companies</a>
+            {" "}and{" "}
+            <a href="https://www.gov.uk/limited-company-formation/directors-and-their-duties">directors and their duties</a>
+            , checked 25 December 2026. A longer explanation is on the{" "}
+            <Link href="/en/guide/what-is-a-limited-company">limited company guide</Link>.
+          </p>
         </div>
       </section>
 
-      <HomeCountryServices locale={locale} />
-
-      <section className="eteform-section eteform-section--muted" aria-labelledby="home-cost-heading">
+      <section className="eteform-section" aria-labelledby="home-fees-heading">
         <div className="eteform-section-inner eteform-home-prose">
-          <h2 id="home-cost-heading" className="eteform-h2">
-            {isEn ? "How much does UK company formation cost?" : "كم تكلفة تأسيس شركة في بريطانيا؟"}
+          <h2 id="home-fees-heading" className="eteform-h2">
+            Fees, shown separately
           </h2>
           <p className="eteform-lead eteform-home-prose-lead">
-            {isEn
-              ? "With ETEFORM, eligible base formation starts at £550 — £450 Starter service fees plus £100 Companies House registration. Totals vary by package, the number of people who need identity checks, document type and optional services."
-              : "تبدأ تكلفة تأسيس شركة بريطانية مع ETEFORM من £550 للحالة الأساسية المؤهلة، وتشمل أتعاب باقة البداية البالغة £450 ورسوم تسجيل الشركة لدى Companies House البالغة £100. وتختلف التكلفة الإجمالية حسب الباقة وعدد الأشخاص ومتطلبات التحقق والخدمات الإضافية."}
+            The package price is the ETEFORM service fee. The Companies House fee is a government fee. Identity verification is charged per person.
           </p>
-          <div className="eteform-home-steps-actions">
-            <Link href={L("/uk-company-formation-cost")} className="btn btn-gold">
-              {isEn ? "See formation cost details" : "اطّلع على تفاصيل تكلفة التأسيس"}
-            </Link>
-            <Link href={L("/packages")} className="btn btn-outline-gold">
-              {isEn ? "Compare packages and prices" : "قارن الباقات والأسعار"}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <HomeNonResidentSection locale={locale} />
-
-      <HomeFromCountry locale={locale} uiLang={uiLang} />
-
-      <HomeIndustrySection locale={locale} />
-
-      <section className="eteform-section eteform-section--muted">
-        <div className="eteform-section-inner">
-          <div className="eteform-compare-mint">
-            <div>
-              <h2 className="eteform-compare-mint-title">
-                {(() => {
-                  const sep = isEn ? ". " : "، ";
-                  const cut = f.diyTitle.indexOf(sep);
-                  const first =
-                    cut >= 0 ? f.diyTitle.slice(0, cut + sep.length - 1) : f.diyTitle;
-                  const second = cut >= 0 ? f.diyTitle.slice(cut + sep.length) : "";
-                  return (
-                    <>
-                      <span className="eteform-compare-mint-title-line">{first}</span>
-                      {second ? (
-                        <>
-                          <br />
-                          <mark>{second}</mark>
-                        </>
-                      ) : null}
-                    </>
-                  );
-                })()}
-              </h2>
-              <p className="eteform-lead mt-4">{f.diyLead}</p>
-            </div>
-            <div className="eteform-compare-cards">
-              <article className="eteform-compare-card">
-                <h3>{f.diyLeftTitle}</h3>
-                <ul>
-                  {f.diyLeft.map((line) => (
-                    <li key={line}>
-                      <span className="ico ico-no" aria-hidden>
-                        ×
-                      </span>
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="eteform-compare-card eteform-compare-card--accent">
-                <h3>{f.diyRightTitle}</h3>
-                <ul>
-                  {f.diyRight.map((line) => (
-                    <li key={line}>
-                      <span className="ico ico-yes" aria-hidden>
-                        ✓
-                      </span>
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <HomeTrustScope locale={locale} />
-
-      <HomeIdvHighlight locale={locale} />
-
-      <section className="eteform-section eteform-section--muted">
-        <div className="eteform-section-inner">
-          <header className="eteform-home-prose eteform-home-why-intro">
-            <h2 className="eteform-h2">{c.whyTitle}</h2>
-            <p className="eteform-lead eteform-home-prose-lead">
-              {linkifyMarkdownAndPaths(c.whyLead, locale)}
-            </p>
-          </header>
-          <div className="eteform-home-feature-grid">
-            {c.why.map((item) => (
-              <article key={item.title} className="eteform-feature">
-                <h3>{item.title}</h3>
-                <p>{linkifyMarkdownAndPaths(item.body, locale)}</p>
-              </article>
+          <ul className="eteform-body-checks">
+            {[
+              "Essential package: £450 service fee.",
+              "Complete package: £850 service fee.",
+              "Companies House online registration: £100. GOV.UK says the company is usually registered within 24 hours.",
+              "Postal registration: £124, and GOV.UK says it takes 8 to 10 days.",
+              "Identity verification: £30 per person Standard, or £60 per person Express.",
+            ].map((line) => (
+              <li key={line}>
+                <span className="eteform-body-checks__mark" aria-hidden>
+                  ✓
+                </span>
+                <span>{isolateGbp(line)}</span>
+              </li>
             ))}
+          </ul>
+          <div className="eteform-home-steps-actions">
+            <Link href="/en/uk-company-formation-cost" className="btn btn-gold">
+              See the formation cost breakdown
+            </Link>
+            <Link href="/en/packages" className="btn btn-outline-gold">
+              Compare what each package includes
+            </Link>
           </div>
         </div>
       </section>
 
-      <HomeRequirementsSection locale={locale} />
+      <section className="eteform-section eteform-section--muted" aria-labelledby="home-start-heading">
+        <div className="eteform-section-inner eteform-home-prose">
+          <h2 id="home-start-heading" className="eteform-h2">
+            How to start from this page
+          </h2>
+          <ol className="eteform-body-checks">
+            {[
+              "Check the proposed company name in the search on this page. The result is indicative. Companies House decides the name when the filing is made.",
+              "If you need a new company, open the formation page and read the requirements before you order.",
+              "Choose Essential or Complete on the packages page. Add identity verification for each person who needs the check.",
+              "If the company already exists, skip formation and open the service page for the address, the identity check, or the filing you need.",
+            ].map((line) => (
+              <li key={line}>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <HomeRequiredDocumentsSection locale={locale} />
+      <section className="eteform-section" aria-labelledby="home-limits-heading">
+        <div className="eteform-section-inner eteform-home-prose">
+          <h2 id="home-limits-heading" className="eteform-h2">
+            What registering a company does not do
+          </h2>
+          <p className="eteform-lead eteform-home-prose-lead">
+            Companies House registration creates the company and gives it a company number. It does not grant a UK visa, residence, or the right to work. A work visa, if you need one, depends on the visa route. The business immigration page explains the routes ETEFORM supports.
+          </p>
+          <p className="eteform-lead">
+            After registration, the company may need to pay Corporation Tax on its profits and register for VAT if it meets the requirements. Those duties are explained on the tax and VAT pages.
+          </p>
+        </div>
+      </section>
 
-      {headTermSections.map((s) => (
-        <section key={s.id} id={s.id} className={s.className} aria-labelledby={s.headingId}>
-          <div className="eteform-section-inner eteform-home-prose">
-            <h2 id={s.headingId} className="eteform-h2">
-              {s.title}
-            </h2>
-            <p className="eteform-lead eteform-home-prose-lead">
-              {linkifyMarkdownAndPaths(s.lead, locale)}
-            </p>
-          </div>
-        </section>
-      ))}
-
-      <HomeStepsSection locale={locale} />
-
-      <HomeIncorporationDocumentsSection locale={locale} />
-
-      <HomeLondonAddressSection locale={locale} />
-
-      <HomeBusinessAccountsSection locale={locale} />
-
-      <HomePostIncorporationSection locale={locale} />
-
-      <HomeAccountingTaxSection locale={locale} />
-
-      <HomeCorporateServicesSection locale={locale} />
-
-      <HomeWhyEteformSection locale={locale} />
-
-      <HomeInternationalSection locale={locale} />
-
-      <HomeReviewsSection locale={locale} />
-
-      <HomeKnowledgeCenterSection locale={locale} />
-
-      <HomeFaqAccordion locale={locale} />
+      <section className="eteform-section eteform-section--muted" aria-labelledby="home-faq-heading">
+        <div className="eteform-section-inner eteform-home-prose">
+          <h2 id="home-faq-heading" className="eteform-h2">
+            Questions about this page
+          </h2>
+          {HOME_FAQS_EN.map((item) => (
+            <article key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <HomeFinalCta locale={locale} />
     </main>
   );
 }
 
-// Crawl #8 metadata (19 Nov 2026): exact reviewed title/description, applied only while live OLD still matches.
 async function generateMetadataPreUiLang(
   ...args: Parameters<typeof generateMetadataPreCrawl8>
 ) {
-  // Home emits its canonical <link> manually, so pass both home paths; the OLD guard picks.
   return applyCrawl8Meta(await generateMetadataPreCrawl8(...args), ["/", "/en"]);
 }
 
-// Site UI languages (cookie, /en pages only): translated title/description/og/twitter
-// for visitors with a UI language. Canonical/hreflang unchanged. See src/lib/i18n-ui/metadata.ts.
-export async function generateMetadata(
+async function generateMetadataPreVisEn(
   ...args: Parameters<typeof generateMetadataPreUiLang>
 ): Promise<Metadata> {
   return pilotMetadata(await generateMetadataPreUiLang(...args), "/");
+}
+
+async function generateMetadataPreHomeAr(
+  ...args: Parameters<typeof generateMetadataPreVisEn>
+): Promise<Metadata> {
+  const meta = await generateMetadataPreVisEn(...args);
+  const locale = await getRequestLocale(args[0].searchParams);
+  return applyVisEnMeta(meta, "/en", locale);
+}
+
+export async function generateMetadata(
+  ...args: Parameters<typeof generateMetadataPreHomeAr>
+): Promise<Metadata> {
+  const meta = await generateMetadataPreHomeAr(...args);
+  const locale = await getRequestLocale(args[0].searchParams);
+  if (locale === "en") return meta;
+  const { title, description } = homeAr2026.meta;
+  const og = meta.openGraph && typeof meta.openGraph === "object" ? meta.openGraph : undefined;
+  const tw = meta.twitter && typeof meta.twitter === "object" ? meta.twitter : undefined;
+  return {
+    ...meta,
+    title: { absolute: title },
+    description,
+    ...(og ? { openGraph: { ...og, title, description } } : {}),
+    ...(tw ? { twitter: { ...tw, title, description } } : {}),
+  };
 }
