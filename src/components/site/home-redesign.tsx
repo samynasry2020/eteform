@@ -248,29 +248,39 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
       </section>
 
       <section className="hr-section hr-company" aria-labelledby="company-heading">
-        <h2 id="company-heading">{copy.companyTitle}</h2>
-        <p>{copy.companyBody}</p>
-        <p>
-          <strong>{copy.companyNumberLabel}</strong> <span dir="ltr">{copy.companyNumber}</span>
-        </p>
-        <p>
-          <strong>{copy.companyAddressLabel}</strong> <span dir="ltr">{copy.companyAddress}</span>
-        </p>
-        <p>{copy.companyNote}</p>
-        <div className="hr-actions">
-          <a
-            className="hr-btn"
-            href="https://find-and-update.company-information.service.gov.uk/company/09613257"
-            rel="noopener noreferrer"
-          >
-            {copy.companyRegister}
-          </a>
-          <a className="hr-btn" href={L("/about")}>
-            {copy.companyAbout}
-          </a>
-          <a href={L("/acsp")}>{locale === "en" ? "Company register and ACSP" : "سجل الشركة وACSP"}</a>
-          <a href={L("/why-eteform")}>{locale === "en" ? "Why Eteform" : "لماذا Eteform"}</a>
+        <div className="hr-company-copy">
+          <h2 id="company-heading">{copy.companyTitle}</h2>
+          <p>{copy.companyBody}</p>
+          <p>{copy.companyNote}</p>
+          <div className="hr-actions">
+            <a
+              className="hr-btn hr-btn-primary"
+              href="https://find-and-update.company-information.service.gov.uk/company/09613257"
+              rel="noopener noreferrer"
+            >
+              {copy.companyRegister}
+            </a>
+            <a className="hr-btn" href={L("/about")}>
+              {copy.companyAbout}
+            </a>
+            <a className="hr-btn" href={L("/acsp")}>
+              {locale === "en" ? "Company register and ACSP" : "سجل الشركة وACSP"}
+            </a>
+            <a className="hr-btn" href={L("/why-eteform")}>
+              {locale === "en" ? "Why Eteform" : "لماذا Eteform"}
+            </a>
+          </div>
         </div>
+        <dl className="hr-company-facts">
+          <div>
+            <dt>{copy.companyNumberLabel}</dt>
+            <dd dir="ltr">{copy.companyNumber}</dd>
+          </div>
+          <div>
+            <dt>{copy.companyAddressLabel}</dt>
+            <dd dir="ltr">{copy.companyAddress}</dd>
+          </div>
+        </dl>
       </section>
 
       <section className="hr-section" aria-labelledby="tools-heading">

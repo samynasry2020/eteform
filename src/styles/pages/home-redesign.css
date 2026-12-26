@@ -254,7 +254,51 @@
   color: #fff;
 }
 .hr-company {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 28px;
+  align-items: start;
   background: #fff;
+  padding: 28px;
+}
+.hr-company-copy h2 {
+  margin-bottom: 12px;
+}
+.hr-company-copy p {
+  margin: 0 0 12px;
+}
+.hr-company-facts {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.hr-company-facts div {
+  background: #f6f4ef;
+  border: 1px solid #e4e0d8;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.hr-company-facts dt {
+  color: #3d4b5c;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.hr-company-facts dd {
+  margin: 0;
+  color: #0b1f3a;
+  font-weight: 800;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hr-company .hr-actions {
+  margin-top: 8px;
+}
+.hr-company .hr-btn {
+  color: #0b1f3a;
+}
+.hr-company .hr-btn-primary {
+  color: #fff;
 }
 #name-check {
   scroll-margin-top: 96px;
@@ -277,8 +321,15 @@
   .hr-grid-4,
   .hr-split,
   .hr-steps,
-  .hr-trust ul {
+  .hr-trust ul,
+  .hr-company {
     grid-template-columns: 1fr;
+  }
+  .hr-company {
+    padding: 20px;
+  }
+  .hr-company .hr-btn {
+    width: 100%;
   }
   .hr-hero-copy {
     order: -1;
