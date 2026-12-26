@@ -21,6 +21,9 @@ import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
 import { applyVisEnMeta } from "@/lib/vis-en";
 import "@/styles/pages/home-ar-2026.css";
 import { HomeAr2026Page } from "@/components/site/home-ar-2026";
+import { HomeRedesign } from "@/components/site/home-redesign";
+import { homeRedesignMeta } from "@/lib/home-redesign-copy";
+import "@/styles/pages/home-redesign.css";
 import { homeAr2026 } from "@/lib/home-ar-2026-content";
 
 /**
@@ -159,6 +162,15 @@ export default async function HomePage({ searchParams }: PageProps) {
   const isEn = locale === "en";
   const L = (path: string) => withLocalePrefix(path, locale);
   const f = getHomeFinalCopy(locale);
+
+  if (locale === "ar" || locale === "en") {
+    return (
+      <>
+        <HomeCanonicalLinks locale={isEn ? "en" : "ar"} />
+        <HomeRedesign locale={isEn ? "en" : "ar"} />
+      </>
+    );
+  }
 
   if (!isEn) {
     return (
@@ -488,8 +500,9 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const meta = await generateMetadataPreHomeAr(...args);
   const locale = await getRequestLocale(args[0].searchParams);
-  if (locale === "en") return meta;
-  const { title, description } = homeAr2026.meta;
+  const redesign = locale === "en" ? homeRedesignMeta.en : homeRedesignMeta.ar;
+  const title = redesign.title;
+  const description = redesign.description;
   const og = meta.openGraph && typeof meta.openGraph === "object" ? meta.openGraph : undefined;
   const tw = meta.twitter && typeof meta.twitter === "object" ? meta.twitter : undefined;
   return {

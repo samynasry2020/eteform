@@ -500,6 +500,11 @@ function SiteHeaderInner() {
                     {t.login}
                   </Link>
                 </li>
+                <li className="nav-item">
+                  <Link href={L("/register")} className="nav-link">
+                    {locale === "en" ? "Create account" : "إنشاء حساب"}
+                  </Link>
+                </li>
                 <li className="nav-item eteform-nav-cta-wrap">
                   <Link href={L("/order")} className="btn btn-gold eteform-nav-cta">
                     {t.start}
@@ -535,7 +540,9 @@ function SiteFooterInner() {
   const legal = getFooterLegal(locale);
   const L = (href: string) => withLocalePrefix(href, locale);
   const description =
-    locale === "en" ? siteConfig.descriptionEn : siteConfig.description;
+    locale === "en"
+      ? "ETEFORM.COM LTD is a UK company that provides company formation and international business services, and helps founders register UK companies and manage their business needs with specialist solutions and Arabic and English support."
+      : "ETEFORM.COM LTD شركة بريطانية تقدم خدمات تأسيس الشركات وإدارة الأعمال الدولية، وتساعد رواد الأعمال على تسجيل شركاتهم البريطانية وإدارة احتياجاتهم التجارية من خلال حلول متخصصة ودعم باللغة العربية والإنجليزية.";
   /** Footer shell stays LTR (address/phone); Arabic copy needs rtl so mixed AR+EN labels don't reverse. */
   const copyDir = locale === "en" ? "ltr" : "rtl";
   const waSrc = stripLocalePrefix(pathname) || "/";
