@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ScrollView, Text } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import * as WebBrowser from "expo-web-browser";
 import { api } from "@/lib/api";
@@ -9,6 +9,7 @@ import { colors, spacing } from "@/constants/theme";
 
 export default function InvoiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
   const [coupon, setCoupon] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -61,7 +62,13 @@ export default function InvoiceDetailScreen() {
     }
     const url = res.data.url || res.data.checkoutUrl || res.data.approveUrl;
     if (url) await WebBrowser.openBrowserAsync(url);
-    q.refetch();
+    const refreshed = await q.refetch();
+    const next = (refreshed.data?.invoice || refreshed.data) as Record<string, unknown> | undefined;
+    const orderId = String(next?.orderId || "");
+    if (String(next?.status || "") === "PAID" && orderId) {
+      router.replace(`/identity/${orderId}`);
+      return;
+    }
   }
 
   return (
@@ -84,6 +91,9 @@ export default function InvoiceDetailScreen() {
         <Button title="استخدام رصيد المحفظة" variant="outline" onPress={() => action("apply_credit")} loading={busy} />
         <Button title="دفع Stripe" onPress={() => pay("stripe")} loading={busy} />
         <Button title="دفع PayPal" variant="outline" onPress={() => pay("paypal")} loading={busy} />
+        {String(inv?.status || "") === "PAID" && inv?.orderId ? (
+          <Button title="تحقق الهوية عبر Persona" onPress={() => router.push(`/identity/${String(inv.orderId)}`)} />
+        ) : null}
       </ScrollView>
     </Screen>
   );

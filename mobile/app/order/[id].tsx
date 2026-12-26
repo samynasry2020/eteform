@@ -49,7 +49,14 @@ export default function OrderDetailScreen() {
     }
     const url = res.data.url || res.data.checkoutUrl || res.data.approveUrl;
     if (url) await WebBrowser.openBrowserAsync(url);
-    q.refetch();
+    const refreshed = await q.refetch();
+    const nextInvoice = (refreshed.data?.invoice || (refreshed.data?.order as Record<string, unknown> | undefined)?.invoice) as
+      | Record<string, unknown>
+      | undefined;
+    if (String(nextInvoice?.status || "") === "PAID" && id) {
+      router.replace(`/identity/${id}`);
+      return;
+    }
   }
 
   return (
@@ -88,6 +95,9 @@ export default function OrderDetailScreen() {
           <Muted>لا فاتورة مرتبطة</Muted>
         )}
 
+        {String(invoice?.status || "") === "PAID" ? (
+          <Button title="تحقق الهوية عبر Persona" onPress={() => router.push(`/identity/${id}`)} />
+        ) : null}
         <Button
           title="مستندات KYC"
           variant="outline"

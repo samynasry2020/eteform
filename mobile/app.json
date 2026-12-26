@@ -3,7 +3,7 @@
     "name": "Eteform",
     "slug": "eteform-tasys-shrktk-fy-brytanya",
     "owner": "samynasry",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "eteform",
@@ -25,7 +25,7 @@
     },
     "android": {
       "package": "com.eteform.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#0B1220",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
