@@ -49,6 +49,9 @@ export default function RootLayout() {
             <Stack.Screen name="invoice/[id]" options={{ headerShown: true, title: "الفاتورة", headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.goldLight }} />
             <Stack.Screen name="ticket/[id]" options={{ headerShown: true, title: "التذكرة", headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.goldLight }} />
             <Stack.Screen name="formation/index" options={{ headerShown: true, title: "تأسيس شركة", headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.goldLight }} />
+            <Stack.Screen name="identity/[orderId]" options={{ headerShown: true, title: "تحقق الهوية", headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.goldLight }} />
+            <Stack.Screen name="payment/return" />
+            <Stack.Screen name="payment/cancel" />
             <Stack.Screen name="more/[section]" options={{ headerShown: true, headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.goldLight }} />
           </Stack>
         </AuthGate>
