@@ -248,39 +248,64 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
       </section>
 
       <section className="hr-section hr-company" aria-labelledby="company-heading">
-        <div className="hr-company-copy">
+        <div className="hr-company-head">
           <h2 id="company-heading">{copy.companyTitle}</h2>
+        </div>
+        <div className="hr-company-panel">
+          <p className="hr-company-panel-title">{copy.companyPanelTitle}</p>
+          <dl className="hr-company-facts">
+            <div>
+              <dt>{copy.companyNameLabel}</dt>
+              <dd dir="ltr">{copy.companyName}</dd>
+            </div>
+            <div>
+              <dt>{copy.companyNumberLabel}</dt>
+              <dd className="hr-company-number" dir="ltr">
+                {copy.companyNumber}
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.companyStatusLabel}</dt>
+              <dd>{copy.companyStatus}</dd>
+            </div>
+            <div>
+              <dt>{copy.companySinceLabel}</dt>
+              <dd>{copy.companySince}</dd>
+            </div>
+            <div className="hr-company-fact-wide">
+              <dt>{copy.companyAddressLabel}</dt>
+              <dd dir="ltr">{copy.companyAddress}</dd>
+            </div>
+            <div className="hr-company-fact-wide">
+              <dt>{copy.companyRoleLabel}</dt>
+              <dd>{copy.companyRole}</dd>
+            </div>
+          </dl>
+          <a
+            className="hr-btn hr-btn-primary"
+            href="https://find-and-update.company-information.service.gov.uk/company/09613257"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {copy.companyRegister}
+          </a>
+          <p className="hr-company-panel-note">{copy.companyRegisterNote}</p>
+        </div>
+        <div className="hr-company-copy">
           <p>{copy.companyBody}</p>
           <p>{copy.companyNote}</p>
-          <div className="hr-actions">
-            <a
-              className="hr-btn hr-btn-primary"
-              href="https://find-and-update.company-information.service.gov.uk/company/09613257"
-              rel="noopener noreferrer"
-            >
-              {copy.companyRegister}
-            </a>
+          <div className="hr-company-links">
             <a className="hr-btn" href={L("/about")}>
               {copy.companyAbout}
             </a>
             <a className="hr-btn" href={L("/acsp")}>
-              {locale === "en" ? "Company register and ACSP" : "سجل الشركة وACSP"}
+              {copy.companyAcsp}
             </a>
             <a className="hr-btn" href={L("/why-eteform")}>
-              {locale === "en" ? "Why Eteform" : "لماذا Eteform"}
+              {copy.companyWhy}
             </a>
           </div>
         </div>
-        <dl className="hr-company-facts">
-          <div>
-            <dt>{copy.companyNumberLabel}</dt>
-            <dd dir="ltr">{copy.companyNumber}</dd>
-          </div>
-          <div>
-            <dt>{copy.companyAddressLabel}</dt>
-            <dd dir="ltr">{copy.companyAddress}</dd>
-          </div>
-        </dl>
       </section>
 
       <section className="hr-section" aria-labelledby="tools-heading">

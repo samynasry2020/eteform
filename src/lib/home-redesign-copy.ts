@@ -239,7 +239,19 @@ export const homeRedesignAr = {
   companyNote:
     "نحرص على إتاحة بيانات شركتنا ومعلومات خدماتنا وتكاليفها، بما يساعدك على اتخاذ قرارك قبل بدء إجراءات التأسيس.",
   companyRegister: "تحقق من سجل الشركة الرسمي",
+  companyRegisterNote: "يفتح صفحة الشركة في سجل الشركات بإنجلترا وويلز.",
   companyAbout: "تعرف علينا",
+  companyAcsp: "سجل الشركة وACSP",
+  companyWhy: "لماذا Eteform",
+  companyPanelTitle: "بيانات السجل الرسمي",
+  companyNameLabel: "اسم الشركة:",
+  companyName: "ETEFORM.COM LTD",
+  companyStatusLabel: "حالة الشركة:",
+  companyStatus: "نشطة",
+  companySinceLabel: "تاريخ التأسيس:",
+  companySince: "29 مايو 2015",
+  companyRoleLabel: "الاعتماد:",
+  companyRole: "وكيل ACSP معتمد",
   toolsTitle: "أدوات مجانية تساعدك قبل تأسيس شركتك",
   tools: [
     {
@@ -442,7 +454,18 @@ export const homeRedesignEn = {
   companyNote:
     "We make our company details, service information, and costs available so you can decide before you start formation.",
   companyRegister: "Check the official company register",
+  companyRegisterNote: "Opens the company page on the Companies House register for England and Wales.",
   companyAbout: "About us",
+  companyAcsp: "Company register and ACSP",
+  companyWhy: "Why Eteform",
+  companyPanelTitle: "Official register details",
+  companyNameLabel: "Company name:",
+  companyStatusLabel: "Company status:",
+  companyStatus: "Active",
+  companySinceLabel: "Incorporated on:",
+  companySince: "29 May 2015",
+  companyRoleLabel: "Authorisation:",
+  companyRole: "Approved ACSP",
   toolsTitle: "Free tools to help before you form your company",
   tools: [
     { title: "Company name check", body: "Provisionally check whether the name you want to register is available.", href: "#name-check" },

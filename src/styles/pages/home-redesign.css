@@ -255,44 +255,92 @@
 }
 .hr-company {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 22px 28px;
   align-items: start;
   background: #fff;
   padding: 28px;
+  scroll-margin-top: 96px;
 }
-.hr-company-copy h2 {
-  margin-bottom: 12px;
+.hr-company-head {
+  grid-column: 1 / -1;
+}
+.hr-company-head h2 {
+  margin: 0;
+}
+.hr-company-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  padding-top: 6px;
 }
 .hr-company-copy p {
   margin: 0 0 12px;
 }
+.hr-company-panel {
+  background: #0b1f3a;
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+.hr-company-panel-title {
+  margin: 0 0 14px;
+  color: #fff;
+  font-weight: 800;
+}
 .hr-company-facts {
-  margin: 0;
+  margin: 0 0 16px;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 .hr-company-facts div {
-  background: #f6f4ef;
-  border: 1px solid #e4e0d8;
-  border-radius: 14px;
-  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.hr-company-fact-wide {
+  grid-column: 1 / -1;
 }
 .hr-company-facts dt {
-  color: #3d4b5c;
-  font-size: 0.92rem;
+  color: #d5deea;
+  font-size: 0.88rem;
   font-weight: 700;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 .hr-company-facts dd {
   margin: 0;
-  color: #0b1f3a;
+  color: #fff;
   font-weight: 800;
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
-.hr-company .hr-actions {
+.hr-company-number {
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+.hr-company-panel .hr-btn-primary {
+  width: 100%;
+  color: #fff;
+}
+.hr-company-panel-note {
+  margin: 10px 0 0;
+  color: #d5deea;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.hr-company-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
   margin-top: 8px;
+}
+.hr-company-links .hr-btn {
+  width: 100%;
 }
 .hr-company .hr-btn {
   color: #0b1f3a;
@@ -327,6 +375,15 @@
   }
   .hr-company {
     padding: 20px;
+  }
+  .hr-company-head {
+    order: -2;
+  }
+  .hr-company-panel {
+    order: -1;
+  }
+  .hr-company-facts {
+    grid-template-columns: 1fr;
   }
   .hr-company .hr-btn {
     width: 100%;
