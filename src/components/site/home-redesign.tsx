@@ -102,9 +102,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <h2 id="packages-heading">{copy.packagesTitle}</h2>
         <p>{copy.packagesLead}</p>
         <div className="hr-grid hr-grid-2">
-          <article className="hr-card hr-card-featured">
+          <article className="hr-card hr-card-featured hr-package">
             <h3>{copy.essentialName}</h3>
-            <p className="hr-amount" dir="ltr">
+            <p className="hr-amount">
               {copy.essentialPrice}
             </p>
             <p>{copy.essentialLead}</p>
@@ -122,9 +122,9 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
               {copy.essentialCta}
             </HomeTrackLink>
           </article>
-          <article className="hr-card">
+          <article className="hr-card hr-package">
             <h3>{copy.completeName}</h3>
-            <p className="hr-amount" dir="ltr">
+            <p className="hr-amount">
               {copy.completePrice}
             </p>
             <p>{copy.completeLead}</p>
@@ -154,13 +154,17 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <p>{copy.activitiesLead}</p>
         <div className="hr-grid hr-grid-3">
           {copy.activities.map((item) => (
-            <article className="hr-card" key={item.title}>
+            <HomeTrackLink
+              className="hr-card hr-card-link"
+              href={L(item.href)}
+              event="formation_package_view"
+              eventParams={{ source: "activity" }}
+              key={item.title}
+            >
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <HomeTrackLink href={L(item.href)} event="formation_package_view" eventParams={{ source: "activity" }}>
-                {item.cta}
-              </HomeTrackLink>
-            </article>
+              <span className="hr-card-cta">{item.cta}</span>
+            </HomeTrackLink>
           ))}
         </div>
         <HomeTrackLink className="hr-btn" href={L("/packages#activities")} event="formation_package_view" eventParams={{ source: "activities_all" }}>
@@ -173,12 +177,11 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <p>{copy.servicesLead}</p>
         <div className="hr-grid hr-grid-4">
           {copy.services.map((item) => (
-            <article className="hr-card" key={item.title}>
-              <h3>
-                <a href={L(item.href)}>{item.title}</a>
-              </h3>
+            <a className="hr-card hr-card-link" href={L(item.href)} key={item.title}>
+              <h3>{item.title}</h3>
               <p>{item.body}</p>
-            </article>
+              <span className="hr-card-cta">{copy.serviceOpen}</span>
+            </a>
           ))}
         </div>
         <a className="hr-btn" href={L("/services/uk")}>
@@ -312,11 +315,15 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
         <h2 id="tools-heading">{copy.toolsTitle}</h2>
         <div className="hr-grid hr-grid-4">
           {copy.tools.map((item) => (
-            <article className="hr-card" key={item.title}>
+            <a
+              className="hr-card hr-card-link"
+              href={item.href.startsWith("#") ? item.href : L(item.href)}
+              key={item.title}
+            >
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <a href={item.href.startsWith("#") ? item.href : L(item.href)}>{item.title}</a>
-            </article>
+              <span className="hr-card-cta">{copy.toolOpen}</span>
+            </a>
           ))}
         </div>
       </section>
@@ -328,6 +335,7 @@ export function HomeRedesign({ locale }: { locale: "ar" | "en" }) {
             <details key={item.q}>
               <summary>
                 <h3>{item.q}</h3>
+                <span className="hr-faq-icon" aria-hidden="true" />
               </summary>
               <p>{item.a}</p>
             </details>

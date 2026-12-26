@@ -176,6 +176,8 @@ export const homeRedesignAr = {
     },
   ],
   servicesAll: "استكشف جميع خدمات الشركات",
+  serviceOpen: "عرض الخدمة",
+  toolOpen: "افتح الأداة",
   nonresidentTitle: "تأسيس شركة في بريطانيا لغير المقيمين",
   nonresidentBody: [
     "لا يشترط أن يقيم مدير الشركة البريطانية داخل المملكة المتحدة. ويمكن تأسيس شركة محدودة بالأسهم بمساهم واحد ومدير واحد، مع توفير عنوان قانوني مسجل مناسب واستيفاء متطلبات التسجيل والتحقق من الهوية.",
@@ -418,6 +420,8 @@ export const homeRedesignEn = {
     { title: "Certified translation", body: "Translation of personal and business documents according to the receiving authority's requirements.", href: "/certified-translation" },
   ],
   servicesAll: "Explore all company services",
+  serviceOpen: "View service",
+  toolOpen: "Open tool",
   nonresidentTitle: "UK company formation for non-residents",
   nonresidentBody: [
     "A UK company director does not have to live in the United Kingdom. A company limited by shares can be formed with one shareholder and one director, with a suitable UK registered office and the registration and identity verification requirements met.",
