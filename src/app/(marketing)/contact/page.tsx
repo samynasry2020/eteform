@@ -28,11 +28,13 @@ async function generateMetadataPreUiLang({
   const copy = getContactPage(locale);
   const isEn = locale === "en";
   const title = isEn
-    ? "Contact us | UK Ltd registration support"
-    : "تواصل معنا | دعم تأسيس الشركات البريطانية";
+    ? "Contact ETEFORM | Great Portland Street, London"
+    : "تواصل مع ETEFORM | شارع غريت بورتلاند، لندن";
   return {
     title,
-    description: copy.lead,
+    description: isEn
+      ? "UK office: 167-169 Great Portland Street, 5th Floor, London W1W 5PF. Contact ETEFORM by email, WhatsApp or form."
+      : "مكتب بريطانيا: 167-169 Great Portland Street, 5th Floor, London W1W 5PF. تواصل مع ETEFORM بالبريد أو واتساب أو النموذج.",
     keywords: isEn
       ? [
           "contact Eteform",
@@ -163,18 +165,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
               </span>
             </a>
 
-            <a
-              className="eteform-contact-channel"
-              href={`tel:+${siteConfig.customerServicePhone}`}
-            >
-              <span className="eteform-contact-channel-label">
-                {isEn ? "Customer service" : "خدمة العملاء"}
-              </span>
-              <strong dir="ltr">
-                {siteConfig.customerServicePhoneDisplay}
-              </strong>
-            </a>
-
             <Link className="eteform-contact-channel" href={L("/login")}>
               <span className="eteform-contact-channel-label">
                 {copy.portalLabel}
@@ -298,15 +288,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
                 <span>{isEn ? "UK phone" : "هاتف بريطانيا"}</span>
                 <a href={`tel:+${siteConfig.whatsappPhone}`} dir="ltr">
                   {siteConfig.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <span>{isEn ? "Customer service" : "خدمة العملاء"}</span>
-                <a
-                  href={`tel:+${siteConfig.customerServicePhone}`}
-                  dir="ltr"
-                >
-                  {siteConfig.customerServicePhoneDisplay}
                 </a>
               </li>
               <li>

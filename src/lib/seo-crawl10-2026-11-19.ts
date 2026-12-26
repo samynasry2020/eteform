@@ -57,42 +57,43 @@ type Meta10 = { title?: Pair; description?: Pair };
 export const CRAWL10_META_2026_11_19: Record<string, Meta10> = {
   "/egypt": {
     "title": {
-      "old": "من مصر: تأسيس شركة بريطانية عن بُعد | Eteform",
-      "new": "من مصر: تأسيس شركة بريطانية دون سفر — المستندات | Eteform"
+      "old": "من مصر: تأسيس شركة بريطانية عن بعد من £550 | ETEFORM",
+      "new": "من مصر: تأسيس شركة بريطانية عن بعد من £550 | ETEFORM"
     },
     "description": {
-      "old": "من مصر: جواز مصري، إثبات عنوان، تحقق هوية ACSP. الباقات من £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100 منفصل.",
-      "new": "من مصر: جوازك وإثبات عنوان واحد خلال 3 أشهر. الباقات من £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100 منفصل."
+      "old": "من مصر دون سفر: عنوان لندن ومستندات رسمية ودعم بالعربية. الإجمالي من £550 للحالة الأساسية — ابدأ التأسيس الإلكتروني الآن.",
+      "new": "من مصر دون سفر: عنوان لندن ومستندات رسمية ودعم بالعربية. الإجمالي من £550 للحالة الأساسية — ابدأ التأسيس الإلكتروني الآن."
     }
   },
   "/saudi": {
     "title": {
-      "old": "من السعودية: تأسيس شركة بريطانية عن بُعد | Eteform",
-      "new": "من السعودية: باقة Ltd لأصحاب المنشآت | Eteform"
+      // CTR: restore commercial + price under geo lead (was weak "باقة Ltd").
+      "old": "من السعودية: تأسيس شركة بريطانية عن بعد من £450 | ETEFORM",
+      "new": "من السعودية: تأسيس شركة بريطانية عن بعد من £450 | ETEFORM"
     },
     "description": {
-      "old": "من السعودية: جواز، إثبات عنوان في المملكة، تحقق هوية ACSP. الباقات من £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100 منفصل.",
-      "new": "السعودية: أبوستيل منذ ديسمبر 2022، وZATCA للزكاة. الباقات من £450 (تحقق هوية مدير واحد بجواز ذي شريحة مشمول)، ورسم Companies House £100 منفصل."
+      "old": "من السعودية دون سفر: جواز وإثبات عنوان وتحقق ACSP وعنوان لندن. من £450 (تحقق مدير واحد بجواز ذي شريحة مشمول) + £100 Companies House — ابدأ الآن.",
+      "new": "من السعودية دون سفر: جواز وإثبات عنوان وتحقق ACSP وعنوان لندن. من £450 (تحقق مدير واحد بجواز ذي شريحة مشمول) + £100 Companies House — ابدأ الآن."
     }
   },
   "/en/egypt": {
     "title": {
-      "old": "How to open a UK company from Egypt | Eteform",
-      "new": "UK company from Egypt: Cairo, Alexandria, Giza | Eteform"
+      "old": "From Egypt: UK company formation from £550 | ETEFORM",
+      "new": "From Egypt: UK company formation from £550 | ETEFORM"
     },
     "description": {
-      "old": "From Egypt: Egyptian passport. Packages from £450 (identity verification for one director with a chip passport included), £100 Companies House fee separate.",
-      "new": "From Egypt to clients abroad. Packages from £450 (identity verification for one director with a chip passport included), £100 Companies House fee separate."
+      "old": "From Egypt without travel: London registered office, official documents and Arabic support. Formation totals from £550 for the eligible base case — start online.",
+      "new": "From Egypt without travel: London registered office, official documents and Arabic support. Formation totals from £550 for the eligible base case — start online."
     }
   },
   "/en/saudi": {
     "title": {
-      "old": "How to open a UK company from Saudi Arabia | Eteform",
-      "new": "UK Ltd from Saudi Arabia: Riyadh, Jeddah, Dammam | Eteform"
+      "old": "From Saudi: UK company formation from £450 | ETEFORM",
+      "new": "From Saudi: UK company formation from £450 | ETEFORM"
     },
     "description": {
-      "old": "From Saudi Arabia: Packages from £450 (identity verification for one director with a chip passport included), £100 Companies House fee separate.",
-      "new": "Saudi Arabia: apostille from 2022. Packages from £450 (identity verification for one director with a chip passport included), £100 Companies House fee separate."
+      "old": "From Saudi without travel: passport, Kingdom address proof, ACSP ID check, London office. From £450 (one chip-passport director ID included) + £100 Companies House — start online.",
+      "new": "From Saudi without travel: passport, Kingdom address proof, ACSP ID check, London office. From £450 (one chip-passport director ID included) + £100 Companies House — start online."
     }
   },
   "/en/activity/affiliate-marketing": {

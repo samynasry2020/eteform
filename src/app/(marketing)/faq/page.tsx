@@ -15,8 +15,9 @@ import { getRequestLocale, withLocalePrefix } from "@/lib/i18n";
 import { pageMedia } from "@/lib/page-media";
 import { getFaqPage } from "@/lib/pages";
 import { pageSocialMeta, ensureMetaDescription } from "@/lib/seo";
+import { applyVisEnMeta } from "@/lib/vis-en";
 
-export async function generateMetadata({
+async function generateMetadataPreVisEn({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -34,7 +35,7 @@ export async function generateMetadata({
       ? "FAQ: UK Ltd registration knowledge base"
       : "الأسئلة الشائعة — قاعدة بيانات تأسيس UK",
     description,
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
     keywords: isEn
       ? [
           "UK Ltd registration FAQ",
@@ -163,4 +164,13 @@ export default async function FaqPage({
       </div>
     </main>
   );
+}
+
+// VIS-EN-PUBLISH-001 (11 Dec 2026): reviewed English title/description (EN only; canonical/hreflang unchanged).
+export async function generateMetadata(
+  ...args: Parameters<typeof generateMetadataPreVisEn>
+): Promise<Metadata> {
+  const meta = await generateMetadataPreVisEn(...args);
+  const locale = await getRequestLocale(args[0].searchParams);
+  return applyVisEnMeta(meta, "/en/faq", locale);
 }

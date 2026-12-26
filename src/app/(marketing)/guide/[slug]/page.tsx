@@ -35,6 +35,7 @@ import { guideSeoTitle } from "@/lib/title-formulas";
 import { contentFinalSeoTitle } from "@/lib/content-rewrites/content-final";
 import { applyDescRewrite } from "@/lib/seo-desc-rewrites-2026-11-10b";
 import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
+import { separateCountryFormationHead } from "@/lib/head-term-sanitize";
 import { arabicSupportGuideSeoTitle } from "@/lib/guide-arabic-support-2026-11-19";
 import { isHeadTermMergedSlug } from "@/lib/head-term-merge-301-2026-11-25";
 
@@ -222,13 +223,35 @@ export default async function GuideArticlePage({
     return true;
   });
 
+  const guideHeading =
+    ({
+      "how-to-file-cs01-guide-2026": "Confirmation statement filing with Companies House",
+      "uk-corporation-tax-guide-2026": "Corporation tax: UK rates and deadlines",
+      "uk-paye-and-hiring-guide-2026": "PAYE for employers",
+      "how-to-change-uk-company-name-2026": "Change a UK company name",
+      "is-company-secretary-mandatory-uk-2026": "Company secretary for a UK Ltd",
+      "what-is-a-limited-company": "What is a limited company",
+      "file-company-accounts-uk": "File company accounts with Companies House",
+      "micro-entity-accounts-uk": "Micro-entity accounts for a UK company",
+      "skilled-worker-visa-uk": "Skilled Worker visa for a UK company",
+      "skilled-worker-visa-uk-guide-for-employers-2026": "تأشيرة Skilled Worker لشركة بريطانية",
+      "uk-sic-codes-selection-guide-2026": "SIC code guide for UK companies",
+      "uk-company-dissolution": "Strike off a company with form DS01",
+      "how-to-change-uk-company-directors-2026": "Add or remove a UK director: AP01 and TM01",
+      "change-registered-office-ad01": "Change a registered office with form AD01",
+      "psc-register-uk": "Persons with significant control: UK PSC register",
+      "memorandum-and-articles-of-association-guide-2026": "Articles of association and the UK memorandum",
+      "what-is-uk-confirmation-statement-cs01-guide-2026": "ما هو Confirmation Statement (CS01)؟",
+      "uk-ltd-cs01-confirmation-statement-overseas": "تقديم CS01 لشركة UK Ltd وأنت خارج بريطانيا",
+    } as Record<string, string>)[post.slug] ?? post.title;
+
   const schemas: (
     | ReturnType<typeof articleJsonLd>
     | ReturnType<typeof breadcrumbJsonLd>
     | ReturnType<typeof faqJsonLd>
   )[] = [
     articleJsonLd({
-      title: post.title,
+      title: guideHeading,
       description: post.excerpt || post.title,
       url: L(`/guide/${post.slug}`),
       datePublished: post.date,
@@ -239,13 +262,13 @@ export default async function GuideArticlePage({
     breadcrumbJsonLd([
       { name: isEn ? "Home" : "الرئيسية", url: L("/") },
       { name: isEn ? "Guide" : "الدليل", url: L("/guide") },
-      { name: post.title, url: L(`/guide/${post.slug}`) },
+      { name: guideHeading, url: L(`/guide/${post.slug}`) },
     ]),
   ];
   if (post.faqs?.length) schemas.push(faqJsonLd(post.faqs));
   const howTo = post.howToSteps?.length
     ? howToJsonLd({
-        name: post.title,
+        name: guideHeading,
         description: post.excerpt || post.title,
         url: L(`/guide/${post.slug}`),
         steps: post.howToSteps,
@@ -272,7 +295,7 @@ export default async function GuideArticlePage({
         <span className="mx-2" aria-hidden>
           /
         </span>
-        <span className="text-[var(--eteform-text)]">{post.title}</span>
+        <span className="text-[var(--eteform-text)]">{guideHeading}</span>
       </nav>
       <p className="mt-4 text-sm text-[var(--eteform-muted)]">
         {isEn ? "By" : "بقلم"}{" "}
@@ -292,13 +315,13 @@ export default async function GuideArticlePage({
         ) : null}
       </p>
       <h1 className="mt-2 text-4xl leading-snug font-extrabold">
-        {post.title}
+        {separateCountryFormationHead(guideHeading, isEn ? "en" : "ar")}
       </h1>
       {post.image ? (
         <div className="mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-[rgba(8,16,32,0.9)]">
           <img
             src={post.image}
-            alt={post.imageAlt || post.title}
+            alt={post.imageAlt || guideHeading}
             className="h-full w-full object-cover"
             loading="eager"
             decoding="async"
@@ -397,14 +420,14 @@ export default async function GuideArticlePage({
           <Link href={L("/packages")} className="link-gold underline">
             {isEn ? "Packages" : "الباقات"}
           </Link>
+          <Link href={L("/egypt")} className="link-gold underline">
+            {isEn ? "From Egypt" : "من مصر"}
+          </Link>
           <Link href={L("/services/uk")} className="link-gold underline">
             {isEn ? "Add-on services" : "خدمات إضافية"}
           </Link>
           <Link href={L("/uk-ltd-for-arabs")} className="link-gold underline">
             {isEn ? "Arabic-language support" : "دعم باللغة العربية"}
-          </Link>
-          <Link href={L("/egypt")} className="link-gold underline">
-            {isEn ? "From Egypt" : "من مصر"}
           </Link>
           <Link href={L("/saudi")} className="link-gold underline">
             {isEn ? "From Saudi Arabia" : "من السعودية"}
@@ -412,8 +435,8 @@ export default async function GuideArticlePage({
           <Link href={L("/uae")} className="link-gold underline">
             {isEn ? "From the UAE" : "من الإمارات"}
           </Link>
-          <Link href={L("/order")} className="link-gold underline">
-            {isEn ? "Start order" : "ابدأ الطلب"}
+          <Link href={L("/uk-company-formation")} className="link-gold underline">
+            {isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية"}
           </Link>
         </div>
       </section>
@@ -434,5 +457,21 @@ async function generateMetadataPreCrawl8(
 export async function generateMetadata(
   ...args: Parameters<typeof generateMetadataPreCrawl8>
 ) {
-  return applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const meta = applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const locale = await getRequestLocale(args[0].searchParams);
+  const titleRaw =
+    typeof meta.title === "string"
+      ? meta.title
+      : meta.title && typeof meta.title === "object" && "absolute" in meta.title
+        ? String(meta.title.absolute || "")
+        : "";
+  if (!titleRaw) return meta;
+  const separated = separateCountryFormationHead(titleRaw, locale);
+  if (separated === titleRaw) return meta;
+  return {
+    ...meta,
+    title: separated,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title: separated } : meta.openGraph,
+    twitter: meta.twitter ? { ...meta.twitter, title: separated } : meta.twitter,
+  };
 }

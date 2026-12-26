@@ -19,6 +19,7 @@ import {
   speakableJsonLd,
 } from "@/components/seo/json-ld";
 import { getPriorityCountryCopy } from "@/lib/country-priority-copy";
+import { IdvukReferral } from "@/components/marketing/idvuk-referral";
 
 /** Bump when country GEO body blocks change (Organization author). */
 const COUNTRY_GEO_DATE_MODIFIED = "2026-11-06";
@@ -55,11 +56,14 @@ import {
 import {
   sanitizeOwnedFormationHeadDescription,
   sanitizeOwnedFormationHeadTitle,
+  separateCountryFormationHead,
 } from "@/lib/head-term-sanitize";
 import { FORMATION_FROM_GBP } from "@/lib/pricing";
 import { absoluteUrl, siteConfig, whatsappHref } from "@/lib/site";
+import { BusinessBankingCompact } from "@/components/marketing/business-banking/section";
 import { CountryHashDetails } from "@/components/marketing/country-hash-details";
 import { CountryProcedurePicker } from "@/components/marketing/country-procedure-picker";
+import { EgyptUkFormationPage } from "@/components/marketing/egypt-uk-formation-page";
 import { CountryRepOffice } from "@/components/partners/country-rep-office";
 import { WhatsAppClickLink } from "@/components/site/whatsapp-click-link";
 import { splitIntoParagraphs } from "@/lib/split-paragraphs";
@@ -72,6 +76,7 @@ import {
   isBlockedPublicCountry,
 } from "@/lib/country-hub";
 import "@/styles/pages/service-detail.css";
+import "@/styles/pages/uk-company-formation.css";
 import { applyDescRewrite } from "@/lib/seo-desc-rewrites-2026-11-10b";
 import { applyCrawl8Meta } from "@/lib/seo-crawl8-2026-11-19";
 import { crawl10H1 } from "@/lib/seo-crawl10-2026-11-19";
@@ -79,6 +84,9 @@ import {
   HEAD_TERM_FOLD_BEFORE_TITLES,
   headTermCountryFolds,
 } from "@/lib/head-term-cw-copy-2026-11-25";
+import { getEgyptUkFormationContent } from "@/lib/egypt-uk-formation";
+import { packageTierAnchorId } from "@/lib/company-formation-nav";
+import { getPackages } from "@/server/services/catalog";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -126,6 +134,42 @@ async function generateMetadataBase({
     country.lead = view.lead;
     country.metaDescription = view.meta;
   }
+  if (country?.slug === "egypt") {
+    const egyptCopy = getEgyptUkFormationContent(locale);
+    const media = mediaForCountry("egypt", locale);
+    const egyptTitle = sanitizeOwnedFormationHeadTitle(
+      egyptCopy.seoTitle,
+      "/egypt",
+      locale,
+    );
+    const egyptDescription = sanitizeOwnedFormationHeadDescription(
+      egyptCopy.seoDescription,
+      "/egypt",
+      locale,
+    );
+    const social = pageSocialMeta({
+      title: egyptTitle,
+      description: egyptDescription,
+      url: "/egypt",
+      locale,
+      exactDescription: true,
+      image: media.src,
+    });
+    return {
+      title: { absolute: egyptTitle },
+      description: egyptDescription,
+      keywords: egyptCopy.keywords,
+      ...social,
+      openGraph: {
+        ...social.openGraph,
+        images: ogImages(egyptTitle, media.src),
+      },
+      twitter: {
+        ...social.twitter,
+        images: [media.src],
+      },
+    };
+  }
   if (country) {
     const media = mediaForCountry(country.slug, locale);
     const rawDescription = country.metaDescription || country.lead;
@@ -144,7 +188,10 @@ async function generateMetadataBase({
     );
     // Use `title` (≠ H1) so Ahrefs/GSC don't flag duplicate title/H1.
     // Non-absolute → root layout appends "| Eteform".
-    const docTitle = sanitizeOwnedFormationHeadTitle(country.title, path, locale);
+    const docTitle = separateCountryFormationHead(
+      sanitizeOwnedFormationHeadTitle(country.title, path, locale),
+      locale,
+    );
     const social = pageSocialMeta({
       title: docTitle,
       description,
@@ -206,7 +253,7 @@ async function generateMetadataBase({
         locale,
         isEn
           ? [extra.h1, slug, "Eteform"]
-          : [extra.h1, `شركة بريطانية من ${extra.h1}`, slug, "Eteform"],
+          : [extra.h1, "تأسيس شركة بريطانية", slug, "Eteform"],
       ),
       ...social,
       openGraph: {
@@ -311,7 +358,7 @@ function ExtraServicePage({
             <Link href={L("/contact")} className="btn btn-outline-gold">
               {isEn ? "Contact us" : "تواصل معنا"}
             </Link>
-            <Link href={L("/order")} className="btn btn-outline-gold">
+            <Link href={L("/uk-company-formation")} className="btn btn-outline-gold">
               {isEn ? "Form a UK company" : "أسّس شركة UK"}
             </Link>
           </div>
@@ -445,13 +492,14 @@ const COUNTRY_LIST_REDIRECTED_SLUGS = new Set([
 
 /** Head-term 25 Nov 2026: AR country pages listed in INTERNAL-LINKS.csv (rows 3-16). */
 const HEAD_TERM_COUNTRY_INTRO_SLUGS = new Set([
-  "saudi", "egypt", "uae", "oman", "kuwait", "qatar", "bahrain",
+  // egypt uses the dedicated commercial landing (no head-term intro paragraph).
+  "saudi", "uae", "oman", "kuwait", "qatar", "bahrain",
   "jordan", "morocco", "algeria", "tunisia", "iraq", "lebanon", "palestine",
 ]);
 
 /** EN twins (rows 56-69): country names as listed in STAGING-REVIEW.md 3b. */
 const HEAD_TERM_COUNTRY_INTRO_EN: Record<string, string> = {
-  saudi: "Saudi Arabia", egypt: "Egypt", uae: "the UAE", oman: "Oman", kuwait: "Kuwait",
+  saudi: "Saudi Arabia", uae: "the UAE", oman: "Oman", kuwait: "Kuwait",
   qatar: "Qatar", bahrain: "Bahrain", jordan: "Jordan", morocco: "Morocco", algeria: "Algeria",
   tunisia: "Tunisia", iraq: "Iraq", lebanon: "Lebanon", palestine: "Palestine",
 };
@@ -496,13 +544,13 @@ function CountryServicePage({
     {
       // 27 Nov 2026 country-titles follow-up: AR head-term anchors -> /; EN stays on /en.
       href: L("/"),
-      label: isEn ? "UK Ltd registration" : "تسجيل شركة Ltd",
+      label: isEn ? "UK company formation" : "تأسيس شركة بريطانية",
     },
     {
       href: L("/packages"),
       label: isEn
         ? "UK Ltd packages & pricing"
-        : "باقات تسجيل شركة Ltd",
+        : "باقات تأسيس شركة بريطانية",
     },
     {
       href: L("/uk-ltd-for-arabs"),
@@ -525,7 +573,7 @@ function CountryServicePage({
       : [
           {
             href: L("/"),
-            label: "تسجيل شركة Ltd أونلاين 2026",
+            label: "تأسيس شركة بريطانية أونلاين 2026",
           },
         ]),
     {
@@ -533,7 +581,7 @@ function CountryServicePage({
       label: isEn ? "Stripe path" : "مسار Stripe",
     },
     {
-      href: L("/uk-banking"),
+      href: L("/business-banking"),
       label: isEn ? "UK banking guidance" : "إرشاد بنوك UK",
     },
     {
@@ -545,13 +593,13 @@ function CountryServicePage({
       label: isEn ? "Full cost breakdown" : "جدول التكلفة الكامل",
     },
     {
-      href: L("/order"),
-      label: isEn ? "Start formation order" : "ابدأ طلب التأسيس",
+      href: L("/uk-company-formation"),
+      label: isEn ? "Start UK company formation" : "ابدأ تأسيس شركتك البريطانية",
     },
   ].filter(
     (item) =>
       !["tunisia", "algeria", "pakistan", "lebanon", "iraq", "turkey", "palestine", "nigeria", "philippines", "france", "india", "spain", "italy", "singapore", "netherlands", "australia", "canada", "brazil", "mexico", "south-africa", "kenya", "argentina", "chile", "colombia", "peru", "germany", "malaysia", "portugal"].includes(country.slug) ||
-        !item.href.endsWith("/uk-banking"),
+        !item.href.endsWith("/business-banking"),
   );
 
   /** Prefer nearby markets for internal linking (GEO crawl paths). */
@@ -598,6 +646,21 @@ function CountryServicePage({
       .filter(Boolean),
   ].slice(0, 6);
 
+  /** Corridor pages that should pass internal equity to the Egypt money URL. */
+  const egyptEquityNeighbors = new Set([
+    "jordan",
+    "sudan",
+    "libya",
+    "morocco",
+    "palestine",
+    "lebanon",
+  ]);
+  const egyptDeepLink = {
+    href: L("/egypt"),
+    label: isEn
+      ? "UK Ltd formation from Egypt"
+      : "تأسيس شركة بريطانية من مصر",
+  };
   const deepGuides =
     country.slug === "egypt"
       ? [
@@ -617,15 +680,16 @@ function CountryServicePage({
             href: isEn ? L("/uk-company-formation") : L("/"),
             label: isEn
               ? "Complete UK formation guide"
-              : "الدليل الشامل لتسجيل شركة Ltd",
+              : "الدليل الشامل لتأسيس شركة في بريطانيا",
           },
         ]
       : [
+          ...(egyptEquityNeighbors.has(country.slug) ? [egyptDeepLink] : []),
           {
             href: isEn ? L("/uk-company-formation") : L("/"),
             label: isEn
               ? "Complete UK formation guide"
-              : "الدليل الشامل لتسجيل شركة Ltd",
+              : "الدليل الشامل لتأسيس شركة في بريطانيا",
           },
           {
             href: L("/guide/uk-corporation-tax-non-resident-guide"),
@@ -636,10 +700,10 @@ function CountryServicePage({
           {
             href: L("/uk-company-formation-cost"),
             label: isEn
-              ? "UK Ltd formation cost 2026"
-              : "تكلفة تسجيل شركة Ltd 2026",
+              ? "UK company formation cost 2026"
+              : "تكلفة تأسيس شركة في بريطانيا 2026",
           },
-        ];
+        ].slice(0, 3);
 
   const geo = countryGeoAnswer(country.name, country.price, isEn);
   const pageAnchors = COUNTRY_PAGE_ANCHORS.filter((id) => {
@@ -665,8 +729,8 @@ function CountryServicePage({
       price: String(FORMATION_FROM_GBP),
       priceCurrency: "GBP",
       category: isEn
-        ? `UK Ltd registration from ${country.name}`
-        : `تسجيل شركة Ltd من ${country.name}`,
+        ? `UK company formation from ${country.name}`
+        : `تأسيس شركة بريطانية من ${country.name}`,
     }),
     articleJsonLd({
       title: country.h1,
@@ -721,8 +785,8 @@ function CountryServicePage({
         price: String(FORMATION_FROM_GBP),
         priceCurrency: "GBP",
         category: isEn
-          ? `UK Ltd registration from ${country.name}`
-          : `تسجيل شركة Ltd من ${country.name}`,
+          ? `UK company formation from ${country.name}`
+          : `تأسيس شركة بريطانية من ${country.name}`,
       }),
     );
     if (faqs.length > 0) {
@@ -766,7 +830,7 @@ function CountryServicePage({
             <span>{country.name}</span>
           </nav>
           <p className="eteform-svc-kicker">{country.category}</p>
-          <h1 className="eteform-svc-title">{crawl10H1(isEn ? `/en/${country.slug}` : `/${country.slug}`, sanitizeOwnedFormationHeadTitle(country.h1, `/${country.slug}`, locale))}</h1>
+          <h1 className="eteform-svc-title">{separateCountryFormationHead(crawl10H1(isEn ? `/en/${country.slug}` : `/${country.slug}`, sanitizeOwnedFormationHeadTitle(country.h1, `/${country.slug}`, locale)), locale)}</h1>
           {country.slug === "india" ? (
             <p className="mt-2 text-sm">
               {isEn ? (
@@ -844,7 +908,7 @@ function CountryServicePage({
             // Head-term 25 Nov 2026 (INTERNAL-LINKS rows 56-69, STAGING-REVIEW 3b). Pending Translator.
             <p className="eteform-svc-lead eteform-head-term-intro">
               <Link href="/en" className="link-gold underline">
-                UK Ltd registration
+                UK company formation
               </Link>{" "}
               {`is available to any nationality, with no travel; this page explains what applies in ${HEAD_TERM_COUNTRY_INTRO_EN[country.slug]}.`}
             </p>
@@ -892,17 +956,17 @@ function CountryServicePage({
           <div className="eteform-svc-hero-actions">
             {country.slug === "egypt" || country.slug === "saudi" ? (
               <>
-                <Link href={L("/packages")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn
-                    ? "Start your UK Ltd registration"
+                    ? "Start your UK company formation"
                     : "ابدأ تأسيس شركتك البريطانية"}
                 </Link>
                 <WhatsAppClickLink
                   href={whatsappHref(
                     exactWaPrefill ??
                     (isEn
-                      ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                      : `مرحبا، أريد معرفة الباقة المناسبة لتسجيل شركة Ltd من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`),
+                      ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (identity verification: £30 per person Standard or £60 per person Express, charged separately) + £100 Companies House) work for me?`
+                      : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل عن سعر الباقة) + £100 Companies House)؟`),
                     locale,
                     `/${country.slug}`,
                   )}
@@ -916,7 +980,7 @@ function CountryServicePage({
               </>
             ) : (
               <>
-                <Link href={L("/order")} className="btn btn-gold">
+                <Link href={L("/uk-company-formation")} className="btn btn-gold">
                   {isEn ? "Start formation" : "ابدأ التأسيس"}
                 </Link>
                 <WhatsAppClickLink
@@ -962,8 +1026,8 @@ function CountryServicePage({
             <figcaption className="eteform-svc-caption">
               <strong>
                 {isEn
-                  ? `UK Ltd registration from ${country.name}`
-                  : `تسجيل شركة Ltd من ${country.name}`}
+                  ? `UK company formation from ${country.name}`
+                  : `تأسيس شركة بريطانية من ${country.name}`}
               </strong>
               <span>{image.alt}</span>
             </figcaption>
@@ -1015,10 +1079,10 @@ function CountryServicePage({
               <strong>{country.price}</strong>
             </div>
             <Link
-              href={L("/order")}
+              href={L("/uk-company-formation")}
               className="btn btn-gold eteform-svc-aside-cta"
             >
-              {isEn ? "Start order" : "ابدأ الطلب"}
+              {isEn ? "Start formation" : "ابدأ التأسيس"}
             </Link>
           </aside>
         </div>
@@ -1181,6 +1245,14 @@ function CountryServicePage({
           </ul>
         </nav>
 
+        {country.slug === "saudi" || country.slug === "uae" ? (
+          <IdvukReferral
+            locale={locale}
+            variant="overseas"
+            className="eteform-svc-block"
+          />
+        ) : null}
+
         <PageFaqs
           id="faqs"
           collapsible
@@ -1215,25 +1287,19 @@ function CountryServicePage({
           </Link>
         </p>
 
+        <BusinessBankingCompact locale={locale} />
+
         <ContentCta
           locale={locale}
-          primaryHref={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? "/packages"
-              : "/order"
-          }
+          primaryHref="/uk-company-formation"
           primaryLabel={
-            country.slug === "egypt" || country.slug === "saudi"
-              ? isEn
-                ? "Start your UK Ltd registration"
-                : "ابدأ تأسيس شركتك البريطانية"
-              : isEn
-                ? "Start formation"
-                : "ابدأ التأسيس"
+            isEn
+              ? "Start your UK company formation"
+              : "ابدأ تأسيس شركتك البريطانية"
           }
-          secondaryHref="/uk-company-formation"
+          secondaryHref="/packages"
           secondaryLabel={
-            isEn ? "Read the formation guide" : "اقرأ دليل التأسيس"
+            isEn ? "Compare packages" : "قارن الباقات"
           }
           whatsappSrc={`/${country.slug}`}
           whatsappLabel={
@@ -1247,8 +1313,8 @@ function CountryServicePage({
             exactWaPrefill ??
             (country.slug === "egypt" || country.slug === "saudi"
               ? isEn
-                ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (one director with a chip passport included in the package; £30 per additional person, £120 without a chip) + £100 Companies House) work for me?`
-                : `مرحبا، أريد معرفة الباقة المناسبة لتسجيل شركة Ltd من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + £30 تحقق هوية لكل شخص إضافي (تحقق مدير واحد بجواز ذي شريحة مشمول؛ £120 للجواز بلا شريحة) + £100 Companies House)؟`
+                ? `Hi, I want the right UK Ltd package from ${country.name}.\n1) Business activity:\n2) Target formation timing:\n3) Does the published total (from £450 + ID check (identity verification: £30 per person Standard or £60 per person Express, charged separately) + £100 Companies House) work for me?`
+                : `مرحبا، أريد معرفة الباقة المناسبة لتأسيس شركة بريطانية من ${country.name}.\n1) نوع النشاط:\n2) موعد التأسيس المتوقع:\n3) هل يناسبني السعر الإجمالي المعلن (من £450 + تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل عن سعر الباقة) + £100 Companies House)؟`
               : undefined)
           }
         />
@@ -1326,6 +1392,51 @@ export default async function MarketingSlugPage({
   const locale = await getRequestLocale(searchParams);
   const isEn = locale === "en";
   const country = await resolveOriginCountry(slug, locale);
+  if (country?.slug === "egypt") {
+    const packages = await getPackages(locale);
+    const tierOrder = [
+      "uk-starter",
+      "uk-business",
+    ] as const;
+    const packageCards = tierOrder
+      .map((pkgSlug) => packages.find((p) => p.slug === pkgSlug))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .map((p) => {
+        const anchor = packageTierAnchorId(p.slug);
+        return {
+          slug: p.slug,
+          name: p.name,
+          description: p.description || "",
+          priceLabel: p.priceLabel,
+          href: anchor ? `/packages#${anchor}` : "/packages",
+        };
+      });
+    const relatedSlugs = [
+      "saudi",
+      "uae",
+      "kuwait",
+      "qatar",
+      "jordan",
+      "iraq",
+      "morocco",
+      "lebanon",
+    ];
+    const relatedCountries = relatedSlugs
+      .map((relatedSlug) => getCountry(relatedSlug, locale))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c))
+      .map((c) => ({
+        slug: c.slug,
+        name: c.name,
+        price: c.price,
+      }));
+    return (
+      <EgyptUkFormationPage
+        locale={locale}
+        packages={packageCards}
+        relatedCountries={relatedCountries}
+      />
+    );
+  }
   if (country) {
     const faqs = getFaqsForCountry(country.slug, locale);
     return (
@@ -1373,5 +1484,24 @@ async function generateMetadataPreCrawl8(
 export async function generateMetadata(
   ...args: Parameters<typeof generateMetadataPreCrawl8>
 ) {
-  return applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const meta = applyCrawl8Meta(await generateMetadataPreCrawl8(...args));
+  const { slug } = await args[0].params;
+  const locale = await getRequestLocale(args[0].searchParams);
+  const country = await resolveOriginCountry(slug, locale);
+  if (!country) return meta;
+  const titleRaw =
+    typeof meta.title === "string"
+      ? meta.title
+      : meta.title && typeof meta.title === "object" && "absolute" in meta.title
+        ? String(meta.title.absolute || "")
+        : "";
+  if (!titleRaw) return meta;
+  const separated = separateCountryFormationHead(titleRaw, locale);
+  if (separated === titleRaw) return meta;
+  return {
+    ...meta,
+    title: separated,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title: separated } : meta.openGraph,
+    twitter: meta.twitter ? { ...meta.twitter, title: separated } : meta.twitter,
+  };
 }

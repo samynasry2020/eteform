@@ -24,7 +24,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     image: "/generated/guides/photo/benefits-uk-company-formation-arabs-2026-ai.webp",
     imageAlt: "فوائد شركة Ltd للعرب — لندن وEteform 2026",
     nextStepsHtml:
-      "إذا كانت الفوائد تناسب هدفك، ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a> ثم راجع <a href=\"/uk-ltd-for-arabs\">شركة في بريطانيا للعرب</a> و<a href=\"/uk-company-formation-cost\">التكلفة</a>.",
+      "إذا كانت الفوائد تناسب هدفك، من مصر ابدأ من <a href=\"/egypt\">تأسيس UK Ltd من مصر</a>، أو المسار العام عبر <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a> ثم راجع <a href=\"/uk-ltd-for-arabs\">شركة في بريطانيا للعرب</a> و<a href=\"/uk-company-formation-cost\">التكلفة</a>.",
     faqs: [
       {
         question: "هل تسجيل Ltd يمنح إقامة؟",
@@ -384,7 +384,7 @@ export const pasGuideArticles: LocalGuideArticle[] = [
     imageAlt:
       "تسجيل Ltd للعرب 2026 — Companies House وACSP وEteform",
     nextStepsHtml:
-      "جاهز للتنفيذ؟ ابدأ من <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a>، قارن <a href=\"/packages\">الباقات</a>، أو افتح <a href=\"/uk-ltd-for-arabs\">دليل العرب</a> ثم <a href=\"/order\">اطلب التأسيس</a>.",
+      "جاهز للتنفيذ؟ من مصر ابدأ من <a href=\"/egypt\">تأسيس UK Ltd من مصر</a>، أو المسار العام عبر <a href=\"/uk-company-formation\">خطوات تسجيل Ltd</a>، قارن <a href=\"/packages\">الباقات</a>، أو افتح <a href=\"/uk-ltd-for-arabs\">دليل العرب</a> ثم <a href=\"/order\">اطلب التأسيس</a>.",
     faqs: [
       {
         question: "هل تسجيل Ltd يعطيني فيزا أو إقامة؟",

@@ -165,7 +165,7 @@ export type EgyptUkFormationContent = {
 
 const AR: EgyptUkFormationContent = 
 {
-  seoTitle: "من مصر: تأسيس شركة بريطانية عن بعد من £550 | ETEFORM",
+  seoTitle: "من مصر: شركة UK Ltd عن بعد من £550 | ETEFORM",
   seoDescription: "من مصر دون سفر: عنوان لندن ومستندات رسمية ودعم بالعربية. الإجمالي من £550 للحالة الأساسية — ابدأ التأسيس الإلكتروني الآن.",
   keywords: [
     "تأسيس شركة بريطانية من مصر",
@@ -179,16 +179,16 @@ const AR: EgyptUkFormationContent =
   crumbFormation: "تأسيس الشركات البريطانية",
   crumbCountry: "مصر",
   kicker: "تأسيس الشركات البريطانية للمصريين",
-  h1: "تأسيس شركة بريطانية من مصر دون سفر",
+  h1: "شركة UK Ltd من مصر دون سفر",
   subtitle: "امتلك شركتك في بريطانيا وابدأ أعمالك العالمية وأنت في مصر.",
   lead: "تساعدك ETEFORM على تأسيس شركة بريطانية Limited مسجّلة رسمياً لدى Companies House، مع عنوان مسجّل في لندن، ومستندات تأسيس رسمية، ودعم باللغة العربية يساعدك على إدارة أعمالك من مكان إقامتك.\n\nسواء كنت صاحب متجر إلكتروني، أو مطور تطبيقات، أو تعمل مع عملاء خارج مصر، أو ترغب في توسيع نشاطك إلى الأسواق الدولية، يمكنك امتلاك شركتك البريطانية بالكامل دون الحاجة إلى شريك بريطاني أو إقامة في المملكة المتحدة.",
   priceEyebrow: "تأسيس شركتك يبدأ من £550",
-  priceNote: "يشمل أتعاب باقة البداية £450 ورسوم التسجيل الحكومية £100 للحالة الأساسية المؤهلة.",
+  priceNote: "يشمل أتعاب باقة Essential £450 ورسوم التسجيل الحكومية £100 للحالة الأساسية المؤهلة.",
   highlights: [
     "تأسيس شركتك عن بُعد من مصر.",
     "ملكية أجنبية بنسبة 100%.",
     "عنوان مسجّل في لندن للسنة الأولى.",
-    "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
+    "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)",
     "شهادة تأسيس ومستندات رسمية.",
     "دعم باللغة العربية والإنجليزية."
   ],
@@ -252,46 +252,30 @@ const AR: EgyptUkFormationContent =
   packages: [
     {
       slug: "uk-starter",
-      name: "STARTER — باقة البداية",
+      name: "ESSENTIAL — باقة Essential",
       fees: "أتعاب الخدمة: £450",
       total: "الإجمالي الأساسي للتأسيس: £550",
       blurb: "ابدأ مشروعك البريطاني بالأساسيات التي تحتاج إليها.",
       includes: [
         "تأسيس شركة UK Ltd.",
         "التسجيل لدى Companies House.",
-        "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)",
         "عنوان مسجّل في لندن للسنة الأولى.",
+        "عنوان مراسلات للمدير.",
         "استلام المراسلات الحكومية وفق شروط الخدمة.",
         "مستندات التأسيس الرسمية إلكترونياً."
       ],
-      cta: "اختر باقة البداية"
-    },
-    {
-      slug: "uk-founder",
-      name: "FOUNDER — باقة المؤسس",
-      fees: "أتعاب الخدمة: £650",
-      total: "الإجمالي الأساسي للتأسيس: £750",
-      blurb: "حل مناسب لرواد الأعمال المصريين الذين يتعاملون مع الأسواق الدولية.",
-      includes: [
-        "تأسيس شركة UK Ltd.",
-        "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
-        "عنوان مسجّل في لندن للسنة الأولى.",
-        "عنوان مراسلات للمدير.",
-        "المساعدة في طلب حساب أعمال لدى WorldFirst.",
-        "إعداد وتقديم أول بيان تأكيد Confirmation Statement.",
-        "مستندات التأسيس الرسمية."
-      ],
-      cta: "اختر باقة المؤسس"
+      cta: "اختر باقة Essential"
     },
     {
       slug: "uk-business",
-      name: "BUSINESS — باقة الأعمال",
+      name: "COMPLETE — باقة Complete",
       fees: "أتعاب الخدمة: £850",
       total: "الإجمالي الأساسي للتأسيس: £950",
       blurb: "حضور تجاري احترافي لشركتك في بريطانيا.",
       includes: [
         "تأسيس شركة UK Ltd.",
-        "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
+        "تحقق الهوية: £30 للشخص قياسي أو £60 للشخص مستعجل (منفصل)",
         "عنوان مسجّل في لندن.",
         "عنوان مراسلات للمدير.",
         "عنوان تجاري افتراضي Virtual Business Address.",
@@ -299,32 +283,13 @@ const AR: EgyptUkFormationContent =
         "إعداد أول بيان تأكيد.",
         "خدمات تسجيل Corporation Tax وفق شروط الباقة."
       ],
-      cta: "اختر باقة الأعمال"
-    },
-    {
-      slug: "uk-premium",
-      name: "PREMIUM — الباقة المميزة",
-      fees: "أتعاب الخدمة: £1,600",
-      total: "الإجمالي الأساسي للتأسيس: £1,700",
-      blurb: "حل متكامل لتأسيس شركتك وإدارة احتياجاتها.",
-      includes: [
-        "تأسيس شركة UK Ltd.",
-        "التحقق من هوية مدير واحد بجواز إلكتروني مؤهل.",
-        "عنوان مسجّل في لندن.",
-        "عنوان مراسلات للمدير.",
-        "عنوان تجاري Plus.",
-        "المساعدة في طلب حساب أعمال لدى WorldFirst.",
-        "خدمة الرد الهاتفي باسم شركتك Silver.",
-        "حسابات السنة الأولى للشركات الخاملة أو المؤهلة لنطاق Micro.",
-        "إعداد CT600 بسيط وفق النطاق المحاسبي المحدد."
-      ],
-      cta: "اختر الباقة المميزة"
+      cta: "اختر باقة Complete"
     }
   ],
   packagesNotesHeading: "معلومات الأسعار",
   packagesNotes: [
-    "تشمل الإجماليات الأساسية أتعاب الباقة ورسوم تسجيل الشركة الحكومية البالغة £100، للحالة المؤهلة التي تشمل التحقق من هوية مدير واحد بجواز إلكتروني مقبول.",
-    "رسوم التحقق الإضافية: £30 لكل شخص إضافي بجواز إلكتروني مؤهل، و£120 للتحقق باستخدام جواز غير مزود بشريحة وفق شروط الخدمة.",
+    "تشمل الإجماليات الأساسية أتعاب الباقة ورسوم تسجيل الشركة الحكومية البالغة £100، للحالة المؤهلة، ولا تشمل تحقق الهوية الذي يُحتسب منفصلاً.",
+    "رسوم التحقق من الهوية، منفصلة عن سعر الباقة: £30 للشخص للتحقق القياسي (مدة تقديرية 3 أيام عمل) أو £60 للشخص للتحقق المستعجل (المدة المستهدفة 30 دقيقة، حسب الأهلية وتوافق المستندات وتوفر الخدمة)، بجواز بشريحة أو بدونها.",
     "رسوم بيان التأكيد الحكومية £50 عند استحقاقها وفق تفاصيل الباقة.",
     "تخضع طلبات الحسابات التجارية لموافقة مقدم الخدمة."
   ],
@@ -332,7 +297,7 @@ const AR: EgyptUkFormationContent =
   packagesSecondaryCta: "احسب تكلفة تأسيس شركتك",
   costHeading: "كم تكلفة تأسيس شركة بريطانية من مصر؟",
   costParas: [
-    "تبدأ تكلفة تأسيس شركة بريطانية من مصر مع ETEFORM من £550 للحالة الأساسية المؤهلة، وتشمل أتعاب باقة البداية ورسوم تسجيل الشركة لدى Companies House.",
+    "تبدأ تكلفة تأسيس شركة بريطانية من مصر مع ETEFORM من £550 للحالة الأساسية المؤهلة، وتشمل أتعاب باقة Essential ورسوم تسجيل الشركة لدى Companies House.",
     "وتختلف التكلفة الإجمالية بحسب الباقة المختارة، وعدد المديرين والأشخاص المطلوب التحقق من هوياتهم، ونوع جواز السفر، والخدمات الإضافية التي تحتاج إليها شركتك."
   ],
   costCards: [
@@ -346,7 +311,7 @@ const AR: EgyptUkFormationContent =
     },
     {
       title: "تكلفة التحقق من الهوية",
-      body: "تشمل باقات التأسيس التحقق من هوية مدير واحد بجواز إلكتروني مؤهل، مع إمكانية إضافة خدمات التحقق للأشخاص الآخرين."
+      body: "لا تشمل باقات التأسيس تحقق الهوية، فهو يُحتسب منفصلاً: £30 للشخص قياسي أو £60 للشخص مستعجل لكل شخص مطلوب منه التحقق."
     },
     {
       title: "تكاليف إدارة الشركة سنوياً",
@@ -462,7 +427,7 @@ const AR: EgyptUkFormationContent =
   stripeCta: "ناقش احتياجات شركتك والمدفوعات",
   stripeSecondaryCta: "تعرّف على متطلبات Stripe للشركات البريطانية",
   worldfirstHeading: "حساب أعمال لشركتك البريطانية وأنت في مصر",
-  worldfirstLead: "بعد تأسيس شركتك، يمكنك استكشاف خيارات الحسابات التجارية الدولية لإدارة معاملاتك مع العملاء والموردين.\n\nتشمل باقات المؤسس والأعمال والمميزة من ETEFORM المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst.",
+  worldfirstLead: "بعد تأسيس شركتك، يمكنك استكشاف خيارات الحسابات التجارية الدولية لإدارة معاملاتك مع العملاء والموردين.\n\nتشمل باقة Complete من ETEFORM المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst.",
   worldfirstCards: [
     {
       title: "حسابات متعددة العملات",
@@ -482,7 +447,7 @@ const AR: EgyptUkFormationContent =
     }
   ],
   worldfirstNote: "تخضع الحسابات التجارية لمراجعة مقدم الخدمة وسياسات الامتثال ومتطلبات الجنسية والإقامة والنشاط التجاري.",
-  worldfirstCta: "استكشف باقة المؤسس مع مساعدة طلب WorldFirst",
+  worldfirstCta: "استكشف باقة Complete مع مساعدة طلب WorldFirst",
   eligibilityHeading: "هل يستطيع المصري تأسيس شركة في بريطانيا؟",
   eligibilityLead: "نعم، يمكن للمواطن المصري تأسيس شركة بريطانية خاصة محدودة بالأسهم وامتلاكها بالكامل دون الحاجة إلى الجنسية البريطانية أو الإقامة داخل المملكة المتحدة.\n\nويمكن أن تكون المدير والمساهم الوحيد في شركتك، مع استيفاء متطلبات التسجيل والتحقق من الهوية والامتثال.",
   eligibilityCards: [
@@ -884,7 +849,7 @@ const AR: EgyptUkFormationContent =
     },
     {
       q: "كم تكلفة تأسيس شركة بريطانية من مصر؟",
-      a: "تبدأ التكلفة الأساسية مع ETEFORM من £550 للحالة المؤهلة، وتشمل أتعاب باقة البداية £450 ورسوم التسجيل الحكومية £100."
+      a: "تبدأ التكلفة الأساسية مع ETEFORM من £550 للحالة المؤهلة، وتشمل أتعاب باقة Essential £450 ورسوم التسجيل الحكومية £100."
     },
     {
       q: "كم سعر تأسيس الشركة البريطانية بالجنيه المصري؟",
@@ -952,7 +917,7 @@ const AR: EgyptUkFormationContent =
     },
     {
       q: "هل تساعدون في الحصول على حساب WorldFirst؟",
-      a: "نعم، تشمل باقات المؤسس والأعمال والمميزة المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst، ويعود قرار القبول إلى مقدم الخدمة."
+      a: "نعم، تشمل باقة Complete المساعدة في تجهيز طلب حساب أعمال لدى WorldFirst، ويعود قرار القبول إلى مقدم الخدمة."
     },
     {
       q: "هل يمكن تأسيس شركة بريطانية للعمل الحر؟",
@@ -998,7 +963,7 @@ const AR: EgyptUkFormationContent =
 };
 
 const EN: EgyptUkFormationContent = {
-  seoTitle: "From Egypt: UK company formation from £550 | ETEFORM",
+  seoTitle: "From Egypt: UK Ltd from £550 | ETEFORM",
   seoDescription: "From Egypt without travel: London registered office, official documents and Arabic support. Formation totals from £550 for the eligible base case — start online.",
   keywords: [
     "UK company formation from Egypt",
@@ -1012,11 +977,11 @@ const EN: EgyptUkFormationContent = {
   crumbFormation: "UK company formation",
   crumbCountry: "Egypt",
   kicker: "UK company formation for Egyptians",
-  h1: "UK Company Formation from Egypt — No Travel Required",
+  h1: "UK Ltd from Egypt — No Travel Required",
   subtitle: "Register your UK limited company from Egypt with a London registered office, official incorporation documents, and professional support in Arabic and English.",
   lead: "ETEFORM helps you form a UK Limited company officially registered with Companies House, with a London registered office, official formation documents, and Arabic-language support so you can run your business from where you live.\n\nWhether you run an online store, build apps, serve clients outside Egypt, or want to expand into international markets, you can own your UK company in full without a British partner or UK residency.",
   priceEyebrow: "Formation from £550",
-  priceNote: "Includes the Starter package fee of £450 and the £100 government incorporation fee for the eligible base case.",
+  priceNote: "Includes the Essential package fee of £450 and the £100 government incorporation fee for the eligible base case.",
   highlights: [
     "Form your company remotely from Egypt.",
     "100% foreign ownership.",
@@ -1085,7 +1050,7 @@ const EN: EgyptUkFormationContent = {
   packages: [
     {
       slug: "uk-starter",
-      name: "STARTER",
+      name: "ESSENTIAL",
       fees: "Service fee: £450",
       total: "Eligible base total: £550",
       blurb: "Start your UK project with the essentials.",
@@ -1097,28 +1062,11 @@ const EN: EgyptUkFormationContent = {
         "Government mail handling per service terms.",
         "Official formation documents digitally."
       ],
-      cta: "Choose Starter"
-    },
-    {
-      slug: "uk-founder",
-      name: "FOUNDER",
-      fees: "Service fee: £650",
-      total: "Eligible base total: £750",
-      blurb: "A strong fit for Egyptian founders serving international markets.",
-      includes: [
-        "UK Ltd formation.",
-        "Identity check for one director with an eligible electronic passport.",
-        "London registered office for the first year.",
-        "Director service address.",
-        "Help applying for a WorldFirst business account.",
-        "Prepare and file the first Confirmation Statement.",
-        "Official formation documents."
-      ],
-      cta: "Choose Founder"
+      cta: "Choose Essential"
     },
     {
       slug: "uk-business",
-      name: "BUSINESS",
+      name: "COMPLETE",
       fees: "Service fee: £850",
       total: "Eligible base total: £950",
       blurb: "A professional UK presence for your company.",
@@ -1132,32 +1080,13 @@ const EN: EgyptUkFormationContent = {
         "First Confirmation Statement preparation.",
         "Corporation Tax registration help per package terms."
       ],
-      cta: "Choose Business"
-    },
-    {
-      slug: "uk-premium",
-      name: "PREMIUM",
-      fees: "Service fee: £1,600",
-      total: "Eligible base total: £1,700",
-      blurb: "An integrated path to form your company and manage ongoing needs.",
-      includes: [
-        "UK Ltd formation.",
-        "Identity check for one director with an eligible electronic passport.",
-        "London registered office.",
-        "Director service address.",
-        "Virtual business address Plus.",
-        "Help applying for a WorldFirst business account.",
-        "Silver phone answering in your company name.",
-        "Year-one accounts for dormant or Micro-eligible companies.",
-        "Simple CT600 preparation within the stated accounting scope."
-      ],
-      cta: "Choose Premium"
+      cta: "Choose Complete"
     }
   ],
   packagesNotesHeading: "Pricing notes",
   packagesNotes: [
     "Eligible base totals include the package fee and the £100 government incorporation fee for the eligible case that covers identity verification for one director with an accepted electronic passport.",
-    "Additional identity verification fees: £30 per extra person with an eligible electronic passport, and £120 for verification with a non-chip passport under service terms.",
+    "Identity verification, charged separately from the package: £30 per person for Standard (estimated 3 working days) or £60 per person for Express (target 30 minutes, subject to eligibility, document compatibility and service availability), chip or non-chip passport.",
     "The Confirmation Statement government fee is £50 when due, according to package details.",
     "Business-account applications are subject to the provider’s approval."
   ],
@@ -1165,7 +1094,7 @@ const EN: EgyptUkFormationContent = {
   packagesSecondaryCta: "Calculate your formation cost",
   costHeading: "How much does UK company formation from Egypt cost?",
   costParas: [
-    "UK company formation from Egypt with ETEFORM starts from £550 for the eligible base case, including the Starter package fee and the Companies House incorporation fee.",
+    "UK company formation from Egypt with ETEFORM starts from £550 for the eligible base case, including the Essential package fee and the Companies House incorporation fee.",
     "The total depends on the package you choose, how many people must verify their identity, passport type, and any extra services your company needs."
   ],
   costCards: [
@@ -1179,7 +1108,7 @@ const EN: EgyptUkFormationContent = {
     },
     {
       title: "Identity verification cost",
-      body: "Packages include identity verification for one director with an eligible electronic passport, with add-ons for additional people."
+      body: "Packages do not include identity verification. It is charged separately: £30 per person Standard or £60 per person Express, for each person who must verify."
     },
     {
       title: "Annual management costs",
@@ -1295,7 +1224,7 @@ const EN: EgyptUkFormationContent = {
   stripeCta: "Discuss your company and payments needs",
   stripeSecondaryCta: "Learn Stripe requirements for UK companies",
   worldfirstHeading: "A business account for your UK company while you are in Egypt",
-  worldfirstLead: "After formation, you can explore international business-account options to manage transactions with clients and suppliers.\n\nETEFORM’s Founder, Business and Premium packages include help preparing a WorldFirst business-account application.",
+  worldfirstLead: "After formation, you can explore international business-account options to manage transactions with clients and suppliers.\n\nETEFORM’s Complete package includes help preparing a WorldFirst business-account application.",
   worldfirstCards: [
     {
       title: "Multi-currency accounts",
@@ -1315,7 +1244,7 @@ const EN: EgyptUkFormationContent = {
     }
   ],
   worldfirstNote: "Business accounts are subject to the provider’s review, compliance policies, and nationality, residency and activity requirements.",
-  worldfirstCta: "Explore Founder with WorldFirst application help",
+  worldfirstCta: "Explore Complete with WorldFirst application help",
   eligibilityHeading: "Can an Egyptian form a UK company?",
   eligibilityLead: "Yes. An Egyptian citizen can form a UK private limited company and own it in full without British nationality or UK residency.\n\nYou can be the sole director and shareholder, provided you meet registration, identity verification and compliance requirements.",
   eligibilityCards: [
@@ -1717,7 +1646,7 @@ const EN: EgyptUkFormationContent = {
     },
     {
       q: "How much does UK company formation from Egypt cost?",
-      a: "The eligible base total with ETEFORM starts from £550, including the £450 Starter package fee and the £100 government incorporation fee."
+      a: "The eligible base total with ETEFORM starts from £550, including the £450 Essential package fee and the £100 government incorporation fee."
     },
     {
       q: "What is the price in Egyptian pounds?",
@@ -1785,7 +1714,7 @@ const EN: EgyptUkFormationContent = {
     },
     {
       q: "Do you help with a WorldFirst account?",
-      a: "Yes. Founder, Business and Premium packages include help preparing a WorldFirst business-account application. Approval remains with the provider."
+      a: "Yes. The Complete package includes help preparing a WorldFirst business-account application. Approval remains with the provider."
     },
     {
       q: "Can freelancers form a UK company?",

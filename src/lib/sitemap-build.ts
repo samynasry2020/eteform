@@ -6,6 +6,7 @@ import { isBlockedPublicCountry } from "@/lib/country-hub";
 import { getFaqCategories } from "@/lib/faq-data/localize";
 import { withLocalePrefix } from "@/lib/locale";
 import { getExtraPages } from "@/lib/pages";
+import { isStarterWeekPromoActive } from "@/lib/starter-week-promo";
 import { priorityCountryCopy } from "@/lib/country-priority-copy";
 import { HOME_CONTENT_UPDATED } from "@/lib/home-final-copy";
 import { HUB_CONTENT_UPDATED } from "@/lib/non-resident-hub-content";
@@ -57,16 +58,16 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/packages": "2026-10-15",
   "/uk-trademark-application": "2026-09-14",
   "/uk-patent": "2026-11-02",
-  "/contact": "2026-07-15",
+  "/contact": "2026-12-11",
+  "/offer/starter-week": "2026-12-11",
   "/guide": "2026-11-12",
   "/store": "2026-07-14",
-  "/about": "2026-08-03",
-  "/editorial-team": "2026-11-05",
+  "/about": "2026-12-11",
+  "/editorial-team": "2026-12-11",
   "/partners": "2026-09-07",
   "/jobs": "2026-09-30",
-  "/acsp": "2026-08-01",
-  "/international-credentials": "2026-08-03",
-  "/why-eteform": "2026-07-12",
+  "/acsp": "2026-12-11",
+  "/why-eteform": "2026-12-11",
   "/faq": "2026-08-01",
   "/order": "2026-07-11",
   "/calculator": "2026-07-15",
@@ -75,15 +76,14 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/sales-agreement": "2026-08-24",
   "/glossary": "2026-07-15",
   "/document-legalisation": "2026-07-17",
-  "/compare-packages": "2026-08-01",
   "/uk-company-formation": "2026-11-12",
-  "/uk-company-formation-cost": "2026-10-15",
-  "/uk-ltd-for-arabs": "2026-11-12",
-  "/company-types": "2026-08-24",
+  "/uk-company-formation-cost": "2026-12-11",
+  "/uk-ltd-for-arabs": "2026-12-11",
+  "/company-types": "2026-12-11",
   "/stripe-path": "2026-10-14",
   "/verify-identity": "2026-08-03",
-  "/after-formation": "2026-08-24",
-  "/annual-compliance": "2026-07-27",
+  "/after-formation": "2026-12-11",
+  "/annual-compliance": "2026-12-11",
   "/amazon-seller": "2026-07-27",
   "/uk-banking": "2026-09-18",
   "/business-banking": "2026-12-04",
@@ -133,7 +133,6 @@ function priorityFor(path: string, originSlugs?: Set<string>): number {
     path === "/contact" ||
     path === "/guide" ||
     path === "/acsp" ||
-    path === "/international-credentials" ||
     path === "/why-eteform" ||
     path === "/calculator"
   )
@@ -157,8 +156,7 @@ function priorityFor(path: string, originSlugs?: Set<string>): number {
   if (path.startsWith("/activity/")) return 0.95;
   if (path.startsWith("/service/")) return 0.8;
   if (path === "/uk-visas") return 0.8;
-  if (path === "/document-legalisation" || path === "/compare-packages")
-    return 0.9;
+  if (path === "/document-legalisation") return 0.9;
   if (path === "/privacy" || path === "/terms" || path === "/sales-agreement")
     return 0.3;
   if (path === "/glossary") return 0.85;
@@ -243,6 +241,7 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
   const corePaths = [
     "/",
     "/packages",
+    "/faq",
     "/contact",
     "/guide",
     "/store",
@@ -250,19 +249,15 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
     "/partners",
     "/jobs",
     "/acsp",
-    "/activities",
     "/identity-verification",
     "/uk-trademark-application",
     "/jobs/sales-marketing-commission",
-    "/international-credentials",
     "/why-eteform",
-    "/order",
     "/calculator",
     "/privacy",
     "/terms",
     "/sales-agreement",
     "/document-legalisation",
-    "/compare-packages",
     "/uk-company-formation",
     "/uk-company-formation-cost",
     "/uk-ltd-for-arabs",
@@ -272,8 +267,9 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
     "/after-formation",
     "/annual-compliance",
     "/amazon-seller",
-    "/uk-banking",
     "/business-banking",
+    "/ready-made-companies",
+    "/uk-vs-dubai",
     "/download-app",
     "/certified-translation",
     "/uk-patent",
@@ -285,6 +281,10 @@ async function buildPagesSegment(): Promise<MetadataRoute.Sitemap> {
       .map((s) => `/${s}`),
     "/editorial-team",
     "/countries",
+    // Essential offer pages (AR + EN): listed only while the promo window is active
+    // (D-2026-12-11-10 / -11). The sitemap revalidates hourly, so they drop out
+    // after the offer ends, when the pages also switch to noindex.
+    ...(isStarterWeekPromoActive() ? ["/offer/starter-week"] : []),
   ];
   const coreSet = new Set(corePaths);
   const extraPaths = extraSlugs

@@ -66,7 +66,7 @@ function isPrivateAppPath(pathname: string): boolean {
     bare.startsWith("/partner-desk") ||
     bare.startsWith("/hr-desk") ||
     bare.startsWith("/staff-desk") ||
-    // /careers is a public 301 → /contact (GSC cleanup); do not treat as private.
+    bare.startsWith("/careers/") ||
     bare.startsWith("/cchub") ||
     bare.startsWith("/admin") ||
     bare.startsWith("/login") ||
@@ -341,6 +341,9 @@ function redirectSoftGuideQuery(
  * "KEEP" rows (no EN twin).
  */
 const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
+  // D-14 (owner, 11 Dec 2026): International Credentials page deleted; 301 to the About page (company details).
+  "/international-credentials": "/about",
+  "/en/international-credentials": "/en/about",
   // 5c — /guide/<slug>/ used to bounce via /guide/<slug> to the EN guide.
   "/guide/how-to-change-uk-company-directors-2026": "/en/guide/how-to-change-uk-company-directors-2026",
   "/guide/how-to-change-uk-company-name-2026": "/en/guide/how-to-change-uk-company-name-2026",
@@ -374,7 +377,7 @@ const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
   "/en/guide/forming-uk-company-from-maghreb-guide-2026": "/en/algeria",
   "/en/guide/how-to-dissolve-uk-company-guide-2026": "/en/guide/uk-company-dissolution",
   "/en/guide/new-uk-company-laws-kyc-acsp-2026": "/en/acsp",
-  "/en/guide/opening-uk-business-bank-account-from-abroad-2026": "/en/uk-banking",
+  "/en/guide/opening-uk-business-bank-account-from-abroad-2026": "/en/business-banking",
   "/en/guide/uk-company-for-amazon-seller-guide-2026-2": "/en/guide/uk-company-for-amazon-seller-guide-2026",
   "/guide/2026/06/20/paye-first-uk-employee-uae-en": "/en/guide/uk-paye-and-hiring-guide-2026",
   "/guide/2026/06/24/uk-company-etsy-seller-guide-en": "/en/guide/uk-ecommerce-non-resident-guide-2026",
@@ -382,9 +385,11 @@ const SEO_PACKAGE_ONE_HOP: Record<string, string> = {
   "/guide/uk-company-vs-estonia-e-residency-en": "/en/guide/uk-ltd-vs-ireland-estonia",
   "/guide/2026/06/24/uk-limited-vs-llp-partnership-en": "/en/company-types",
   "/guide/2026/06/24/vat-refund-process-uk-en": "/en/guide/uk-vat-guide-for-non-residents-2026",
-  // 5f — self-canonical owners.
-  "/service/formation-ltd": "/service/formation",
-  "/en/service/formation-ltd": "/en/service/formation",
+  // 5f — self-canonical owners / Phase 1 money keepers.
+  "/service/formation-ltd": "/packages",
+  "/en/service/formation-ltd": "/en/packages",
+  "/service/formation": "/packages",
+  "/en/service/formation": "/en/packages",
   "/service/apostille": "/document-legalisation",
   "/en/service/apostille": "/en/document-legalisation",
 };
@@ -905,6 +910,36 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.searchParams.get(LOCALE_QUERY) ||
     request.nextUrl.searchParams.get("lang");
 
+  // Auth/private HTML: strip SEO locale switches and legacy WHMCS `rp=` so
+  // GSC does not keep /login?language=english or /login?rp=/login variants.
+  // Order keeps its own locale handling below (isOrderPath exception).
+  {
+    const bareAuth = stripLocalePrefix(pathname);
+    const isAuthHtml =
+      bareAuth === "/login" ||
+      bareAuth.startsWith("/login/") ||
+      bareAuth === "/register" ||
+      bareAuth.startsWith("/register/") ||
+      bareAuth === "/forgot-password" ||
+      bareAuth.startsWith("/forgot-password/") ||
+      bareAuth === "/reset-password" ||
+      bareAuth.startsWith("/reset-password/");
+    if (isAuthHtml) {
+      const params = new URLSearchParams(request.nextUrl.searchParams);
+      let dirty = false;
+      for (const key of [LOCALE_QUERY, "lang", "rp"]) {
+        if (params.has(key)) {
+          params.delete(key);
+          dirty = true;
+        }
+      }
+      if (dirty) {
+        const search = params.toString() ? `?${params.toString()}` : "";
+        return seoRedirect(request, pathname, { status: 301, search });
+      }
+    }
+  }
+
   // Prose auto-link typos: /pricing. /order. /verify-identity. → strip trailing dots.
   // Must run before file-extension / known-segment 404 logic.
   if (pathname.length > 1 && /\.+$/.test(pathname)) {
@@ -949,8 +984,8 @@ export async function middleware(request: NextRequest) {
     const bareEarly = stripLocalePrefix(pathname).toLowerCase();
     const brandAliases: Record<string, string> = {
       "/stripe": "/stripe-path",
-      "/revolut": "/uk-banking",
-      "/wise": "/uk-banking",
+      "/revolut": "/business-banking",
+      "/wise": "/business-banking",
     };
     const brandDest = brandAliases[bareEarly];
     if (brandDest) {
@@ -1044,7 +1079,6 @@ export async function middleware(request: NextRequest) {
       bareOld === "/news" ||
       bareOld === "/articles" ||
       bareOld === "/guides" ||
-      bareOld === "/announcements" ||
       bareOld === "/knowledgebase" ||
       bareOld === "/knowledge-base" ||
       bareOld === "/kb" ||
@@ -1055,9 +1089,7 @@ export async function middleware(request: NextRequest) {
       bareOld === "/embed" ||
       bareOld === "/amp" ||
       /^\/(category|tag|author)(\/|$)/i.test(bareOld) ||
-      /^\/page\/\d+$/i.test(bareOld) ||
-      /^\/blog\/page\/\d+$/i.test(bareOld) ||
-      /^\/announcements\//i.test(bareOld)
+      /^\/page\/\d+$/i.test(bareOld)
     ) {
       return applyLocaleCookie(
         request,
@@ -1070,11 +1102,6 @@ export async function middleware(request: NextRequest) {
     const aliasDest: Record<string, string> = {
       "/support": "/contact",
       "/help": "/contact",
-      "/careers": "/contact",
-      "/golden-visa": "/uk-business-immigration",
-      "/store/uk-company": "/packages",
-      "/wp-admin": "/",
-      "/wp-login.php": "/",
       "/company-formation": "/uk-company-formation",
       "/formation": "/uk-company-formation",
       "/uk": "/uk-company-formation",
@@ -1108,6 +1135,11 @@ export async function middleware(request: NextRequest) {
       // WorldFirst money-page owner is /business-banking; geo twins were near-duplicates.
       "/uae-banking": "/business-banking",
       "/us-banking": "/business-banking",
+      // Phase 1: one money page per intent (packages / banking).
+      "/compare-packages": "/packages",
+      "/service/formation": "/packages",
+      "/store/uk-company-formation": "/packages",
+      "/uk-banking": "/business-banking",
       "/vat": "/service/vat-registration",
       "/tax": "/annual-compliance",
       "/hmrc": "/annual-compliance",
@@ -1214,10 +1246,10 @@ export async function middleware(request: NextRequest) {
       "/london-office": "/service/registered-office",
       "/virtual-address": "/service/virtual-office",
       "/mail-forwarding": "/service/virtual-office",
-      "/bank-account": "/uk-banking",
-      "/business-bank": "/uk-banking",
-      "/open-bank-account": "/uk-banking",
-      "/wise-business": "/uk-banking",
+      "/bank-account": "/business-banking",
+      "/business-bank": "/business-banking",
+      "/open-bank-account": "/business-banking",
+      "/wise-business": "/business-banking",
       "/stripe-account": "/stripe-path",
       "/trademark-registration": "/uk-trademark-application",
       "/uk-trademark": "/uk-trademark-application",
@@ -1267,9 +1299,9 @@ export async function middleware(request: NextRequest) {
       "/registered-office-uk": "/service/registered-office",
       "/virtual-office-uk": "/service/virtual-office",
       "/london-address": "/service/registered-office",
-      "/uk-bank": "/uk-banking",
-      "/uk-bank-account": "/uk-banking",
-      "/business-account": "/uk-banking",
+      "/uk-bank": "/business-banking",
+      "/uk-bank-account": "/business-banking",
+      "/business-account": "/business-banking",
       "/close-company-uk": "/guide/uk-dissolution-vs-liquidation-2026",
       "/ds01": "/guide/uk-dissolution-vs-liquidation-2026",
       "/strike-off-uk": "/guide/uk-dissolution-vs-liquidation-2026",
@@ -1285,8 +1317,8 @@ export async function middleware(request: NextRequest) {
       "/gulf": "/uk-ltd-for-arabs",
       "/gcc": "/uk-ltd-for-arabs",
       "/paypal": "/stripe-path",
-      "/payoneer": "/uk-banking",
-      "/mercury": "/uk-banking",
+      "/payoneer": "/business-banking",
+      "/mercury": "/business-banking",
       "/etsy": "/guide/selling-on-etsy-as-arab-company-2026",
       "/ebay": "/amazon-seller",
       "/director": "/service/director-address",
@@ -2069,11 +2101,12 @@ export async function middleware(request: NextRequest) {
     if (
       bare === "/compare-uk-packages" ||
       bare === "/compare-activity-packages" ||
-      bare === "/compare-packages-vs-activities"
+      bare === "/compare-packages-vs-activities" ||
+      bare === "/compare-packages"
     ) {
       return seoRedirect(
         request,
-        withLocalePrefix("/compare-packages", localeHint),
+        withLocalePrefix("/packages", localeHint),
         { status: 301 },
       );
     }
@@ -2092,20 +2125,28 @@ export async function middleware(request: NextRequest) {
       "identity-verification": "/identity-verification",
       // Duplicate-intent pairs (SEO #6): the marketing URL is the single winner.
       "acsp-identity-verification": "/identity-verification",
+      "express-identity-verification": "/identity-verification",
+      // Non-biometric service retired 11 Dec 2026 (D-2026-12-11-05): 301, row kept inactive, never deleted.
+      "non-biometric-passport-verification": "/identity-verification",
       "uk-trademark-application": "/uk-trademark-application",
+      // Phase 1: IN01 filing SKU → packages money page.
+      formation: "/packages",
+      "formation-ltd": "/packages",
       "formation-guarantee": "/uk-company-formation",
       "formation-dormant": "/service/dormant-accounts",
       "change-name": "/guide/how-to-change-uk-company-name-2026",
       "change-details": "/service/confirmation-statement",
       "uk-starter": "/packages",
       "uk-founder": "/packages",
+      // D-2026-12-11-07: Premium retired (row kept inactive, never deleted) → packages page.
+      "uk-premium": "/packages",
       "mail-forwarding": "/service/virtual-office",
       "call-answering": "/service/virtual-numbers",
       "annual-accounts": "/annual-compliance",
       "bank-account": "/service/bank-referral",
       bank: "/service/bank-referral",
       stripe: "/stripe-path",
-      wise: "/uk-banking",
+      wise: "/business-banking",
       "director-service-address": "/service/director-address",
       nominee: "/guide/uk-nominee-director-shareholder-privacy-2026",
     };

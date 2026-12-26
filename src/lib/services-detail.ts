@@ -1350,7 +1350,7 @@ const details: Record<string, DetailExtra> = {
   },
 
   dormant_accounts: {
-    h1: "Dormant Accounts | حسابات الشركة الخاملة",
+    h1: "حسابات الشركة الخاملة لدى Companies House",
     lead:
       "إيداع حسابات مبسّطة لـ Companies House عن فترة مالية بلا نشاط محاسبي جوهري — حتى تبقى الشركة ملتزمة قانوناً وهي «لم تبدأ العمل بعد» أو أوقفت المعاملات.",
     seoTitle: "حسابات شركة خاملة UK | Dormant Accounts من £79",
@@ -2416,11 +2416,11 @@ export const storeGroupMeta: Record<
     lead: "VAT وCorporation Tax وPAYE — مسارات HMRC منفصلة بعد التأسيس.",
   },
   "uk-annual-compliance": {
-    title: "الامتثال السنوي",
+    title: "خدمات الامتثال السنوي: CS01 والحسابات الخاملة",
     lead: "CS01 وحسابات Dormant ومواعيد Companies House.",
   },
   "uk-additional-services": {
-    title: "بعد التأسيس",
+    title: "خدمات ما بعد التأسيس: هوية وبنك وهاتف",
     lead: "إرشاد فتح الحساب البنكي وتهيئة التشغيل.",
   },
   "international-formation": {
@@ -2470,11 +2470,11 @@ export const storeGroupMetaEn: Record<
     lead: "VAT, Corporation Tax, and PAYE — separate HMRC tracks after formation.",
   },
   "uk-annual-compliance": {
-    title: "Annual compliance",
+    title: "Annual UK compliance services: CS01 and dormant accounts",
     lead: "CS01, dormant accounts, and Companies House deadlines.",
   },
   "uk-additional-services": {
-    title: "After formation",
+    title: "After-formation services: ID, banking, phone",
     lead: "Business account guidance and operational setup.",
   },
   "international-formation": {

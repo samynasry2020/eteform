@@ -45,6 +45,8 @@ Disallow: /partners/forgot-password
 Disallow: /en/partners/forgot-password
 Disallow: /partners/reset-password
 Disallow: /en/partners/reset-password
+Disallow: /careers/
+Disallow: /en/careers/
 Disallow: /sign/
 Disallow: /en/sign/
 Disallow: /pay/
@@ -94,6 +96,8 @@ Disallow: /partners/forgot-password
 Disallow: /en/partners/forgot-password
 Disallow: /partners/reset-password
 Disallow: /en/partners/reset-password
+Disallow: /careers/
+Disallow: /en/careers/
 Disallow: /sign/
 Disallow: /en/sign/
 Disallow: /pay/
@@ -170,6 +174,8 @@ Disallow: /partners/forgot-password
 Disallow: /en/partners/forgot-password
 Disallow: /partners/reset-password
 Disallow: /en/partners/reset-password
+Disallow: /careers/
+Disallow: /en/careers/
 Disallow: /sign/
 Disallow: /en/sign/
 Disallow: /pay/
@@ -220,6 +226,8 @@ Disallow: /partners/forgot-password
 Disallow: /en/partners/forgot-password
 Disallow: /partners/reset-password
 Disallow: /en/partners/reset-password
+Disallow: /careers/
+Disallow: /en/careers/
 Disallow: /sign/
 Disallow: /en/sign/
 Disallow: /pay/
